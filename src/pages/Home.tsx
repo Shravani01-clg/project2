@@ -222,10 +222,18 @@ export function Home() {
   return (
     <>
       {/* ---------- HERO ---------- */}
-      <section className="border-b border-[#d5e4ef]">
-        <div className="mx-auto grid max-w-[1440px] lg:grid-cols-[48fr_52fr]">
-          <div className="flex flex-col justify-center bg-[linear-gradient(155deg,#eef6fc_0%,#e4f1fa_55%,#d9eaf5_100%)] px-5 py-10 sm:px-8 sm:py-12 lg:py-16 lg:pl-[max(2.5rem,calc((100vw-1200px)/2))] lg:pr-12">
-            <p className="eyebrow text-yinmn">Custom B2B Printing &amp; Corporate Merchandise</p>
+      <section className="border-b border-line">
+        <div className="mx-auto grid max-w-[1440px] lg:grid-cols-[52fr_48fr]">
+          <HeroSlideshow />
+
+          <div
+            className="flex flex-col justify-center bg-[#f0e7d8] px-5 py-10 sm:px-8 sm:py-12 lg:py-16 lg:pl-12 lg:pr-[max(2.5rem,calc((100vw-1200px)/2))]"
+            style={{
+              backgroundImage: 'radial-gradient(circle at 1px 1px, rgba(41,50,65,0.10) 1px, transparent 0)',
+              backgroundSize: '18px 18px',
+            }}
+          >
+            <p className="eyebrow text-sienna">Custom B2B Printing &amp; Corporate Merchandise</p>
             <h1 className="mt-4 font-serif text-[36px] leading-[1.06] tracking-[-0.01em] text-gunmetal sm:text-[42px] lg:text-[40px] xl:text-[46px]">
               Precision. Efficiency.
               <br />
@@ -246,19 +254,17 @@ export function Home() {
               </Link>
             </div>
 
-            <div className="mt-8 border-t border-[#c3d6e5] pt-6">
+            <div className="mt-8 border-t border-gunmetal/15 pt-6">
               <div className="grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4">
                 {STATS.map((stat) => (
                   <div key={stat.label}>
-                    <p className="font-serif text-[24px] leading-none text-yinmn sm:text-[27px]">{stat.value}</p>
+                    <p className="font-serif text-[24px] leading-none text-gunmetal sm:text-[27px]">{stat.value}</p>
                     <p className="mt-1.5 text-[10.5px] leading-snug text-gunmetal/60 sm:text-[11px]">{stat.label}</p>
                   </div>
                 ))}
               </div>
             </div>
           </div>
-
-          <HeroSlideshow />
         </div>
       </section>
 
