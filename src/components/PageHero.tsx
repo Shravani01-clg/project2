@@ -45,22 +45,20 @@ export function PageHero({ eyebrow, title, intro, crumbs, children }: PageHeroPr
             </ol>
           </nav>
         )}
-        <p className="hero-enter eyebrow text-sienna" style={{ animationDelay: '110ms' }}>
+        <p className="hero-enter eyebrow text-yinmn" style={{ animationDelay: '110ms' }}>
           {eyebrow}
         </p>
         <h1
-          className="hero-enter mt-3 max-w-3xl font-serif text-[32px] leading-[1.1] text-gunmetal sm:text-[44px]"
+          className="hero-enter mt-3 max-w-3xl font-serif text-[34px] leading-[1.08] text-gunmetal sm:text-[46px]"
           style={{ animationDelay: '220ms' }}
         >
           {title}
         </h1>
+        <span aria-hidden="true" className="accent-line mt-3 block h-[3px] w-16 rounded-full bg-sienna" />
         {intro && (
-          <p
-            className="hero-enter mt-4 max-w-2xl text-[14px] leading-relaxed text-gunmetal/70 sm:text-[15px]"
-            style={{ animationDelay: '340ms' }}
-          >
-            {intro}
-          </p>
+          <div className="hero-enter mt-4 max-w-2xl rounded-xl border border-yinmn/15 bg-white/70 px-4 py-3 shadow-[0_8px_24px_rgba(41,50,65,0.05)] backdrop-blur sm:px-5 sm:py-4" style={{ animationDelay: '340ms' }}>
+            <p className="text-[15px] leading-relaxed text-gunmetal/80 sm:text-[16px]">{intro}</p>
+          </div>
         )}
         {children && (
           <div className="hero-enter" style={{ animationDelay: '460ms' }}>

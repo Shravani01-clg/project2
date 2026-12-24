@@ -31,10 +31,10 @@ const DETAIL_TABS: { id: DetailTab; label: string }[] = [
 ];
 
 const CHIP_BASE =
-  'inline-flex items-center justify-center rounded-full border px-3.5 py-1.5 text-[11.5px] font-medium transition-colors duration-200';
+  'inline-flex items-center justify-center rounded-full border px-3.5 py-1.5 text-[14.5px] font-medium transition-colors duration-200';
 const CHIP_ON = 'border-gunmetal bg-gunmetal text-white';
 const CHIP_OFF = 'border-gunmetal/15 bg-white text-gunmetal/75 hover:border-gunmetal/50 hover:text-gunmetal';
-const FIELD_LABEL = 'text-[10px] font-semibold uppercase tracking-[0.16em] text-gunmetal/60';
+const FIELD_LABEL = 'text-[14.5px] font-semibold uppercase tracking-[0.16em] text-gunmetal/60';
 
 export function ProductDetail() {
   const { slug } = useParams<{ slug: string }>();
@@ -209,7 +209,7 @@ export function ProductDetail() {
         <div className="container-page pt-5 sm:pt-7">
           <div className="flex items-center justify-between gap-4">
             <nav aria-label="Breadcrumb" className="min-w-0">
-              <ol className="flex flex-wrap items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">
+              <ol className="flex flex-wrap items-center gap-1.5 text-[14.5px] font-semibold uppercase tracking-[0.14em] text-muted">
                 <li>
                   <Link to="/" className="transition-colors hover:text-gunmetal">
                     Home
@@ -231,7 +231,7 @@ export function ProductDetail() {
             </nav>
             <Link
               to={`/catalogue?category=${product.category}`}
-              className="inline-flex shrink-0 items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-gunmetal/70 transition-colors hover:text-sienna"
+              className="inline-flex shrink-0 items-center gap-2 text-[14.5px] font-semibold uppercase tracking-[0.14em] text-gunmetal/70 transition-colors hover:text-sienna"
             >
               <span aria-hidden="true">←</span> Back
             </Link>
@@ -284,11 +284,11 @@ export function ProductDetail() {
                     </div>
                   )}
 
-                  <span className="pointer-events-none absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1.5 font-serif text-[12px] leading-none text-gunmetal backdrop-blur sm:bottom-4 sm:left-4 sm:text-[13.5px]">
+                  <span className="pointer-events-none absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1.5 font-serif text-[15px] leading-none text-gunmetal backdrop-blur sm:bottom-4 sm:left-4 sm:text-[15px]">
                     {String(activeIndex + 1).padStart(2, '0')}{' '}
                     <span className="text-gunmetal/40">/ {String(gallery.length).padStart(2, '0')}</span>
                   </span>
-                  <span className="pointer-events-none absolute bottom-4 right-4 hidden rounded-full bg-white/90 px-3 py-1.5 text-[9.5px] font-semibold uppercase tracking-[0.12em] text-gunmetal backdrop-blur sm:inline-flex">
+                  <span className="pointer-events-none absolute bottom-4 right-4 hidden rounded-full bg-white/90 px-3 py-1.5 text-[14px] font-semibold uppercase tracking-[0.12em] text-gunmetal backdrop-blur sm:inline-flex">
                     Click to zoom
                   </span>
                 </div>
@@ -297,7 +297,7 @@ export function ProductDetail() {
 
             {/* ---------- INFO ---------- */}
             <div className="pb-1 lg:pt-1">
-              <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-gunmetal/50">
+              <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[14.5px] font-semibold uppercase tracking-[0.18em] text-gunmetal/50">
                 <Link
                   to={`/catalogue?category=${product.category}`}
                   className="text-sienna transition-colors hover:text-gunmetal"
@@ -315,8 +315,8 @@ export function ProductDetail() {
               <h1 className="mt-2.5 font-serif text-[34px] leading-[1.02] tracking-[-0.01em] text-gunmetal sm:text-[44px] lg:text-[46px] xl:text-[52px]">
                 {product.name}
               </h1>
-              {product.alias && <p className="mt-2 text-[11.5px] text-muted">Also known as: {product.alias}</p>}
-              <p className="mt-3.5 max-w-[48ch] text-[13.5px] leading-relaxed text-gunmetal/70">
+              {product.alias && <p className="mt-2 text-[14.5px] text-muted">Also known as: {product.alias}</p>}
+              <p className="mt-3.5 max-w-[48ch] text-[15px] leading-relaxed text-gunmetal/70">
                 {product.shortDescription}
               </p>
 
@@ -327,16 +327,16 @@ export function ProductDetail() {
                     <span className="font-serif text-[28px] leading-none text-gunmetal sm:text-[32px]">
                       {formatINR(product.price!)}
                     </span>
-                    <span className="text-[11px] text-muted">/ pc · indicative</span>
+                    <span className="text-[14px] text-muted">/ pc · indicative</span>
                   </p>
                 ) : (
                   <p className="font-serif text-[26px] leading-none text-gunmetal sm:text-[28px]">Price on request</p>
                 )}
-                <span className="rounded-full border border-sienna/35 bg-sienna/10 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-sienna">
+                <span className="rounded-full border border-sienna/35 bg-sienna/10 px-3 py-1.5 text-[14.5px] font-semibold uppercase tracking-[0.12em] text-sienna">
                   {verified ? `MOQ ${product.moq} pcs${product.moqNote ? ' *' : ''}` : 'MOQ on request'}
                 </span>
               </div>
-              <p className="mt-2 text-[10.5px] leading-relaxed text-muted">
+              <p className="mt-2 text-[15px] leading-relaxed text-muted">
                 {verified
                   ? 'Starting price per piece · exclusive of GST · final price confirmed in your quotation'
                   : 'Quoted after we review your specification, quantity and artwork'}
@@ -347,7 +347,7 @@ export function ProductDetail() {
               <div className="mt-6 rounded-[1.6rem] border border-gunmetal/10 bg-cream/60 p-3.5 sm:p-4">
                 <div className="flex items-center justify-between gap-3 px-1.5 pb-3">
                   <p className="font-serif text-[17px] italic leading-none text-gunmetal">Make it yours</p>
-                  <span className="text-[9.5px] font-semibold uppercase tracking-[0.16em] text-gunmetal/45">
+                  <span className="text-[14px] font-semibold uppercase tracking-[0.16em] text-gunmetal/45">
                     Personalise your order
                   </span>
                 </div>
@@ -357,11 +357,11 @@ export function ProductDetail() {
                   <div className="py-4">
                     <div className="flex items-baseline justify-between gap-3">
                       <p className="flex items-baseline gap-2">
-                        <span className="font-serif text-[12px] italic leading-none text-sienna">01</span>
+                        <span className="font-serif text-[15px] italic leading-none text-sienna">01</span>
                         <span className={FIELD_LABEL}>Colour</span>
                       </p>
                       {product.colours.length > 0 && (
-                        <p className="font-serif text-[13.5px] italic leading-none text-gunmetal">{colour}</p>
+                        <p className="font-serif text-[15px] italic leading-none text-gunmetal">{colour}</p>
                       )}
                     </div>
                     {product.colours.length > 0 ? (
@@ -390,12 +390,12 @@ export function ProductDetail() {
                         })}
                       </div>
                     ) : (
-                      <p className="mt-3 rounded-xl bg-cream/70 px-4 py-3 text-[12.5px] leading-relaxed text-gunmetal/75">
+                      <p className="mt-3 rounded-xl bg-cream/70 px-4 py-3 text-[14px] leading-relaxed text-gunmetal/75">
                         {product.colourNote ?? 'Colour options confirmed on your quotation.'}
                       </p>
                     )}
                     {product.colours.length > 0 && product.colourNote && (
-                      <p className="mt-2.5 text-[10.5px] leading-relaxed text-muted">{product.colourNote}</p>
+                      <p className="mt-2.5 text-[15px] leading-relaxed text-muted">{product.colourNote}</p>
                     )}
                   </div>
 
@@ -403,11 +403,11 @@ export function ProductDetail() {
                   <div className="py-4">
                     <div className="flex items-baseline justify-between gap-3">
                       <p className="flex items-baseline gap-2">
-                        <span className="font-serif text-[12px] italic leading-none text-sienna">02</span>
+                        <span className="font-serif text-[15px] italic leading-none text-sienna">02</span>
                         <span className={FIELD_LABEL}>Size</span>
                       </p>
                       {product.sizes.length > 0 && (
-                        <p className="font-serif text-[13.5px] italic leading-none text-gunmetal">{size}</p>
+                        <p className="font-serif text-[15px] italic leading-none text-gunmetal">{size}</p>
                       )}
                     </div>
                     {product.sizes.length > 0 ? (
@@ -421,7 +421,7 @@ export function ProductDetail() {
                               onClick={() => setSize(option)}
                               aria-pressed={selected}
                               className={cn(
-                                'min-w-[48px] rounded-full border px-4 py-2 text-[12px] font-medium transition-colors duration-200',
+                                'min-w-[48px] rounded-full border px-4 py-2 text-[15px] font-medium transition-colors duration-200',
                                 selected ? CHIP_ON : CHIP_OFF,
                               )}
                             >
@@ -431,7 +431,7 @@ export function ProductDetail() {
                         })}
                       </div>
                     ) : (
-                      <p className="mt-3 flex items-start gap-2.5 rounded-xl bg-cream/70 px-4 py-3 text-[12.5px] leading-relaxed text-gunmetal/75">
+                      <p className="mt-3 flex items-start gap-2.5 rounded-xl bg-cream/70 px-4 py-3 text-[14px] leading-relaxed text-gunmetal/75">
                         <svg
                           viewBox="0 0 20 20"
                           fill="none"
@@ -455,14 +455,14 @@ export function ProductDetail() {
                       </p>
                     )}
                     {product.sizes.length > 0 && product.sizeNote && (
-                      <p className="mt-2.5 text-[10.5px] leading-relaxed text-muted">{product.sizeNote}</p>
+                      <p className="mt-2.5 text-[15px] leading-relaxed text-muted">{product.sizeNote}</p>
                     )}
                   </div>
 
                   {/* 03 Branding method */}
                   <div className="py-4">
                     <p className="flex items-baseline gap-2">
-                      <span className="font-serif text-[12px] italic leading-none text-sienna">03</span>
+                      <span className="font-serif text-[15px] italic leading-none text-sienna">03</span>
                       <span className={FIELD_LABEL}>Branding method</span>
                     </p>
                     <div
@@ -485,7 +485,7 @@ export function ProductDetail() {
                         );
                       })}
                     </div>
-                    <p className="mt-2.5 text-[10.5px] leading-relaxed text-muted">
+                    <p className="mt-2.5 text-[15px] leading-relaxed text-muted">
                       {product.methodsNote ?? 'Final printing method is confirmed with your digital proof.'}
                     </p>
                   </div>
@@ -494,7 +494,7 @@ export function ProductDetail() {
                   <div className="py-4">
                     <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5">
                       <p className="flex items-baseline gap-2">
-                        <span className="font-serif text-[12px] italic leading-none text-sienna">04</span>
+                        <span className="font-serif text-[15px] italic leading-none text-sienna">04</span>
                         <label htmlFor="pdp-qty" className={FIELD_LABEL}>
                           {verified ? 'Quantity' : 'Indicative quantity'}
                         </label>
@@ -520,7 +520,7 @@ export function ProductDetail() {
                             setQty(Number.isFinite(parsed) ? parsed : minimumQty);
                           }}
                           onBlur={() => setQty((value) => clampQty(Number(value)))}
-                          className="w-[68px] border-x border-gunmetal/10 bg-transparent px-2 py-2 text-center text-[12.5px] font-semibold text-gunmetal focus:outline-none"
+                          className="w-[68px] border-x border-gunmetal/10 bg-transparent px-2 py-2 text-center text-[14px] font-semibold text-gunmetal focus:outline-none"
                         />
                         <button
                           type="button"
@@ -534,7 +534,7 @@ export function ProductDetail() {
                         </button>
                       </div>
                     </div>
-                    <p className="mt-2.5 text-[10.5px] leading-relaxed text-muted">
+                    <p className="mt-2.5 text-[15px] leading-relaxed text-muted">
                       {verified
                         ? `Minimum ${product.moq} pcs · price per piece`
                         : 'MOQ and pricing confirmed on your quotation'}
@@ -544,7 +544,7 @@ export function ProductDetail() {
                   {/* 05 Artwork */}
                   <div className="py-4">
                     <p className="flex items-baseline gap-2">
-                      <span className="font-serif text-[12px] italic leading-none text-sienna">05</span>
+                      <span className="font-serif text-[15px] italic leading-none text-sienna">05</span>
                       <span className={FIELD_LABEL}>Logo / artwork (optional)</span>
                     </p>
                     <input
@@ -559,7 +559,7 @@ export function ProductDetail() {
                     <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
                       <label
                         htmlFor="pdp-artwork"
-                        className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-dashed border-gunmetal/30 px-3.5 py-2 text-[11.5px] font-medium text-gunmetal transition-colors hover:border-sienna hover:text-sienna"
+                        className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-dashed border-gunmetal/30 px-3.5 py-2 text-[14.5px] font-medium text-gunmetal transition-colors hover:border-sienna hover:text-sienna"
                       >
                         <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" className="h-4 w-4">
                           <path
@@ -572,7 +572,7 @@ export function ProductDetail() {
                         </svg>
                         Upload artwork
                       </label>
-                      <span className="text-[10px] leading-relaxed text-muted">
+                      <span className="text-[14.5px] leading-relaxed text-muted">
                         AI, CDR, EPS, PDF, SVG, PNG, JPG · up to {MAX_ARTWORK_FILES} files · {MAX_ARTWORK_MB} MB each
                       </span>
                     </div>
@@ -581,7 +581,7 @@ export function ProductDetail() {
                         {artwork.map((file, index) => (
                           <li
                             key={`${file.name}-${file.size}-${index}`}
-                            className="flex items-center justify-between gap-3 rounded-lg border border-gunmetal/10 bg-cream/60 px-3 py-2 text-[11.5px]"
+                            className="flex items-center justify-between gap-3 rounded-lg border border-gunmetal/10 bg-cream/60 px-3 py-2 text-[14.5px]"
                           >
                             <span className="min-w-0 truncate text-gunmetal/85">
                               {file.name}{' '}
@@ -598,7 +598,7 @@ export function ProductDetail() {
                         ))}
                       </ul>
                     )}
-                    <p className="mt-2.5 text-[10.5px] leading-relaxed text-muted">
+                    <p className="mt-2.5 text-[15px] leading-relaxed text-muted">
                       Files stay attached in this browser tab until you submit your quote request. You can also share
                       artwork later on WhatsApp or email.
                     </p>
@@ -613,14 +613,14 @@ export function ProductDetail() {
                     <button
                       type="button"
                       onClick={handleAddToBag}
-                      className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-gunmetal px-5 py-3.5 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-white transition-colors duration-200 hover:bg-[#1d2836]"
+                      className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-gunmetal px-5 py-3.5 text-[14.5px] font-semibold uppercase tracking-[0.14em] text-white transition-colors duration-200 hover:bg-[#1d2836]"
                     >
                       Add to Quote Bag
                     </button>
                     <button
                       type="button"
                       onClick={goToQuote}
-                      className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-sienna px-5 py-3.5 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-white transition-colors duration-200 hover:bg-[#d95c3e]"
+                      className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-sienna px-5 py-3.5 text-[14.5px] font-semibold uppercase tracking-[0.14em] text-white transition-colors duration-200 hover:bg-[#d95c3e]"
                     >
                       Request Custom Quote
                     </button>
@@ -629,20 +629,20 @@ export function ProductDetail() {
                   <button
                     type="button"
                     onClick={goToQuote}
-                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-gunmetal px-5 py-3.5 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-white transition-colors duration-200 hover:bg-[#1d2836]"
+                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-gunmetal px-5 py-3.5 text-[14.5px] font-semibold uppercase tracking-[0.14em] text-white transition-colors duration-200 hover:bg-[#1d2836]"
                   >
                     Request Custom Quote
                   </button>
                 )}
               </div>
               {!verified && (
-                <p className="mt-2.5 text-[11px] leading-relaxed text-muted">
+                <p className="mt-2.5 text-[14px] leading-relaxed text-muted">
                   This item is quoted after specification review. Add your indicative quantity and requirements on
                   the next step; our sales desk confirms MOQ, pricing and fabric options.
                 </p>
               )}
 
-              <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 text-[10.5px] text-muted">
+              <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 text-[15px] text-muted">
                 <li className="flex items-center gap-1.5">
                   <span aria-hidden="true" className="h-1 w-1 rounded-full bg-sienna" />
                   Pantone true-colour matching
@@ -666,7 +666,7 @@ export function ProductDetail() {
                 <Link
                   to={`/catalogue/${prevProduct.slug}`}
                   aria-label={`Previous product: ${prevProduct.name}`}
-                  className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-gunmetal/15 text-[13px] text-gunmetal transition-colors hover:border-sienna hover:bg-sienna hover:text-white"
+                  className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-gunmetal/15 text-[14.5px] text-gunmetal transition-colors hover:border-sienna hover:bg-sienna hover:text-white"
                 >
                   ←
                 </Link>
@@ -677,11 +677,11 @@ export function ProductDetail() {
                 <Link
                   to={`/catalogue/${nextProduct.slug}`}
                   aria-label={`Next product: ${nextProduct.name}`}
-                  className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-gunmetal/15 text-[13px] text-gunmetal transition-colors hover:border-sienna hover:bg-sienna hover:text-white"
+                  className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-gunmetal/15 text-[14.5px] text-gunmetal transition-colors hover:border-sienna hover:bg-sienna hover:text-white"
                 >
                   →
                 </Link>
-                <span className="ml-auto hidden min-w-0 truncate text-[11px] text-muted sm:block">
+                <span className="ml-auto hidden min-w-0 truncate text-[14px] text-muted sm:block">
                   Next: {nextProduct.name}
                 </span>
               </div>
@@ -697,7 +697,7 @@ export function ProductDetail() {
               <div
                 role="tablist"
                 aria-label="Product details"
-                className="no-scrollbar -mx-1 flex items-center gap-5 overflow-x-auto px-1 pb-1 text-[10.5px] font-semibold uppercase tracking-[0.16em]"
+                className="no-scrollbar -mx-1 flex items-center gap-5 overflow-x-auto px-1 pb-1 text-[15px] font-semibold uppercase tracking-[0.16em]"
               >
                 {DETAIL_TABS.map((item) => {
                   const selected = tab === item.id;
@@ -732,10 +732,23 @@ export function ProductDetail() {
             >
               {tab === 'description' && (
                 <div className="max-w-3xl space-y-4">
-                  <p className="font-serif text-[19px] leading-relaxed text-gunmetal sm:text-[22px]">
-                    {product.description}
-                  </p>
-                  <p className="max-w-2xl text-[12.5px] leading-relaxed text-muted">
+                  <div className="rounded-2xl border border-sienna/20 bg-[linear-gradient(135deg,rgba(238,108,77,0.08),rgba(255,255,255,0.9))] p-5 shadow-[0_8px_24px_rgba(238,108,77,0.08)] sm:p-6">
+                    <p className="font-serif text-[19px] leading-relaxed text-gunmetal sm:text-[22px]">
+                      {product.description}
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap gap-3">
+                    {['Pantone true-colour matching', 'Digital mockup in 24-48h', 'QC before dispatch'].map((item) => (
+                      <span
+                        key={item}
+                        className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3.5 py-2 text-[13.5px] font-medium text-gunmetal shadow-[0_2px_8px_rgba(41,50,65,0.04)]"
+                      >
+                        <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-sienna" />
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                  <p className="max-w-2xl text-[14px] leading-relaxed text-muted">
                     Every batch is checked before dispatch for fabric, stitch, shade and print quality. Digital
                     mockups are shared for your sign-off before production begins.
                   </p>
@@ -747,15 +760,15 @@ export function ProductDetail() {
                   <dl className="divide-y divide-gunmetal/10 border-y border-gunmetal/10">
                     {specRows.map((row) => (
                       <div key={row.label} className="grid gap-1 py-3 sm:grid-cols-[210px_1fr] sm:gap-6">
-                        <dt className="text-[10px] font-semibold uppercase tracking-[0.14em] text-gunmetal/50 sm:pt-0.5">
+                        <dt className="text-[14.5px] font-semibold uppercase tracking-[0.14em] text-gunmetal/50 sm:pt-0.5">
                           {row.label}
                         </dt>
-                        <dd className="text-[12.5px] leading-relaxed text-gunmetal/80">{row.value}</dd>
+                        <dd className="text-[14px] leading-relaxed text-gunmetal/80">{row.value}</dd>
                       </div>
                     ))}
                   </dl>
                   {!verified && (
-                    <p className="mt-3 text-[11.5px] leading-relaxed text-muted">
+                    <p className="mt-3 text-[14.5px] leading-relaxed text-muted">
                       Detailed specifications for this product (fabric options, GSM, colours and branding) are
                       confirmed with your quotation. Request a quote to receive the full specification sheet.
                     </p>
@@ -766,42 +779,42 @@ export function ProductDetail() {
               {tab === 'custom' && (
                 <div className="grid gap-3.5 sm:grid-cols-2">
                   <div className="rounded-2xl bg-cream/70 p-5">
-                    <h3 className="text-[10px] font-semibold uppercase tracking-[0.16em] text-sienna">
+                    <h3 className="text-[14.5px] font-semibold uppercase tracking-[0.16em] text-sienna">
                       Branding methods
                     </h3>
-                    <ul className="mt-2.5 space-y-1.5 text-[12.5px] leading-relaxed text-gunmetal/80">
+                    <ul className="mt-2.5 space-y-1.5 text-[14px] leading-relaxed text-gunmetal/80">
                       {product.methods.map((m) => (
                         <li key={m}>{m}</li>
                       ))}
                     </ul>
                   </div>
                   <div className="rounded-2xl bg-cream/70 p-5">
-                    <h3 className="text-[10px] font-semibold uppercase tracking-[0.16em] text-sienna">Colours</h3>
-                    <p className="mt-2.5 text-[12.5px] leading-relaxed text-gunmetal/80">
+                    <h3 className="text-[14.5px] font-semibold uppercase tracking-[0.16em] text-sienna">Colours</h3>
+                    <p className="mt-2.5 text-[14px] leading-relaxed text-gunmetal/80">
                       {product.colours.length > 0
                         ? product.colours.map((c) => c.name).join(', ')
                         : product.colourNote ?? 'Colour options confirmed on your quotation.'}
                     </p>
                     {product.colours.length > 0 && product.colourNote && (
-                      <p className="mt-2 text-[11px] leading-relaxed text-muted">{product.colourNote}</p>
+                      <p className="mt-2 text-[14px] leading-relaxed text-muted">{product.colourNote}</p>
                     )}
                   </div>
                   <div className="rounded-2xl bg-cream/70 p-5">
-                    <h3 className="text-[10px] font-semibold uppercase tracking-[0.16em] text-sienna">Sizes</h3>
-                    <p className="mt-2.5 text-[12.5px] leading-relaxed text-gunmetal/80">
+                    <h3 className="text-[14.5px] font-semibold uppercase tracking-[0.16em] text-sienna">Sizes</h3>
+                    <p className="mt-2.5 text-[14px] leading-relaxed text-gunmetal/80">
                       {product.sizes.length > 0
                         ? product.sizes.join(', ')
                         : product.sizeNote ?? 'Confirmed on your quotation.'}
                     </p>
                     {product.sizes.length > 0 && product.sizeNote && (
-                      <p className="mt-2 text-[11px] leading-relaxed text-muted">{product.sizeNote}</p>
+                      <p className="mt-2 text-[14px] leading-relaxed text-muted">{product.sizeNote}</p>
                     )}
                   </div>
                   <div className="rounded-2xl bg-cream/70 p-5">
-                    <h3 className="text-[10px] font-semibold uppercase tracking-[0.16em] text-sienna">
+                    <h3 className="text-[14.5px] font-semibold uppercase tracking-[0.16em] text-sienna">
                       Artwork guidelines
                     </h3>
-                    <p className="mt-2.5 text-[12.5px] leading-relaxed text-gunmetal/80">
+                    <p className="mt-2.5 text-[14px] leading-relaxed text-gunmetal/80">
                       Send vector artwork (AI, CDR, EPS, PDF, SVG) or high-resolution images (PNG, JPG). Share
                       Pantone references for brand colours. Digital mockups are prepared in 24–48 hours.
                     </p>
@@ -813,10 +826,10 @@ export function ProductDetail() {
                 <ul className="divide-y divide-gunmetal/10 border-y border-gunmetal/10">
                   {orderingRows.map((row) => (
                     <li key={row.label} className="grid gap-1 py-3 sm:grid-cols-[210px_1fr] sm:gap-6">
-                      <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-gunmetal/50 sm:pt-0.5">
+                      <span className="text-[14.5px] font-semibold uppercase tracking-[0.14em] text-gunmetal/50 sm:pt-0.5">
                         {row.label}
                       </span>
-                      <span className="text-[12.5px] leading-relaxed text-gunmetal/80">{row.value}</span>
+                      <span className="text-[14px] leading-relaxed text-gunmetal/80">{row.value}</span>
                     </li>
                   ))}
                 </ul>
@@ -836,14 +849,14 @@ export function ProductDetail() {
           <section className="border-t border-gunmetal/10 pt-8 sm:pt-10">
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-sienna">You may also like</p>
+                <p className="text-[14.5px] font-semibold uppercase tracking-[0.18em] text-sienna">You may also like</p>
                 <h2 className="mt-1.5 font-serif text-[28px] leading-none text-gunmetal sm:text-[34px]">
                   Related products
                 </h2>
               </div>
               <Link
                 to="/catalogue"
-                className="text-[11px] font-semibold uppercase tracking-[0.14em] text-gunmetal underline decoration-sienna decoration-2 underline-offset-4 transition-colors hover:text-sienna"
+                className="text-[14px] font-semibold uppercase tracking-[0.14em] text-gunmetal underline decoration-sienna decoration-2 underline-offset-4 transition-colors hover:text-sienna"
               >
                 View full catalogue
               </Link>
@@ -866,12 +879,12 @@ export function ProductDetail() {
             {verified ? (
               <>
                 <span className="block font-serif text-[17px] text-gunmetal">{formatINR(product.price!)}</span>
-                <span className="text-[10px] text-muted">/ pc · MOQ {product.moq} pcs</span>
+                <span className="text-[14.5px] text-muted">/ pc · MOQ {product.moq} pcs</span>
               </>
             ) : (
               <>
                 <span className="block font-serif text-[15px] text-gunmetal">Price on request</span>
-                <span className="text-[10px] text-muted">MOQ confirmed on quote</span>
+                <span className="text-[14.5px] text-muted">MOQ confirmed on quote</span>
               </>
             )}
           </div>
@@ -879,7 +892,7 @@ export function ProductDetail() {
             <button
               type="button"
               onClick={handleAddToBag}
-              className="inline-flex max-w-[220px] flex-1 items-center justify-center rounded-full bg-gunmetal px-4 py-3 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#1d2836]"
+              className="inline-flex max-w-[220px] flex-1 items-center justify-center rounded-full bg-gunmetal px-4 py-3 text-[15px] font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#1d2836]"
             >
               + Add MOQ to Bag
             </button>
@@ -887,7 +900,7 @@ export function ProductDetail() {
             <button
               type="button"
               onClick={goToQuote}
-              className="inline-flex max-w-[220px] flex-1 items-center justify-center rounded-full bg-sienna px-4 py-3 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#d95c3e]"
+              className="inline-flex max-w-[220px] flex-1 items-center justify-center rounded-full bg-sienna px-4 py-3 text-[15px] font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#d95c3e]"
             >
               Request Custom Quote
             </button>
@@ -905,14 +918,14 @@ export function ProductDetail() {
           onClick={() => setLightboxOpen(false)}
         >
           <div className="flex items-center justify-between gap-3 px-5 py-4 text-white sm:px-8">
-            <span className="text-[11.5px] text-white/70">
+            <span className="text-[14.5px] text-white/70">
               {String(activeIndex + 1).padStart(2, '0')} / {String(gallery.length).padStart(2, '0')} ·{' '}
               {zoomed ? 'Click the image to zoom out · Esc to close' : 'Click the image to zoom in · Esc to close'}
             </span>
             <button
               type="button"
               onClick={() => setLightboxOpen(false)}
-              className="rounded-full border border-white/30 px-3.5 py-1.5 text-[12px] font-medium transition-colors hover:bg-white/10"
+              className="rounded-full border border-white/30 px-3.5 py-1.5 text-[15px] font-medium transition-colors hover:bg-white/10"
             >
               Close ✕
             </button>

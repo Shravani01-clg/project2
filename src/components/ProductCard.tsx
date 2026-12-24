@@ -15,7 +15,7 @@ export function ProductCard({ product }: { product: Product }) {
   };
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-lg border border-line bg-white transition-shadow duration-300 hover:shadow-[0_14px_40px_rgba(41,50,65,0.08)]">
+    <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-white shadow-[0_2px_12px_rgba(41,50,65,0.04)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_18px_44px_rgba(41,50,65,0.12)]">
       <Link
         to={`/catalogue/${product.slug}`}
         className="relative block overflow-hidden bg-cream"
@@ -29,29 +29,45 @@ export function ProductCard({ product }: { product: Product }) {
             className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
           />
         </div>
-        <span className="absolute left-2.5 top-2.5 rounded bg-white/95 px-2 py-1 text-[9px] font-semibold uppercase tracking-[0.08em] text-yinmn shadow-[0_1px_4px_rgba(41,50,65,0.08)] sm:left-3 sm:top-3 sm:text-[9.5px]">
+        <span className="absolute left-2.5 top-2.5 rounded bg-white/95 px-2 py-1 text-[15px] font-semibold uppercase tracking-[0.08em] text-yinmn shadow-[0_1px_4px_rgba(41,50,65,0.08)] sm:left-3 sm:top-3 sm:text-[14px]">
           {hasPublishedPrice ? `MOQ ${product.moq} pcs` : 'MOQ on request'}
         </span>
       </Link>
 
       <div className="flex flex-1 flex-col p-3.5 sm:p-5">
-        <p className="text-[8.5px] font-semibold uppercase tracking-[0.16em] text-muted sm:text-[10px]">
+        <p className="text-[8.5px] font-semibold uppercase tracking-[0.16em] text-muted sm:text-[14.5px]">
           {product.cardLabel}
         </p>
         <h3 className="mt-1.5">
           <Link
             to={`/catalogue/${product.slug}`}
-            className="font-serif text-[17px] leading-snug text-gunmetal transition-colors hover:text-yinmn sm:text-[21px]"
+            className="font-serif text-[18px] leading-snug text-gunmetal transition-colors hover:text-yinmn sm:text-[22px]"
           >
             {product.name}
           </Link>
         </h3>
-        <p className="mt-1.5 line-clamp-2 text-[11.5px] leading-relaxed text-muted sm:mt-2 sm:text-[12.5px]">
+        <p className="mt-1.5 line-clamp-1 text-[14.5px] leading-relaxed text-muted sm:mt-2 sm:text-[14px]">
           {product.shortDescription}
         </p>
-        <p className="mt-2 line-clamp-2 text-[10px] leading-relaxed text-gunmetal/55 sm:text-[11px]">
-          {product.specLine ?? 'Specifications confirmed on your quote.'}
-        </p>
+
+        <div className="mt-2 flex flex-wrap gap-1.5">
+          {product.methods.slice(0, 2).map((method) => (
+            <span
+              key={method}
+              className="rounded-md border border-line bg-mist px-2.5 py-1.5 text-[14px] font-semibold leading-none text-gunmetal"
+            >
+              {method}
+            </span>
+          ))}
+          {product.specLine && (
+            <span
+              title={product.specLine}
+              className="max-w-full truncate rounded-md border border-line bg-white px-2.5 py-1.5 text-[14px] font-semibold leading-none text-gunmetal/80"
+            >
+              {product.specLine.replace(/^Specs:\s*/i, '')}
+            </span>
+          )}
+        </div>
 
         <div className="mt-auto pt-3.5 sm:pt-4">
           <div className="border-t border-line pt-3 sm:pt-3.5">
@@ -61,7 +77,7 @@ export function ProductCard({ product }: { product: Product }) {
                   <span className="text-[15px] font-semibold text-gunmetal sm:text-[17px]">
                     {formatINR(product.price!)}
                   </span>
-                  <span className="text-[10px] text-muted sm:text-[11px]">
+                  <span className="text-[14.5px] text-muted sm:text-[14px]">
                     {' '}
                     / pc <span className="text-muted/80">(indicative)</span>
                   </span>
@@ -69,7 +85,7 @@ export function ProductCard({ product }: { product: Product }) {
                 <button
                   type="button"
                   onClick={handleAddMoq}
-                  className="inline-flex items-center gap-1 rounded-md bg-sienna px-2.5 py-2 text-[10.5px] font-semibold text-white transition-colors duration-200 hover:bg-[#d95c3e] sm:px-3 sm:text-[12px]"
+                  className="inline-flex items-center gap-1 rounded-md bg-sienna px-2.5 py-2 text-[15px] font-semibold text-white transition-colors duration-200 hover:bg-[#d95c3e] sm:px-3 sm:text-[15px]"
                 >
                   + Add MOQ ({product.moq})
                 </button>
@@ -77,14 +93,14 @@ export function ProductCard({ product }: { product: Product }) {
             ) : (
               <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-2.5">
                 <div className="leading-tight">
-                  <span className="block text-[12px] font-semibold text-gunmetal sm:text-[13.5px]">
+                  <span className="block text-[15px] font-semibold text-gunmetal sm:text-[15px]">
                     Price on request
                   </span>
-                  <span className="text-[10px] text-muted sm:text-[10.5px]">MOQ confirmed on quote</span>
+                  <span className="text-[14.5px] text-muted sm:text-[15px]">MOQ confirmed on quote</span>
                 </div>
                 <Link
                   to={`/quote?product=${product.slug}`}
-                  className="inline-flex items-center gap-1 rounded-md border border-sienna/45 px-2.5 py-2 text-[10.5px] font-semibold text-sienna transition-colors duration-200 hover:bg-sienna hover:text-white sm:px-3 sm:text-[12px]"
+                  className="inline-flex items-center gap-1 rounded-md border border-sienna/45 px-2.5 py-2 text-[15px] font-semibold text-sienna transition-colors duration-200 hover:bg-sienna hover:text-white sm:px-3 sm:text-[15px]"
                 >
                   Request Quote
                 </Link>

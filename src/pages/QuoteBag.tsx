@@ -15,9 +15,9 @@ const CATEGORY_PANEL: Record<CategoryId, string> = {
 };
 
 const PILL_DARK =
-  'inline-flex items-center justify-center gap-2 rounded-full bg-sienna px-6 py-3 text-[12.5px] font-semibold text-white transition-colors duration-200 hover:bg-[#d95c3e]';
+  'inline-flex items-center justify-center gap-2 rounded-full bg-sienna px-6 py-3 text-[14px] font-semibold text-white transition-colors duration-200 hover:bg-[#d95c3e]';
 const PILL_LIGHT =
-  'inline-flex items-center justify-center gap-2 rounded-full border border-sienna/45 bg-white px-6 py-3 text-[12.5px] font-semibold text-sienna transition-colors duration-200 hover:bg-sienna hover:text-white';
+  'inline-flex items-center justify-center gap-2 rounded-full border border-sienna/45 bg-white px-6 py-3 text-[14px] font-semibold text-sienna transition-colors duration-200 hover:bg-sienna hover:text-white';
 
 interface BagSliderProps {
   items: BagLineView[];
@@ -134,7 +134,7 @@ function BagSlider({ items, updateQty, removeItem }: BagSliderProps) {
                             />
                           ))}
                           {item.colour && (
-                            <span className="ml-1 truncate text-[9px] font-medium uppercase tracking-[0.12em] text-muted">
+                            <span className="ml-1 truncate text-[15px] font-medium uppercase tracking-[0.12em] text-muted">
                               {item.colour}
                             </span>
                           )}
@@ -147,15 +147,15 @@ function BagSlider({ items, updateQty, removeItem }: BagSliderProps) {
                       >
                         {product.name}
                       </Link>
-                      <p className="mt-1.5 line-clamp-2 text-[11px] leading-relaxed text-muted">
+                      <p className="mt-1.5 line-clamp-2 text-[14px] leading-relaxed text-muted">
                         {product.shortDescription}
                       </p>
                       {variants.length > 0 && (
-                        <p className="mt-2 text-[10.5px] font-medium leading-snug text-gunmetal/75">
+                        <p className="mt-2 text-[15px] font-medium leading-snug text-gunmetal/75">
                           {variants.join(' · ')}
                         </p>
                       )}
-                      <p className="mt-1 line-clamp-2 text-[10px] leading-relaxed text-muted">
+                      <p className="mt-1 line-clamp-2 text-[14.5px] leading-relaxed text-muted">
                         {product.moq != null
                           ? `MOQ ${product.moq} pcs${product.moqNote ? ` (${product.moqNote})` : ''}`
                           : 'MOQ confirmed on quote'}
@@ -169,13 +169,13 @@ function BagSlider({ items, updateQty, removeItem }: BagSliderProps) {
                                 <span className="text-[18px] font-semibold tracking-tight text-gunmetal">
                                   {formatINR(product.price!)}
                                 </span>
-                                <span className="ml-1 text-[10px] text-muted">/ pc · indicative</span>
+                                <span className="ml-1 text-[14.5px] text-muted">/ pc · indicative</span>
                               </p>
                             ) : (
-                              <p className="text-[13px] font-semibold text-gunmetal">Price on request</p>
+                              <p className="text-[14.5px] font-semibold text-gunmetal">Price on request</p>
                             )}
                             {isActive && hasPrice && (
-                              <p className="text-[12px] font-semibold text-sienna">
+                              <p className="text-[15px] font-semibold text-sienna">
                                 = {formatINR(item.lineTotal ?? 0)}
                               </p>
                             )}
@@ -183,7 +183,7 @@ function BagSlider({ items, updateQty, removeItem }: BagSliderProps) {
 
                           {isActive ? (
                             <div className="mt-3 flex items-center justify-between gap-3">
-                              <span className="text-[9.5px] font-semibold uppercase tracking-[0.16em] text-gunmetal/50">
+                              <span className="text-[14px] font-semibold uppercase tracking-[0.16em] text-gunmetal/50">
                                 Qty
                               </span>
                               <div className="inline-flex items-stretch overflow-hidden rounded-full border border-gunmetal/15">
@@ -203,7 +203,7 @@ function BagSlider({ items, updateQty, removeItem }: BagSliderProps) {
                                   max={100000}
                                   value={item.qty}
                                   onChange={(event) => updateQty(item.key, Number(event.target.value))}
-                                  className="w-14 border-x border-gunmetal/10 bg-transparent px-1 py-2 text-center text-[12.5px] font-semibold text-gunmetal focus:outline-none"
+                                  className="w-14 border-x border-gunmetal/10 bg-transparent px-1 py-2 text-center text-[14px] font-semibold text-gunmetal focus:outline-none"
                                 />
                                 <button
                                   type="button"
@@ -222,7 +222,7 @@ function BagSlider({ items, updateQty, removeItem }: BagSliderProps) {
                                 event.stopPropagation();
                                 setActive(index);
                               }}
-                              className="mt-3 w-full rounded-full bg-cream py-2 text-[11.5px] font-semibold text-gunmetal transition-colors hover:bg-gunmetal hover:text-white"
+                              className="mt-3 w-full rounded-full bg-cream py-2 text-[14.5px] font-semibold text-gunmetal transition-colors hover:bg-gunmetal hover:text-white"
                             >
                               Open item
                             </button>
@@ -314,7 +314,7 @@ export function QuoteBag() {
           {items.length === 0 ? (
             <div className="mx-auto max-w-xl rounded-[2rem] bg-[#f6f1e7] px-6 py-12 text-center sm:px-10 sm:py-14">
               <h2 className="font-serif text-[24px] text-gunmetal sm:text-[28px]">Your Quote Bag is empty.</h2>
-              <p className="mt-2 text-[13px] leading-relaxed text-muted">
+              <p className="mt-2 text-[14.5px] leading-relaxed text-muted">
                 Add products at their MOQ from the catalogue. For products marked “Price on request”, use
                 “Request Quote” on the product card instead.
               </p>
@@ -342,7 +342,7 @@ export function QuoteBag() {
                     clearBag();
                     showToast('Quote Bag cleared.', 'info');
                   }}
-                  className="rounded-full border border-gunmetal/15 px-4 py-2 text-[11.5px] font-medium text-muted transition-colors hover:border-sienna hover:text-sienna"
+                  className="rounded-full border border-gunmetal/15 px-4 py-2 text-[14.5px] font-medium text-muted transition-colors hover:border-sienna hover:text-sienna"
                 >
                   Clear bag
                 </button>
@@ -363,12 +363,12 @@ export function QuoteBag() {
                 <div className="space-y-4">
                   <div className="rounded-[1.5rem] border border-gunmetal/10 bg-white p-5">
                     <h3 className="font-serif text-[18px] text-gunmetal">Good to know</h3>
-                    <p className="mt-2 text-[12px] leading-relaxed text-muted">
+                    <p className="mt-2 text-[15px] leading-relaxed text-muted">
                       Quantities cannot go below the verified MOQ. MOQ values marked “subject to verification” are
                       checked by our sales desk before the quotation is issued.
                     </p>
                   </div>
-                  <div className="rounded-[1.5rem] bg-cream/70 p-5 text-[12px] leading-relaxed text-muted">
+                  <div className="rounded-[1.5rem] bg-cream/70 p-5 text-[15px] leading-relaxed text-muted">
                     Need help with artwork or specifications? Call our Pune sales desk at{' '}
                     <a
                       href="tel:+919822121283"
@@ -384,7 +384,7 @@ export function QuoteBag() {
                 <aside className="lg:sticky lg:top-24 lg:self-start">
                   <div className="rounded-[1.75rem] bg-gunmetal p-6 text-white">
                     <p className="eyebrow text-white/50">Indicative summary</p>
-                    <dl className="mt-4 space-y-2.5 text-[13px]">
+                    <dl className="mt-4 space-y-2.5 text-[14.5px]">
                       <div className="flex items-center justify-between gap-3">
                         <dt className="text-white/65">Total units</dt>
                         <dd className="font-medium">{count}</dd>
@@ -394,20 +394,20 @@ export function QuoteBag() {
                         <dd className="font-serif text-[24px] leading-none">{formatINR(subtotal)}</dd>
                       </div>
                     </dl>
-                    <p className="mt-3 text-[11.5px] leading-relaxed text-white/55">
+                    <p className="mt-3 text-[14.5px] leading-relaxed text-white/55">
                       Indicative only. Prices are starting prices per piece and exclude GST and delivery. Your final
                       quotation confirms pricing, MOQ, artwork proof, production time and delivery.
                     </p>
                     <Link
                       to="/quote"
-                      className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-sienna px-5 py-3 text-[12.5px] font-semibold text-white transition-colors hover:bg-white hover:text-gunmetal"
+                      className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-sienna px-5 py-3 text-[14px] font-semibold text-white transition-colors hover:bg-white hover:text-gunmetal"
                     >
                       Request Final Quote
                       <span aria-hidden="true">→</span>
                     </Link>
                     <Link
                       to="/catalogue"
-                      className="mt-3 block text-center text-[12px] font-medium text-white/65 transition-colors hover:text-white"
+                      className="mt-3 block text-center text-[15px] font-medium text-white/65 transition-colors hover:text-white"
                     >
                       Continue browsing catalogue
                     </Link>

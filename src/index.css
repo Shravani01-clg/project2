@@ -4,7 +4,7 @@
 
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-serif: "Newsreader", ui-serif, Georgia, "Times New Roman", serif;
+  --font-serif: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --color-yinmn: #3d5a80;
   --color-yinmn-dark: #32496a;
@@ -83,6 +83,12 @@
   transform: none;
 }
 
+/* Smooth transitions for interactive elements across the site. */
+a,
+button {
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
 /* Orange accent line that grows in from the left. */
 @keyframes accent-grow {
   from {
@@ -124,6 +130,11 @@
 }
 .fade-up {
   animation: fade-up 0.55s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+/* Smooth page entry animation used on route changes. */
+.page-enter {
+  animation: fade-up 0.4s cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
 
 /* Progress bar on the active hero slideshow thumbnail. */

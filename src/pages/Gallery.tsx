@@ -33,9 +33,9 @@ export function Gallery() {
                     />
                   </div>
                   <figcaption className="flex flex-1 flex-col p-5">
-                    <p className="text-[9.5px] font-semibold uppercase tracking-[0.15em] text-yinmn">{item.category}</p>
+                    <p className="text-[14px] font-semibold uppercase tracking-[0.15em] text-yinmn">{item.category}</p>
                     <h2 className="mt-1.5 font-serif text-[20px] leading-snug text-gunmetal">{item.title}</h2>
-                    <p className="mt-2 text-[12.5px] leading-relaxed text-muted">{item.description}</p>
+                    <p className="mt-2 text-[14px] leading-relaxed text-muted">{item.description}</p>
                   </figcaption>
                 </figure>
               </Reveal>

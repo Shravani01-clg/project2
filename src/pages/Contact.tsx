@@ -97,14 +97,14 @@ export function Contact() {
               {COMPANY.offices.map((office) => (
                 <div key={office.name} className="rounded-lg border border-line p-5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <p className="text-[10.5px] font-semibold uppercase tracking-[0.15em] text-yinmn">{office.role}</p>
-                    <span className="text-[11px] text-muted">Pin {office.pin}</span>
+                    <p className="text-[15px] font-semibold uppercase tracking-[0.15em] text-yinmn">{office.role}</p>
+                    <span className="text-[14px] text-muted">Pin {office.pin}</span>
                   </div>
                   <h3 className="mt-1.5 font-serif text-[22px] text-gunmetal">{office.name}</h3>
-                  <address className="mt-2 text-[13px] not-italic leading-relaxed text-gunmetal/80">
+                  <address className="mt-2 text-[14.5px] not-italic leading-relaxed text-gunmetal/80">
                     {office.address}
                   </address>
-                  <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-[12.5px]">
+                  <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-[14px]">
                     <a href={`tel:${office.phoneRaw}`} className="font-medium text-yinmn hover:underline">
                       {office.phone}
                     </a>
@@ -129,8 +129,8 @@ export function Contact() {
               ))}
             </div>
 
-            <div className="mt-5 rounded-lg border border-line bg-mist p-5 text-[12.5px] leading-relaxed text-gunmetal/80">
-              <h3 className="text-[11px] font-semibold uppercase tracking-[0.15em] text-gunmetal">
+            <div className="mt-5 rounded-lg border border-line bg-mist p-5 text-[14px] leading-relaxed text-gunmetal/80">
+              <h3 className="text-[14px] font-semibold uppercase tracking-[0.15em] text-gunmetal">
                 Commercial desk hours
               </h3>
               <p className="mt-2">Monday – Saturday: 10:00 AM – 7:30 PM</p>
@@ -151,7 +151,7 @@ export function Contact() {
           {/* Contact form */}
           <div>
             <h2 className="font-serif text-[26px] text-gunmetal">Send us a message</h2>
-            <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted">
+            <p className="mt-1.5 text-[14px] leading-relaxed text-muted">
               For product quotes with quantities and artwork, the{' '}
               <a href="/quote" className="font-medium text-yinmn hover:underline">
                 custom quotation form
@@ -165,7 +165,7 @@ export function Contact() {
                   <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-yinmn text-white">✓</span>
                   <div>
                     <h3 className="font-serif text-[22px] text-gunmetal">Message received</h3>
-                    <p className="mt-1 text-[13px] leading-relaxed text-muted">
+                    <p className="mt-1 text-[14.5px] leading-relaxed text-muted">
                       Thank you. Our Pune sales desk will get back to you. Your message reference is{' '}
                       <span className="font-mono font-semibold text-yinmn">{reference}</span>.
                     </p>
@@ -177,7 +177,7 @@ export function Contact() {
                     setStatus('idle');
                     setReference('');
                   }}
-                  className="mt-5 rounded-md border border-sienna/45 px-4 py-2 text-[12.5px] font-semibold text-sienna transition-colors hover:bg-sienna hover:text-white"
+                  className="mt-5 rounded-md border border-sienna/45 px-4 py-2 text-[14px] font-semibold text-sienna transition-colors hover:bg-sienna hover:text-white"
                 >
                   Send another message
                 </button>
@@ -201,7 +201,7 @@ export function Contact() {
                       placeholder="Your full name"
                     />
                     {errors.name && (
-                      <p id="contact-name-error" role="alert" className="mt-1.5 text-[11.5px] font-medium text-[#a43d2c]">
+                      <p id="contact-name-error" role="alert" className="mt-1.5 text-[14.5px] font-medium text-[#a43d2c]">
                         {errors.name}
                       </p>
                     )}
@@ -236,7 +236,7 @@ export function Contact() {
                       placeholder="name@company.com"
                     />
                     {errors.email && (
-                      <p id="contact-email-error" role="alert" className="mt-1.5 text-[11.5px] font-medium text-[#a43d2c]">
+                      <p id="contact-email-error" role="alert" className="mt-1.5 text-[14.5px] font-medium text-[#a43d2c]">
                         {errors.email}
                       </p>
                     )}
@@ -257,7 +257,7 @@ export function Contact() {
                       placeholder="+91 98221 21283"
                     />
                     {errors.phone && (
-                      <p id="contact-phone-error" role="alert" className="mt-1.5 text-[11.5px] font-medium text-[#a43d2c]">
+                      <p id="contact-phone-error" role="alert" className="mt-1.5 text-[14.5px] font-medium text-[#a43d2c]">
                         {errors.phone}
                       </p>
                     )}
@@ -278,14 +278,14 @@ export function Contact() {
                     placeholder="Tell us what you need — products, quantity, delivery location."
                   />
                   {errors.message && (
-                    <p id="contact-message-error" role="alert" className="mt-1.5 text-[11.5px] font-medium text-[#a43d2c]">
+                    <p id="contact-message-error" role="alert" className="mt-1.5 text-[14.5px] font-medium text-[#a43d2c]">
                       {errors.message}
                     </p>
                   )}
                 </div>
 
                 {status === 'error' && (
-                  <div role="alert" className="rounded-md border border-[#e5b8ae] bg-[#fdf3f0] px-4 py-3 text-[12.5px] leading-relaxed text-[#8a3323]">
+                  <div role="alert" className="rounded-md border border-[#e5b8ae] bg-[#fdf3f0] px-4 py-3 text-[14px] leading-relaxed text-[#8a3323]">
                     {errorMessage}
                   </div>
                 )}
@@ -293,7 +293,7 @@ export function Contact() {
                 <button type="submit" disabled={status === 'submitting'} className={cn(btnPrimary, 'w-full sm:w-auto')}>
                   {status === 'submitting' ? 'Sending…' : 'Send Message'}
                 </button>
-                <p className="text-[11px] leading-relaxed text-muted">
+                <p className="text-[14px] leading-relaxed text-muted">
                   Your details are used only to respond to this enquiry. See our{' '}
                   <a href="/privacy-policy" className="font-medium text-yinmn hover:underline">
                     Privacy Policy

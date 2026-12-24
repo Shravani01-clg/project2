@@ -64,12 +64,12 @@ export function LegalPage({ kind }: { kind: LegalKind }) {
               <section key={section.heading} className="mb-8">
                 <h2 className="font-serif text-[22px] leading-snug text-gunmetal sm:text-[25px]">{section.heading}</h2>
                 {section.paragraphs?.map((paragraph) => (
-                  <p key={paragraph} className="mt-3 text-[13.5px] leading-relaxed text-gunmetal/80">
+                  <p key={paragraph} className="mt-3 text-[15px] leading-relaxed text-gunmetal/80">
                     {paragraph}
                   </p>
                 ))}
                 {section.bullets && (
-                  <ul className="mt-3 space-y-2 text-[13px] leading-relaxed text-gunmetal/80">
+                  <ul className="mt-3 space-y-2 text-[14.5px] leading-relaxed text-gunmetal/80">
                     {section.bullets.map((bullet) => (
                       <li key={bullet} className="flex gap-2.5">
                         <span aria-hidden="true" className="mt-[8px] h-1.5 w-1.5 shrink-0 rounded-full bg-yinmn/70" />
@@ -83,7 +83,7 @@ export function LegalPage({ kind }: { kind: LegalKind }) {
           </article>
 
           <aside className="lg:sticky lg:top-24 lg:self-start">
-            <div className="rounded-lg border border-line bg-mist p-5 text-[12.5px] leading-relaxed text-gunmetal/80">
+            <div className="rounded-lg border border-line bg-mist p-5 text-[14px] leading-relaxed text-gunmetal/80">
               <h2 className="font-serif text-[20px] text-gunmetal">Questions about this policy?</h2>
               <p className="mt-2">
                 Contact our commercial desk and we will help with your order, quotation or data request.
@@ -97,7 +97,7 @@ export function LegalPage({ kind }: { kind: LegalKind }) {
                   {COMPANY.email}
                 </a>
               </p>
-              <p className="mt-3 text-[11.5px] text-muted">
+              <p className="mt-3 text-[14.5px] text-muted">
                 {COMPANY.legalName}
                 <br />
                 2nd Floor, Ankita Chambers, 351, Chhatrapati Shivaji Maharaj Rd, Mandai, Shukrawar Peth, Pune 411002

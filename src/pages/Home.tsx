@@ -113,7 +113,7 @@ function HeroSlideshow() {
         <p className="eyebrow text-gunmetal/60">What we print on</p>
         <p className="flex items-baseline gap-1 font-serif text-gunmetal">
           <span className="text-[22px] leading-none">{String(active + 1).padStart(2, '0')}</span>
-          <span className="text-[11px] text-gunmetal/45">/ {total}</span>
+          <span className="text-[14px] text-gunmetal/45">/ {total}</span>
         </p>
       </div>
 
@@ -167,12 +167,12 @@ function HeroSlideshow() {
                   <div className="px-1.5 pt-3 pb-1">
                     <div className="flex items-center gap-2">
                       <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-sienna" />
-                      <span className="text-[9.5px] font-semibold tracking-[0.2em] text-yinmn uppercase">
+                      <span className="text-[14px] font-semibold tracking-[0.2em] text-yinmn uppercase">
                         Printed on
                       </span>
                     </div>
                     <p className="mt-1 font-serif text-[19px] leading-tight text-gunmetal sm:text-[20px]">{slide.name}</p>
-                    <p className="mt-0.5 text-[11px] leading-snug text-muted">{slide.methods}</p>
+                    <p className="mt-0.5 text-[14px] leading-snug text-muted">{slide.methods}</p>
                   </div>
                 </div>
               </div>
@@ -274,7 +274,7 @@ export function Home() {
               Your Branded Fleet.
             </h1>
             <p
-              className="hero-enter mt-5 max-w-[50ch] text-[13.5px] leading-relaxed text-gunmetal/75 sm:text-[14.5px]"
+              className="hero-enter mt-5 max-w-[50ch] text-[15px] leading-relaxed text-gunmetal/75 sm:text-[14.5px]"
               style={{ animationDelay: '625ms' }}
             >
               Factory-direct corporate apparel, caps, umbrellas, and laptop backpacks with Pantone
@@ -301,8 +301,8 @@ export function Home() {
               <div className="grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4">
                 {STATS.map((stat) => (
                   <div key={stat.label}>
-                    <p className="font-serif text-[24px] leading-none text-gunmetal sm:text-[27px]">{stat.value}</p>
-                    <p className="mt-1.5 text-[10.5px] leading-snug text-gunmetal/60 sm:text-[11px]">{stat.label}</p>
+                    <p className="font-serif text-[24px] leading-none text-yinmn sm:text-[27px]">{stat.value}</p>
+                    <p className="mt-1.5 text-[15px] leading-snug text-gunmetal/60 sm:text-[14px]">{stat.label}</p>
                   </div>
                 ))}
               </div>
@@ -316,9 +316,8 @@ export function Home() {
         <div className="container-page py-14 sm:py-16 lg:py-20">
           <Reveal className="text-center">
             <h2 className="font-serif text-[26px] tracking-[0.05em] text-gunmetal sm:text-[32px]">FEATURED PRODUCTS</h2>
-            <p className="mx-auto mt-3 max-w-2xl text-[12.5px] leading-relaxed text-muted sm:text-[13.5px]">
-              Indicative starting INR prices and minimum order quantities (MOQs) from the Systemagic
-              workbook. Click any card to add MOQ units to your Quote Bag.
+            <p className="mx-auto mt-3 max-w-2xl text-[14px] leading-relaxed text-muted sm:text-[15px]">
+              Indicative starting INR prices and MOQs. Click a card to add MOQ units to your Quote Bag.
             </p>
           </Reveal>
 
@@ -339,7 +338,7 @@ export function Home() {
                       aria-selected={selected}
                       onClick={() => setActiveTab(tab.id)}
                       className={cn(
-                        'relative whitespace-nowrap pb-3 text-[12.5px] font-medium transition-colors duration-200',
+                        'relative whitespace-nowrap pb-3 text-[14px] font-medium transition-colors duration-200',
                         selected ? 'text-sienna' : 'text-gunmetal/65 hover:text-gunmetal',
                       )}
                     >
@@ -375,7 +374,7 @@ export function Home() {
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
                   placeholder="Search hoodies, caps, 900D..."
-                  className="w-full rounded-md border border-line bg-white py-2.5 pl-9 pr-3 text-[12.5px] text-gunmetal placeholder:text-muted/65 transition-colors focus:border-yinmn focus:outline-none"
+                  className="w-full rounded-md border border-line bg-white py-2.5 pl-9 pr-3 text-[14px] text-gunmetal placeholder:text-muted/65 transition-colors focus:border-yinmn focus:outline-none"
                 />
               </div>
             </div>
@@ -392,7 +391,7 @@ export function Home() {
           ) : (
             <div className="mt-10 rounded-lg border border-dashed border-[#cbd8e3] bg-mist px-6 py-12 text-center">
               <p className="font-serif text-[20px] text-gunmetal">No products match your search.</p>
-              <p className="mt-2 text-[13px] text-muted">
+              <p className="mt-2 text-[14.5px] text-muted">
                 Try a different keyword, or clear the search to see all 17 products.
               </p>
               <button
@@ -401,14 +400,14 @@ export function Home() {
                   setQuery('');
                   setActiveTab('all');
                 }}
-                className="mt-5 rounded-md border border-sienna/45 px-4 py-2 text-[12.5px] font-semibold text-sienna transition-colors hover:bg-sienna hover:text-white"
+                className="mt-5 rounded-md border border-sienna/45 px-4 py-2 text-[14px] font-semibold text-sienna transition-colors hover:bg-sienna hover:text-white"
               >
                 Clear search
               </button>
             </div>
           )}
 
-          <p className="mt-7 text-center text-[11.5px] text-muted">
+          <p className="mt-7 text-center text-[14.5px] text-muted">
             Prices are indicative starting prices per piece and exclude GST. Final pricing is confirmed in your
             written quotation.{' '}
             <Link to="/catalogue" className="font-medium text-yinmn hover:underline">
@@ -428,13 +427,13 @@ export function Home() {
               <br />
               One accountable factory.
             </h2>
-            <p className="mt-4 max-w-md text-[13.5px] leading-relaxed text-gunmetal/70">
+            <p className="mt-4 max-w-md text-[15px] leading-relaxed text-gunmetal/70">
               Automatic screen printing carousels, multi-head computerized embroidery, industrial DTF lines
               and large-format sublimation — all under one roof at our Mandai works in Pune.
             </p>
             <Link
               to="/capabilities"
-              className="mt-6 inline-flex items-center gap-2 text-[13px] font-semibold text-yinmn transition-colors hover:text-yinmn-dark"
+              className="mt-6 inline-flex items-center gap-2 text-[14.5px] font-semibold text-yinmn transition-colors hover:text-yinmn-dark"
             >
               Explore capabilities <span aria-hidden="true">→</span>
             </Link>
@@ -452,7 +451,7 @@ export function Home() {
                     <span className="block font-serif text-[19px] text-gunmetal transition-colors group-hover:text-yinmn">
                       {technique.name}
                     </span>
-                    <span className="mt-0.5 block text-[12px] leading-relaxed text-muted">{technique.tagline}</span>
+                    <span className="mt-0.5 block text-[15px] leading-relaxed text-muted">{technique.tagline}</span>
                   </span>
                 </Link>
               </Reveal>
@@ -485,7 +484,7 @@ export function Home() {
               </div>
             ))}
           </div>
-          <p className="mt-6 text-center text-[12px] text-muted">
+          <p className="mt-6 text-center text-[15px] text-muted">
             <Link to="/clients" className="font-medium text-yinmn hover:underline">
               See client stories and verified reviews →
             </Link>
@@ -501,7 +500,7 @@ export function Home() {
             <h2 className="mt-2 max-w-xl font-serif text-[26px] leading-[1.2] sm:text-[32px]">
               Ready for factory-direct bulk pricing?
             </h2>
-            <p className="mt-2 max-w-xl text-[13px] leading-relaxed text-white/70">
+            <p className="mt-2 max-w-xl text-[14.5px] leading-relaxed text-white/70">
               Send your logo artwork and quantities. Our Pune technical sales managers respond within 2 to 4
               business hours with volume tiers and free digital mockups.
             </p>
@@ -509,13 +508,13 @@ export function Home() {
           <div className="flex flex-wrap gap-3">
             <Link
               to="/quote"
-              className="inline-flex items-center justify-center rounded-md bg-white px-5 py-3 text-[13px] font-semibold text-gunmetal transition-colors hover:bg-cyan"
+              className="inline-flex items-center justify-center rounded-md bg-white px-5 py-3 text-[14.5px] font-semibold text-gunmetal transition-colors hover:bg-cyan"
             >
               Request Final Quote
             </Link>
             <a
               href={`tel:${COMPANY.phoneMandaiRaw}`}
-              className="inline-flex items-center justify-center rounded-md border border-white/35 px-5 py-3 text-[13px] font-semibold text-white transition-colors hover:bg-white/10"
+              className="inline-flex items-center justify-center rounded-md border border-white/35 px-5 py-3 text-[14.5px] font-semibold text-white transition-colors hover:bg-white/10"
             >
               Call {COMPANY.phoneMandai}
             </a>

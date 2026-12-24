@@ -60,7 +60,7 @@ export function About() {
               </span>{' '}
               in Pune
             </h2>
-            <div className="mt-5 space-y-4 text-[13.5px] leading-relaxed text-gunmetal/80">
+            <div className="mt-5 space-y-4 text-[15px] leading-relaxed text-gunmetal/80">
               <p>
                 From the initial launch of our commercial printing operations, {COMPANY.legalName} has committed to
                 elevating the standard of promotional apparel and corporate gifting throughout Pune and PCMC. We
@@ -88,7 +88,7 @@ export function About() {
                   <dd className="font-serif text-[26px] leading-none text-gunmetal transition-colors duration-300 group-hover:text-sienna sm:text-[30px]">
                     {fact.value}
                   </dd>
-                  <dt className="mt-1.5 text-[11px] leading-snug text-muted">{fact.label}</dt>
+                  <dt className="mt-1.5 text-[14px] leading-snug text-muted">{fact.label}</dt>
                 </div>
               ))}
             </dl>
@@ -106,7 +106,7 @@ export function About() {
                 className="h-16 w-auto object-contain"
               />
               <h3 className="mt-5 font-serif text-[21px] text-gunmetal">Why teams choose Systemagic</h3>
-              <ul className="mt-3 space-y-2.5 text-[12.5px] leading-relaxed text-gunmetal/80">
+              <ul className="mt-3 space-y-2.5 text-[14px] leading-relaxed text-gunmetal/80">
                 <li className="flex gap-2">
                   <span aria-hidden="true" className="text-sienna">✓</span>
                   <span>100% on-site manufacturing at our Mandai works — no job-work hand-offs.</span>
@@ -150,7 +150,7 @@ export function About() {
                   aria-hidden="true"
                   className="mx-auto mt-2 block h-[2px] w-8 origin-center scale-x-50 rounded-full bg-sienna/70 transition-transform duration-300 group-hover:scale-x-100"
                 />
-                <p className="mt-2 text-[11px] text-gunmetal/65">{stat.label}</p>
+                <p className="mt-2 text-[14px] text-gunmetal/65">{stat.label}</p>
               </div>
             </Reveal>
           ))}
@@ -171,7 +171,7 @@ export function About() {
                 Our works
               </p>
               <h2 className="mt-2 font-serif text-[26px] text-gunmetal">Machinery at our Mandai facility</h2>
-              <ul className="mt-4 space-y-2.5 text-[13px] leading-relaxed text-gunmetal/80">
+              <ul className="mt-4 space-y-2.5 text-[14.5px] leading-relaxed text-gunmetal/80">
                 {MACHINERY.map((item) => (
                   <li key={item} className="flex gap-2">
                     <span aria-hidden="true" className="text-sienna">·</span>
@@ -181,7 +181,7 @@ export function About() {
               </ul>
               <Link
                 to="/capabilities"
-                className="mt-5 inline-flex items-center gap-2 text-[12.5px] font-semibold text-yinmn transition-colors hover:text-sienna"
+                className="mt-5 inline-flex items-center gap-2 text-[14px] font-semibold text-yinmn transition-colors hover:text-sienna"
               >
                 See printing capabilities{' '}
                 <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">
@@ -201,7 +201,7 @@ export function About() {
                 Certificates
               </p>
               <h2 className="mt-2 font-serif text-[26px] text-gunmetal">Registrations on file</h2>
-              <ul className="mt-4 space-y-2.5 text-[13px] leading-relaxed text-gunmetal/80">
+              <ul className="mt-4 space-y-2.5 text-[14.5px] leading-relaxed text-gunmetal/80">
                 {CERTIFICATES.map((item) => (
                   <li key={item} className="flex gap-2">
                     <span aria-hidden="true" className="text-sienna">✓</span>
@@ -209,7 +209,7 @@ export function About() {
                   </li>
                 ))}
               </ul>
-              <p className="mt-4 text-[12px] leading-relaxed text-muted">
+              <p className="mt-4 text-[15px] leading-relaxed text-muted">
                 Certificates are published on the company’s certificate page. Ask our sales desk for copies or the
                 relevant compliance documents with your quotation.
               </p>
@@ -237,12 +237,12 @@ export function About() {
                     aria-hidden="true"
                     className="absolute inset-y-0 left-0 w-[3px] origin-top scale-y-0 bg-sienna transition-transform duration-500 ease-out group-hover:scale-y-100"
                   />
-                  <p className="text-[10.5px] font-semibold uppercase tracking-[0.15em] text-sienna">{office.role}</p>
+                  <p className="text-[15px] font-semibold uppercase tracking-[0.15em] text-sienna">{office.role}</p>
                   <h3 className="mt-1.5 font-serif text-[24px] text-gunmetal transition-colors duration-300 group-hover:text-sienna">
                     {office.name}
                   </h3>
-                  <p className="mt-3 text-[13px] leading-relaxed text-gunmetal/80">{office.address}</p>
-                  <p className="mt-4 text-[13px]">
+                  <p className="mt-3 text-[14.5px] leading-relaxed text-gunmetal/80">{office.address}</p>
+                  <p className="mt-4 text-[14.5px]">
                     <span className="text-muted">Direct phone: </span>
                     <a href={`tel:${office.phoneRaw}`} className="font-medium text-yinmn hover:text-sienna hover:underline">
                       {office.phone}
@@ -253,7 +253,7 @@ export function About() {
                       href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Systemagic Printers ${office.name} Pune`)}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="rounded-md border border-line px-3.5 py-2 text-[12px] font-medium text-gunmetal transition-colors hover:border-sienna hover:text-sienna"
+                      className="rounded-md border border-line px-3.5 py-2 text-[15px] font-medium text-gunmetal transition-colors hover:border-sienna hover:text-sienna"
                     >
                       Get directions
                     </a>
@@ -261,7 +261,7 @@ export function About() {
                       href={`${COMPANY.whatsapp}?text=${encodeURIComponent('Hello Systemagic Printers, I would like to schedule an on-site meeting.')}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="rounded-md border border-line px-3.5 py-2 text-[12px] font-medium text-gunmetal transition-colors hover:border-sienna hover:text-sienna"
+                      className="rounded-md border border-line px-3.5 py-2 text-[15px] font-medium text-gunmetal transition-colors hover:border-sienna hover:text-sienna"
                     >
                       WhatsApp
                     </a>

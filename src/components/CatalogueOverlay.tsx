@@ -140,7 +140,7 @@ export function CatalogueOverlay({ open, initialFilter = 'all', initialQuery = '
         value={query}
         onChange={(event) => setQuery(event.target.value)}
         placeholder="Search products or fabrics..."
-        className="w-full rounded-full border border-gunmetal/15 bg-white py-2 pl-10 pr-4 text-[12.5px] text-gunmetal placeholder:text-muted/60 transition-colors focus:border-sienna focus:outline-none"
+        className="w-full rounded-full border border-gunmetal/15 bg-white py-2 pl-10 pr-4 text-[14px] text-gunmetal placeholder:text-muted/60 transition-colors focus:border-sienna focus:outline-none"
       />
     </div>
   );
@@ -159,7 +159,7 @@ export function CatalogueOverlay({ open, initialFilter = 'all', initialQuery = '
           <div className="flex items-center justify-between gap-4">
             <p className="flex items-baseline gap-2.5">
               <span className="font-serif text-[20px] leading-none text-gunmetal sm:text-[23px]">Catalogue</span>
-              <span className="hidden text-[9px] font-semibold uppercase tracking-[0.22em] text-gunmetal/45 sm:inline">
+              <span className="hidden text-[15px] font-semibold uppercase tracking-[0.22em] text-gunmetal/45 sm:inline">
                 Systemagic Printers
               </span>
             </p>
@@ -189,14 +189,14 @@ export function CatalogueOverlay({ open, initialFilter = 'all', initialQuery = '
                   onClick={() => setFilter(option.id)}
                   aria-pressed={selected}
                   className={cn(
-                    'inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12px] font-medium transition-colors',
+                    'inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[15px] font-medium transition-colors',
                     selected
                       ? 'bg-sienna text-white'
                       : 'border border-gunmetal/15 bg-white/70 text-gunmetal/70 hover:border-sienna hover:text-gunmetal',
                   )}
                 >
                   {option.label}
-                  <span className={cn('text-[10px] tabular-nums', selected ? 'text-white/80' : 'text-gunmetal/40')}>
+                  <span className={cn('text-[14.5px] tabular-nums', selected ? 'text-white/80' : 'text-gunmetal/40')}>
                     {option.count}
                   </span>
                 </button>
@@ -211,7 +211,7 @@ export function CatalogueOverlay({ open, initialFilter = 'all', initialQuery = '
       {/* Scrollable sections */}
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
         <div className="mx-auto max-w-[1280px] px-4 py-6 sm:px-8 sm:py-10">
-          <p className="text-[12px] text-muted">
+          <p className="text-[15px] text-muted">
             Showing <span className="font-semibold text-gunmetal tabular-nums">{shownCount}</span> of {PRODUCTS.length}{' '}
             products
             {activeFilterLabel ? ` in ${activeFilterLabel}` : ''}. Prices are indicative starting prices per piece and
@@ -258,7 +258,7 @@ export function CatalogueOverlay({ open, initialFilter = 'all', initialQuery = '
                           {theme.tagline}
                         </span>
                         <span aria-hidden="true" className="h-px w-8 bg-sienna/50" />
-                        <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-gunmetal/40">
+                        <span className="text-[14.5px] font-semibold uppercase tracking-[0.2em] text-gunmetal/40">
                           0{sectionNumber}
                         </span>
                       </p>
@@ -266,7 +266,7 @@ export function CatalogueOverlay({ open, initialFilter = 'all', initialQuery = '
                         {theme.title}
                         <span className="block text-gunmetal/30">{theme.subtitle}</span>
                       </h2>
-                      <p className="mt-3.5 max-w-[46ch] text-[13px] leading-relaxed text-gunmetal/70 sm:text-[13.5px]">
+                      <p className="mt-3.5 max-w-[46ch] text-[14.5px] leading-relaxed text-gunmetal/70 sm:text-[15px]">
                         {category.description}
                       </p>
 
@@ -279,10 +279,10 @@ export function CatalogueOverlay({ open, initialFilter = 'all', initialQuery = '
                               className="group/item flex items-center justify-between gap-4 py-2.5"
                             >
                               <span className="min-w-0">
-                                <span className="block text-[13.5px] font-medium text-gunmetal transition-colors group-hover/item:text-sienna">
+                                <span className="block text-[15px] font-medium text-gunmetal transition-colors group-hover/item:text-sienna">
                                   {product.name}
                                 </span>
-                                <span className="mt-0.5 block text-[11.5px] text-muted">
+                                <span className="mt-0.5 block text-[14.5px] text-muted">
                                   {product.price !== null
                                     ? `From ₹${product.price} / pc · MOQ ${product.moq}`
                                     : 'Price on request · MOQ on quote'}
@@ -290,7 +290,7 @@ export function CatalogueOverlay({ open, initialFilter = 'all', initialQuery = '
                               </span>
                               <span
                                 aria-hidden="true"
-                                className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-gunmetal/15 text-[12px] text-gunmetal/55 transition-colors group-hover/item:border-sienna group-hover/item:bg-sienna group-hover/item:text-white"
+                                className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-gunmetal/15 text-[15px] text-gunmetal/55 transition-colors group-hover/item:border-sienna group-hover/item:bg-sienna group-hover/item:text-white"
                               >
                                 →
                               </span>
@@ -303,14 +303,14 @@ export function CatalogueOverlay({ open, initialFilter = 'all', initialQuery = '
                         <Link
                           to={`/catalogue?category=${category.id}`}
                           onClick={onClose}
-                          className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-gunmetal underline decoration-sienna decoration-2 underline-offset-4 transition-colors hover:text-sienna"
+                          className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-gunmetal underline decoration-sienna decoration-2 underline-offset-4 transition-colors hover:text-sienna"
                         >
                           View {category.short.toLowerCase()} in full catalogue
                         </Link>
                         <Link
                           to="/quote"
                           onClick={onClose}
-                          className="text-[12.5px] font-medium text-muted transition-colors hover:text-sienna"
+                          className="text-[14px] font-medium text-muted transition-colors hover:text-sienna"
                         >
                           Request bulk pricing →
                         </Link>
@@ -325,7 +325,7 @@ export function CatalogueOverlay({ open, initialFilter = 'all', initialQuery = '
                   <p className="font-serif text-[22px] leading-tight sm:text-[26px]">
                     Need a custom item or a bulk quote?
                   </p>
-                  <p className="mt-1.5 max-w-xl text-[12.5px] leading-relaxed text-white/65">
+                  <p className="mt-1.5 max-w-xl text-[14px] leading-relaxed text-white/65">
                     We also print bottles, mugs, diaries, pens, mouse pads and lanyards. Share your logo and quantity.
                   </p>
                 </div>
@@ -333,14 +333,14 @@ export function CatalogueOverlay({ open, initialFilter = 'all', initialQuery = '
                   <Link
                     to="/quote"
                     onClick={onClose}
-                    className="inline-flex items-center justify-center rounded-full bg-sienna px-5 py-2.5 text-[12.5px] font-semibold text-white transition-colors hover:bg-white hover:text-gunmetal"
+                    className="inline-flex items-center justify-center rounded-full bg-sienna px-5 py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-white hover:text-gunmetal"
                   >
                     Request a Quote
                   </Link>
                   <Link
                     to="/catalogue"
                     onClick={onClose}
-                    className="inline-flex items-center justify-center rounded-full border border-white/30 px-5 py-2.5 text-[12.5px] font-semibold text-white transition-colors hover:bg-white/10"
+                    className="inline-flex items-center justify-center rounded-full border border-white/30 px-5 py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-white/10"
                   >
                     Open catalogue page
                   </Link>
@@ -350,7 +350,7 @@ export function CatalogueOverlay({ open, initialFilter = 'all', initialQuery = '
           ) : (
             <div className="mt-6 rounded-[2rem] bg-white px-6 py-14 text-center">
               <p className="font-serif text-[24px] text-gunmetal">No products match your search.</p>
-              <p className="mt-2 text-[13px] text-muted">
+              <p className="mt-2 text-[14.5px] text-muted">
                 Try a different word, or clear the filter to see all {PRODUCTS.length} products.
               </p>
               <button
@@ -359,7 +359,7 @@ export function CatalogueOverlay({ open, initialFilter = 'all', initialQuery = '
                   setQuery('');
                   setFilter('all');
                 }}
-                className="mt-5 rounded-full bg-sienna px-5 py-2.5 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#d95c3e]"
+                className="mt-5 rounded-full bg-sienna px-5 py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-[#d95c3e]"
               >
                 Clear search &amp; filter
               </button>
