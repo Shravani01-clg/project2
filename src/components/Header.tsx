@@ -124,8 +124,22 @@ export function Header() {
       <header className="sticky top-0 z-50 border-b border-line bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/90">
         {/* Row 1: search (left), wordmark (centre), actions (right) */}
         <div className="container-page grid h-[68px] grid-cols-[1fr_auto_1fr] items-center gap-2 lg:h-[86px]">
-          {/* Left */}
+          {/* Left: logo, then search actions */}
           <div className="flex items-center gap-1">
+            <Link
+              to="/"
+              aria-label={`${COMPANY.name} — home`}
+              className="mr-1 inline-flex shrink-0 items-center transition-opacity duration-200 hover:opacity-80 lg:mr-6"
+            >
+              <img
+                src="/images/company/logo.png"
+                alt=""
+                width={119}
+                height={97}
+                className="h-11 w-auto sm:h-12 lg:h-[56px]"
+              />
+            </Link>
+
             <button
               type="button"
               onClick={() => {
@@ -185,10 +199,10 @@ export function Header() {
             </form>
           </div>
 
-          {/* Centre: wordmark */}
+          {/* Centre: wordmark (small screens show the logo only) */}
           <Link
             to="/"
-            className="flex flex-col items-center text-center leading-none"
+            className="hidden flex-col items-center text-center leading-none sm:flex"
             aria-label={`${COMPANY.name} — home`}
           >
             <span className="font-serif text-[16px] font-medium tracking-[0.12em] text-gunmetal transition-colors hover:text-sienna sm:text-[20px] sm:tracking-[0.16em] lg:text-[25px] lg:tracking-[0.18em]">

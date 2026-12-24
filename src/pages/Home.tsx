@@ -101,7 +101,7 @@ function HeroSlideshow() {
 
   return (
     <div
-      className="group/hero relative flex h-full flex-col overflow-hidden bg-[#f0e7d8] px-5 py-6 sm:px-7 sm:py-7 lg:px-8"
+      className="group/hero relative flex h-full min-h-[500px] flex-col overflow-hidden bg-[#f0e7d8] px-5 py-6 sm:min-h-[560px] sm:px-7 sm:py-7 lg:min-h-0 lg:px-8"
       style={{
         backgroundImage: 'radial-gradient(circle at 1px 1px, rgba(41,50,65,0.10) 1px, transparent 0)',
         backgroundSize: '18px 18px',
