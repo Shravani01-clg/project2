@@ -129,6 +129,39 @@
   }
 }
 
+/* Hero intro: cards deal in one by one and stack on each other. */
+@keyframes hero-deal {
+  0% {
+    opacity: 0;
+    transform: translate3d(-55%, 55%, 0) rotate(-14deg) scale(0.9);
+  }
+  55% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(var(--deal-x, 0px), var(--deal-y, 0px), 0) rotate(var(--deal-r, 0deg));
+  }
+}
+.hero-deal {
+  animation: hero-deal 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Hero intro: copy slides in from the right and settles in its place. */
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(48px, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.hero-enter {
+  animation: hero-enter 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 /* Hide scrollbars on horizontal tab strips while keeping them scrollable. */
 .no-scrollbar {
   scrollbar-width: none;
@@ -149,10 +182,14 @@
   }
   .accent-line,
   .orb-drift,
-  .fade-up {
+  .fade-up,
+  .hero-deal,
+  .hero-enter {
     animation: none;
   }
-  .accent-line {
+  .accent-line,
+  .hero-deal,
+  .hero-enter {
     transform: none;
   }
   .fade-up {
