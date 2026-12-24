@@ -655,6 +655,163 @@ export const PRODUCTS: Product[] = [
   },
 ];
 
+export interface PrintingService {
+  slug: string;
+  name: string;
+  category: string;
+  description: string;
+  methods: string[];
+  icon: string;
+  kind: 'service' | 'product';
+  relatedProduct: string | null;
+}
+
+export const PRINTING_SERVICES: PrintingService[] = [
+  {
+    slug: 'bottle-printing-services',
+    name: 'Bottle Printing Services',
+    category: 'Promotional Gifts',
+    description:
+      'Logo and artwork printing on stainless steel, glass and plastic bottles for staff kits, client gifting and event giveaways.',
+    methods: ['Screen Printing', 'UV Printing', 'Laser Etching'],
+    icon: '/images/services/bottle-printing-services.jpg',
+    kind: 'service',
+    relatedProduct: null,
+  },
+  {
+    slug: 'mug-printing-services',
+    name: 'Mug Printing Services',
+    category: 'Promotional Gifts',
+    description:
+      'Ceramic, double-wall and travel mugs with full-colour image printing for employee rewards and welcome kits.',
+    methods: ['DTF Transfer', 'UV Printing', 'Sublimation'],
+    icon: '/images/services/mug-printing-services.jpg',
+    kind: 'service',
+    relatedProduct: null,
+  },
+  {
+    slug: 'badge-printing-services',
+    name: 'Badge Printing Services',
+    category: 'Promotional Gifts',
+    description:
+      'Company and event badges with a name, photo, title or barcode. A practical identification item for events and premises.',
+    methods: ['Screen Printing', 'Digital Printing', 'Embossing'],
+    icon: '/images/services/badge-printing-services.jpg',
+    kind: 'service',
+    relatedProduct: null,
+  },
+  {
+    slug: 'diary-printing-services',
+    name: 'Diary Printing Services',
+    category: 'Promotional Gifts',
+    description:
+      'Printed A5 and A6 diaries and planners with a custom cover, logo and page content for corporate gifting and events.',
+    methods: ['Screen Printing', 'Digital Printing', 'Foil Stamping'],
+    icon: '/images/services/diary-printing-services.jpg',
+    kind: 'service',
+    relatedProduct: null,
+  },
+  {
+    slug: 'pen-printing-services',
+    name: 'Pen Printing Services',
+    category: 'Promotional Gifts',
+    description:
+      'Ballpoint, gel and metal pens with a full-colour logo band for bulk corporate gifts and conference giveaways.',
+    methods: ['Screen Printing', 'Laser Engraving', 'Pad Printing'],
+    icon: '/images/services/pen-printing-services.jpg',
+    kind: 'service',
+    relatedProduct: null,
+  },
+  {
+    slug: 'mouse-pad-printing-services',
+    name: 'Mouse Pad Printing Services',
+    category: 'Promotional Gifts',
+    description:
+      'Full-colour printed mouse pads and mousepads with artwork, contact details and logo placement for tech teams and clients.',
+    methods: ['Sublimation', 'Digital Heat Transfer', 'UV Printing'],
+    icon: '/images/services/mouse-pad-printing-services.jpg',
+    kind: 'service',
+    relatedProduct: null,
+  },
+  {
+    slug: 'id-card-printing-services',
+    name: 'ID Card Printing Services',
+    category: 'Promotional Gifts',
+    description:
+      'Corporate ID cards and visitor badges with a logo band or photo for offices, schools and event staff.',
+    methods: ['Laser Engraving', 'Digital Printing', 'Lamination'],
+    icon: '/images/services/id-card-printing-services.jpg',
+    kind: 'service',
+    relatedProduct: null,
+  },
+  {
+    slug: 'lanyard-printing-services',
+    name: 'Lanyard Printing Services',
+    category: 'Promotional Gifts',
+    description:
+      'Printed lanyards with a logo band for events, conferences and visitor badges. Choose a clip, swivel or badge holder.',
+    methods: ['Digital Printing', 'Screen Printing', 'Embroidery'],
+    icon: '/images/services/lanyard-printing-services.jpg',
+    kind: 'service',
+    relatedProduct: null,
+  },
+  {
+    slug: 'corporate-gifting-services',
+    name: 'Corporate Gifting Services',
+    category: 'Corporate Gifting',
+    description:
+      'A mixed corporate gift set built from printed bottles, mugs, diaries, pens, badges and other items for client and employee gifting.',
+    methods: ['Custom Packaging', 'Printed Gift Pouch', 'Assembly'],
+    icon: '/images/services/corporate-gifting-services.jpg',
+    kind: 'service',
+    relatedProduct: null,
+  },
+  {
+    slug: 'laptop-bags-printing-services',
+    name: 'Laptop Bags Printing Services',
+    category: 'Bags',
+    description:
+      'Printed laptop bags and sleeve bags with a logo band or panel print for staff, conference delegates and client gifting.',
+    methods: ['Screen Printing', 'Embroidery', 'Sublimation'],
+    icon: '/images/services/laptop-bags-printing-services.jpg',
+    kind: 'product',
+    relatedProduct: 'laptop-bags',
+  },
+  {
+    slug: 'backpack-printing-services',
+    name: 'Backpack Printing Services',
+    category: 'Bags',
+    description:
+      'Printed backpacks with a logo panel for employee onboarding, conferences and corporate distribution. Listed as a catalogue product with indicative pricing.',
+    methods: ['Screen Printing', 'Embroidery', 'Subtle Rubberised Badge'],
+    icon: '/images/services/backpack-printing-services.jpg',
+    kind: 'product',
+    relatedProduct: 'backpacks',
+  },
+  {
+    slug: 'custom-t-shirt-printing',
+    name: 'Custom T-Shirt Printing',
+    category: 'Apparel',
+    description:
+      'Custom t-shirts in plain or branded fabric with a full back or front print, embroidery or DTG. Chosen for team events and campaigns.',
+    methods: ['Screen Printing', 'DTG Printing', 'Embroidery'],
+    icon: '/images/services/custom-t-shirt-printing.jpg',
+    kind: 'product',
+    relatedProduct: 'corporate-t-shirt',
+  },
+  {
+    slug: 'custom-merchandise-items',
+    name: 'Custom Merchandise Items',
+    category: 'Corporate Gifting',
+    description:
+      'A custom set of promotional items built around your budget, quantity and branding. Tell us the item list and we send a quote.',
+    methods: ['Quote-Based Selection', 'Custom Packaging', 'Assembly'],
+    icon: '/images/services/custom-merchandise-items.jpg',
+    kind: 'service',
+    relatedProduct: null,
+  },
+];
+
 export const PRODUCT_BY_SLUG: Record<string, Product> = PRODUCTS.reduce(
   (acc, p) => ({ ...acc, [p.slug]: p }),
   {} as Record<string, Product>,
