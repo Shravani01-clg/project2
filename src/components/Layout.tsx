@@ -8,6 +8,22 @@ import { Header } from './Header';
 function ScrollManager() {
   const { pathname, hash, search } = useLocation();
 
+  /* On refresh, start at the top so the hero intro is always seen. Do not let the browser restore the old scroll position. */
+  useEffect(() => {
+    if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
+    const toTop = () => {
+      if (window.location.hash) return;
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+    };
+    toTop();
+    const frame = window.requestAnimationFrame(toTop);
+    window.addEventListener('load', toTop);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener('load', toTop);
+    };
+  }, []);
+
   useEffect(() => {
     if (hash) {
       const id = window.setTimeout(() => {
