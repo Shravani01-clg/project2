@@ -110,7 +110,7 @@ export function Catalogue() {
                       onClick={() => setCategory(option.id)}
                       aria-pressed={active}
                       className={cn(
-                        'relative whitespace-nowrap pb-3 text-[12.5px] font-medium transition-colors duration-200',
+                        'relative whitespace-nowrap pb-3 text-[14px] font-medium transition-colors duration-200',
                         active ? 'text-sienna' : 'text-gunmetal/65 hover:text-gunmetal',
                       )}
                     >
@@ -148,7 +148,7 @@ export function Catalogue() {
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
                   placeholder="Search products or fabrics..."
-                  className="w-full rounded-md border border-line bg-white py-2.5 pl-9 pr-3 text-[12.5px] text-gunmetal placeholder:text-muted/65 transition-colors focus:border-yinmn focus:outline-none"
+                  className="w-full rounded-md border border-line bg-white py-2.5 pl-9 pr-3 text-[14px] text-gunmetal placeholder:text-muted/65 transition-colors focus:border-yinmn focus:outline-none"
                 />
               </div>
               <div>
@@ -159,7 +159,7 @@ export function Catalogue() {
                   id="catalogue-sort"
                   value={sort}
                   onChange={(event) => setSort(event.target.value as SortKey)}
-                  className="w-full rounded-md border border-line bg-white px-3 py-2.5 text-[12.5px] text-gunmetal focus:border-yinmn focus:outline-none sm:w-[180px]"
+                  className="w-full rounded-md border border-line bg-white px-3 py-2.5 text-[14px] text-gunmetal focus:border-yinmn focus:outline-none sm:w-[180px]"
                 >
                   {SORT_OPTIONS.map((option) => (
                     <option key={option.value} value={option.value}>
@@ -171,7 +171,7 @@ export function Catalogue() {
             </div>
           </div>
 
-          <p className="mt-4 text-[12px] text-muted">
+          <p className="mt-4 text-[15px] text-muted">
             {isGrouped
               ? 'Showing all 17 products grouped by category.'
               : `Showing ${filtered.length} of 17 products${activeCategory !== 'all' ? ` in ${CATEGORY_BY_ID[activeCategory].label}` : ''}.`}{' '}
@@ -189,9 +189,9 @@ export function Catalogue() {
                     <div className="mb-6 flex flex-col gap-2 border-b border-line pb-4 sm:flex-row sm:items-end sm:justify-between">
                       <div>
                         <h2 className="font-serif text-[24px] text-gunmetal sm:text-[28px]">{category.label}</h2>
-                        <p className="mt-1 max-w-2xl text-[13px] leading-relaxed text-muted">{category.description}</p>
+                        <p className="mt-1 max-w-2xl text-[14.5px] leading-relaxed text-muted">{category.description}</p>
                       </div>
-                      <p className="shrink-0 text-[11.5px] font-medium uppercase tracking-[0.14em] text-muted">
+                      <p className="shrink-0 text-[14.5px] font-medium uppercase tracking-[0.14em] text-muted">
                         {items.length} product{items.length === 1 ? '' : 's'}
                       </p>
                     </div>
@@ -217,7 +217,7 @@ export function Catalogue() {
           ) : (
             <div className="mt-8 rounded-lg border border-dashed border-[#cbd8e3] bg-mist px-6 py-12 text-center">
               <p className="font-serif text-[20px] text-gunmetal">No products match your search.</p>
-              <p className="mt-2 text-[13px] text-muted">
+              <p className="mt-2 text-[14.5px] text-muted">
                 Try a different keyword, or clear the filters to see all 17 products.
               </p>
               <div className="mt-5 flex flex-wrap justify-center gap-3">
@@ -227,13 +227,13 @@ export function Catalogue() {
                     setQuery('');
                     setCategory('all');
                   }}
-                  className="rounded-md border border-sienna/45 px-4 py-2 text-[12.5px] font-semibold text-sienna transition-colors hover:bg-sienna hover:text-white"
+                  className="rounded-md border border-sienna/45 px-4 py-2 text-[14px] font-semibold text-sienna transition-colors hover:bg-sienna hover:text-white"
                 >
                   Clear search &amp; filters
                 </button>
                 <Link
                   to="/quote"
-                  className="rounded-md bg-sienna px-4 py-2 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#d95c3e]"
+                  className="rounded-md bg-sienna px-4 py-2 text-[14px] font-semibold text-white transition-colors hover:bg-[#d95c3e]"
                 >
                   Request a custom item
                 </Link>
@@ -241,7 +241,7 @@ export function Catalogue() {
             </div>
           )}
 
-          <div className="mt-12 rounded-lg border border-line bg-mist px-5 py-5 text-[12.5px] leading-relaxed text-muted sm:px-6">
+          <div className="mt-12 rounded-lg border border-line bg-mist px-5 py-5 text-[14px] leading-relaxed text-muted sm:px-6">
             <span className="font-medium text-gunmetal">Need a product that is not listed?</span> We also print
             bottles, mugs, badges, diaries, pens, mouse pads, ID cards and lanyards. See all 30 printing services on
             the{' '}

@@ -34,7 +34,7 @@ export function Blog() {
                     />
                   </Link>
                   <div className="flex flex-1 flex-col p-5">
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[10.5px]">
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[15px]">
                       <span className="font-semibold uppercase tracking-[0.13em] text-yinmn">{post.category}</span>
                       <span className="text-muted">
                         {post.date} · {post.readTime}
@@ -45,10 +45,10 @@ export function Blog() {
                         {post.title}
                       </Link>
                     </h2>
-                    <p className="mt-2 line-clamp-3 text-[12.5px] leading-relaxed text-muted">{post.excerpt}</p>
+                    <p className="mt-2 line-clamp-3 text-[14px] leading-relaxed text-muted">{post.excerpt}</p>
                     <Link
                       to={`/blog/${post.slug}`}
-                      className="mt-auto inline-flex items-center gap-1.5 pt-4 text-[12.5px] font-semibold text-yinmn transition-colors hover:text-yinmn-dark"
+                      className="mt-auto inline-flex items-center gap-1.5 pt-4 text-[14px] font-semibold text-yinmn transition-colors hover:text-yinmn-dark"
                     >
                       Read article <span aria-hidden="true">→</span>
                     </Link>

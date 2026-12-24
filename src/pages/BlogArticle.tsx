@@ -32,7 +32,7 @@ export function BlogArticle() {
     <>
       <section className="border-b border-[#d8e6f0] bg-[linear-gradient(160deg,#eff6fb_0%,#e4f1f9_60%,#dcecf6_100%)]">
         <div className="container-page py-10 sm:py-14">
-          <nav aria-label="Breadcrumb" className="mb-5 text-[11.5px] text-muted">
+          <nav aria-label="Breadcrumb" className="mb-5 text-[14.5px] text-muted">
             <ol className="flex flex-wrap items-center gap-1.5">
               <li>
                 <Link to="/" className="hover:text-yinmn">
@@ -54,7 +54,7 @@ export function BlogArticle() {
             </ol>
           </nav>
           <div className="max-w-3xl">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px]">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px]">
               <span className="rounded bg-white/80 px-2.5 py-1 font-semibold uppercase tracking-[0.13em] text-yinmn">
                 {post.category}
               </span>
@@ -90,7 +90,7 @@ export function BlogArticle() {
                   </p>
                 ))}
                 {section.bullets && (
-                  <ul className="mb-3.5 space-y-2 text-[13.5px] leading-relaxed text-gunmetal/80">
+                  <ul className="mb-3.5 space-y-2 text-[15px] leading-relaxed text-gunmetal/80">
                     {section.bullets.map((bullet) => (
                       <li key={bullet} className="flex gap-2.5">
                         <span aria-hidden="true" className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-yinmn/70" />
@@ -105,7 +105,7 @@ export function BlogArticle() {
             <div className="mt-8 rounded-lg border border-line bg-mist p-5 sm:p-6">
               <p className="eyebrow text-yinmn">Systemagic Technical Desk</p>
               <h2 className="mt-2 font-serif text-[22px] text-gunmetal">Planning a bulk merchandise order?</h2>
-              <p className="mt-2 text-[13px] leading-relaxed text-muted">
+              <p className="mt-2 text-[14.5px] leading-relaxed text-muted">
                 Share your logo, quantities and delivery timeline. Our Pune sales desk will send a quotation and
                 digital mockup.
               </p>
@@ -126,7 +126,7 @@ export function BlogArticle() {
         <div className="container-page py-12">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <h2 className="font-serif text-[26px] text-gunmetal">Related guides</h2>
-            <Link to="/blog" className="text-[12.5px] font-semibold text-yinmn hover:text-yinmn-dark">
+            <Link to="/blog" className="text-[14px] font-semibold text-yinmn hover:text-yinmn-dark">
               All articles →
             </Link>
           </div>
@@ -146,7 +146,7 @@ export function BlogArticle() {
                   />
                 </div>
                 <div className="p-4">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.13em] text-yinmn">{item.category}</p>
+                  <p className="text-[14.5px] font-semibold uppercase tracking-[0.13em] text-yinmn">{item.category}</p>
                   <h3 className="mt-1.5 font-serif text-[18px] leading-snug text-gunmetal group-hover:text-yinmn">
                     {item.title}
                   </h3>

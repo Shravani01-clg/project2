@@ -23,12 +23,12 @@ export function Clients() {
       {/* Sectors */}
       <section className="border-b border-line bg-white">
         <div className="container-page flex flex-col gap-3 py-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">Sectors we serve</p>
+          <p className="text-[14px] font-semibold uppercase tracking-[0.16em] text-muted">Sectors we serve</p>
           <div className="flex flex-wrap gap-2">
             {SECTORS.map((sector) => (
               <span
                 key={sector}
-                className="rounded-md border border-line bg-mist px-2.5 py-1.5 text-[11.5px] text-gunmetal/80"
+                className="rounded-md border border-line bg-mist px-2.5 py-1.5 text-[14.5px] text-gunmetal/80"
               >
                 {sector}
               </span>
@@ -41,7 +41,7 @@ export function Clients() {
       <section className="bg-white">
         <div className="container-page py-12 sm:py-14">
           <h2 className="text-center font-serif text-[26px] text-gunmetal sm:text-[30px]">Client logos</h2>
-          <p className="mx-auto mt-2 max-w-xl text-center text-[12.5px] leading-relaxed text-muted">
+          <p className="mx-auto mt-2 max-w-xl text-center text-[14px] leading-relaxed text-muted">
             A selection of organisations that have ordered custom merchandise from Systemagic Printers.
           </p>
           <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
@@ -70,7 +70,7 @@ export function Clients() {
             <h2 className="mt-2 font-serif text-[26px] text-gunmetal sm:text-[32px]">
               Real client reviews &amp; Pune experience
             </h2>
-            <p className="mx-auto mt-2 max-w-xl text-[12.5px] leading-relaxed text-muted">
+            <p className="mx-auto mt-2 max-w-xl text-[14px] leading-relaxed text-muted">
               Feedback from corporate teams, event organisers and businesses that partner with Systemagic
               Printers.
             </p>
@@ -84,15 +84,15 @@ export function Clients() {
                     <span className="text-[14px] tracking-[0.08em] text-sienna" aria-label="5 out of 5 stars">
                       ★★★★★
                     </span>
-                    <span className="rounded bg-mist px-2 py-1 text-[9.5px] font-semibold uppercase tracking-[0.1em] text-yinmn">
+                    <span className="rounded bg-mist px-2 py-1 text-[14px] font-semibold uppercase tracking-[0.1em] text-yinmn">
                       {testimonial.verifiedName ? 'Verified client' : 'Client review'}
                     </span>
                   </div>
-                  <blockquote className="mt-4 flex-1 text-[13px] leading-relaxed text-gunmetal/85">
+                  <blockquote className="mt-4 flex-1 text-[14.5px] leading-relaxed text-gunmetal/85">
                     “{testimonial.quote}”
                   </blockquote>
                   <figcaption className="mt-5 flex items-center gap-3 border-t border-line pt-4">
-                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-yinmn/10 text-[11.5px] font-semibold uppercase text-yinmn">
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-yinmn/10 text-[14.5px] font-semibold uppercase text-yinmn">
                       {testimonial.verifiedName && testimonial.name
                         ? testimonial.name
                             .split(' ')
@@ -105,10 +105,10 @@ export function Clients() {
                             .join('')}
                     </span>
                     <span>
-                      <span className="block text-[12.5px] font-semibold text-gunmetal">
+                      <span className="block text-[14px] font-semibold text-gunmetal">
                         {testimonial.verifiedName && testimonial.name ? testimonial.name : testimonial.role}
                       </span>
-                      <span className="block text-[11px] text-muted">
+                      <span className="block text-[14px] text-muted">
                         {testimonial.verifiedName && testimonial.name ? `${testimonial.role} · ` : 'Name withheld · '}
                         {testimonial.location}
                       </span>
@@ -132,9 +132,9 @@ export function Clients() {
             {PROJECTS.map((project, index) => (
               <Reveal key={project.title} delay={index * 60} className="h-full">
                 <article className="flex h-full flex-col rounded-lg border border-line p-5 sm:p-6">
-                  <p className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-yinmn">{project.client}</p>
+                  <p className="text-[15px] font-semibold uppercase tracking-[0.14em] text-yinmn">{project.client}</p>
                   <h3 className="mt-2 font-serif text-[20px] leading-snug text-gunmetal">{project.title}</h3>
-                  <p className="mt-2 text-[12.5px] leading-relaxed text-muted">{project.summary}</p>
+                  <p className="mt-2 text-[14px] leading-relaxed text-muted">{project.summary}</p>
                 </article>
               </Reveal>
             ))}
@@ -145,7 +145,7 @@ export function Clients() {
               <h2 className="font-serif text-[22px] text-gunmetal sm:text-[26px]">
                 Want your logo on a sample before you commit?
               </h2>
-              <p className="mt-1.5 max-w-2xl text-[12.5px] leading-relaxed text-muted">
+              <p className="mt-1.5 max-w-2xl text-[14px] leading-relaxed text-muted">
                 Share your artwork and quantities. We will send a digital mockup and quotation — and you can
                 inspect fabric swatches at our Mandai works or Wakad branch.
               </p>

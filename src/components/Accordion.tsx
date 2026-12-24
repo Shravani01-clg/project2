@@ -71,7 +71,7 @@ export function Accordion({ items, defaultOpen = -1 }: AccordionProps) {
               )}
             >
               <div className="overflow-hidden">
-                <p className="max-w-3xl pb-5 pl-4 pr-8 text-[13.5px] leading-relaxed text-muted sm:text-[14px]">
+                <p className="max-w-3xl pb-5 pl-4 pr-8 text-[15px] leading-relaxed text-muted sm:text-[14px]">
                   {item.a}
                 </p>
               </div>

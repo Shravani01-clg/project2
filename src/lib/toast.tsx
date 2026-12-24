@@ -40,7 +40,7 @@ export function Toaster() {
       <div
         key={toast.id}
         className={
-          'pointer-events-auto flex max-w-md items-center gap-3 rounded-md px-4 py-3 text-[13px] font-medium shadow-[0_12px_36px_rgba(41,50,65,0.22)] ' +
+          'pointer-events-auto flex max-w-md items-center gap-3 rounded-md px-4 py-3 text-[14.5px] font-medium shadow-[0_12px_36px_rgba(41,50,65,0.22)] ' +
           (toast.tone === 'error'
             ? 'bg-[#7f2b20] text-white'
             : toast.tone === 'info'

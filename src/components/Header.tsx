@@ -62,6 +62,7 @@ export function Header() {
   const [catalogueFilter, setCatalogueFilter] = useState<'all' | CategoryId>('all');
   const [catalogueQuery, setCatalogueQuery] = useState('');
   const mobileSearchRef = useRef<HTMLInputElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
   const location = useLocation();
 
   const openCatalogue = useCallback((filter: 'all' | CategoryId = 'all', query = '') => {
@@ -104,7 +105,7 @@ export function Header() {
     <>
       {/* Slim dark announcement strip */}
       <div className="bg-[#1d2836] text-white">
-        <div className="container-page flex h-8 items-center justify-center gap-2 text-[10.5px] font-medium tracking-[0.03em] text-white/85 sm:gap-3 sm:text-[11px]">
+        <div className="container-page flex h-8 items-center justify-center gap-2 text-[15px] font-medium tracking-[0.03em] text-white/85 sm:gap-3 sm:text-[14px]">
           <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
             <span aria-hidden="true" className="h-1 w-1 rounded-full bg-sienna" />
             {ANNOUNCEMENTS[0]}
@@ -121,7 +122,7 @@ export function Header() {
       </div>
 
       {/* Main navigation */}
-      <header className="sticky top-0 z-50 border-b border-line bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/90">
+      <header ref={headerRef} className="sticky top-0 z-50 border-b border-line bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/90">
         {/* Row 1: search (left), wordmark (centre), actions (right) */}
         <div className="container-page grid h-[68px] grid-cols-[1fr_auto_1fr] items-center gap-2 lg:h-[86px]">
           {/* Left */}
@@ -172,7 +173,7 @@ export function Header() {
                   value={searchValue}
                   onChange={(event) => setSearchValue(event.target.value)}
                   placeholder="Search products or fabrics..."
-                  className="w-full border-b border-gunmetal/20 bg-transparent pb-2 pl-1 pr-9 text-[13.5px] text-gunmetal placeholder:text-muted/60 transition-colors duration-200 focus:border-sienna focus:outline-none"
+                  className="w-full border-b border-gunmetal/20 bg-transparent pb-2 pl-1 pr-9 text-[15px] text-gunmetal placeholder:text-muted/60 transition-colors duration-200 focus:border-sienna focus:outline-none"
                 />
                 <button
                   type="submit"
@@ -191,10 +192,10 @@ export function Header() {
             className="flex flex-col items-center text-center leading-none"
             aria-label={`${COMPANY.name} — home`}
           >
-            <span className="font-serif text-[16px] font-medium tracking-[0.12em] text-gunmetal transition-colors hover:text-sienna sm:text-[20px] sm:tracking-[0.16em] lg:text-[25px] lg:tracking-[0.18em]">
+            <span className="font-sans text-[16px] font-bold tracking-[0.14em] text-gunmetal transition-colors hover:text-sienna sm:text-[20px] sm:tracking-[0.18em] lg:text-[26px] lg:tracking-[0.2em]">
               SYSTEMAGIC PRINTERS
             </span>
-            <span className="mt-1 text-[7.5px] font-medium tracking-[0.24em] text-gunmetal/55 sm:text-[9px] sm:tracking-[0.3em]">
+            <span className="mt-1 text-[7.5px] font-medium tracking-[0.24em] text-gunmetal/55 sm:text-[15px] sm:tracking-[0.3em]">
               {COMPANY.descriptor}
             </span>
           </Link>
@@ -203,18 +204,18 @@ export function Header() {
           <div className="flex items-center justify-end gap-3">
             <Link
               to="/quote"
-              className="hidden text-[13px] font-medium text-gunmetal/70 transition-colors hover:text-sienna lg:inline-flex"
+              className="hidden text-[14.5px] font-medium text-gunmetal/70 transition-colors hover:text-sienna lg:inline-flex"
             >
               Request a Quote
             </Link>
             <Link
               to="/quote-bag"
               aria-label={`Quote Bag, ${count} unit${count === 1 ? '' : 's'}`}
-              className="group relative inline-flex items-center gap-2 rounded-full border border-line bg-white py-1.5 pl-2 pr-2 text-[12.5px] font-medium text-gunmetal transition-colors duration-200 hover:border-sienna hover:text-sienna sm:pl-3 sm:pr-3.5"
+              className="group relative inline-flex items-center gap-2 rounded-full border border-line bg-white py-1.5 pl-2 pr-2 text-[14px] font-medium text-gunmetal transition-colors duration-200 hover:border-sienna hover:text-sienna sm:pl-3 sm:pr-3.5"
             >
               <span className="relative grid h-8 w-8 place-items-center">
                 <BagIcon className="h-[18px] w-[18px] text-gunmetal transition-colors group-hover:text-sienna" />
-                <span className="absolute -right-1.5 -top-1.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-sienna px-1 text-[10px] font-semibold leading-none text-white tabular-nums shadow-[0_4px_10px_-4px_rgba(238,108,77,0.9)]">
+                <span className="absolute -right-1.5 -top-1.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-sienna px-1 text-[14.5px] font-semibold leading-none text-white tabular-nums shadow-[0_4px_10px_-4px_rgba(238,108,77,0.9)]">
                   {count}
                 </span>
               </span>
@@ -244,11 +245,11 @@ export function Header() {
                 value={searchValue}
                 onChange={(event) => setSearchValue(event.target.value)}
                 placeholder="Search products, fabrics, categories..."
-                className="w-full rounded-full border border-gunmetal/15 bg-mist py-2.5 pl-10 pr-[86px] text-[13px] text-gunmetal placeholder:text-muted/60 transition-colors focus:border-sienna focus:bg-white focus:outline-none"
+                className="w-full rounded-full border border-gunmetal/15 bg-mist py-2.5 pl-10 pr-[86px] text-[14.5px] text-gunmetal placeholder:text-muted/60 transition-colors focus:border-sienna focus:bg-white focus:outline-none"
               />
               <button
                 type="submit"
-                className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded-full bg-sienna px-4 py-1.5 text-[11.5px] font-semibold text-white transition-colors hover:bg-yinmn"
+                className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded-full bg-sienna px-4 py-1.5 text-[14.5px] font-semibold text-white transition-colors hover:bg-yinmn"
               >
                 Search
               </button>
@@ -258,7 +259,7 @@ export function Header() {
 
         {/* Desktop nav row (centred links) */}
         <div className="hidden border-t border-line/80 lg:block">
-          <nav aria-label="Primary" className="container-page flex h-[46px] items-center justify-center gap-8 text-[13.5px] font-medium">
+          <nav aria-label="Primary" className="container-page flex h-[46px] items-center justify-center gap-8 text-[15px] font-medium">
             <Link to={NAV_LINKS[0].to} className={navLinkClass(isActive(NAV_LINKS[0].to))}>
               {NAV_LINKS[0].label}
               <span
@@ -273,8 +274,11 @@ export function Header() {
             {/* Catalogue opens the full-screen catalogue */}
             <button
               type="button"
-              onClick={() => openCatalogue('all', '')}
-              className={cn(navLinkClass(catalogueOpen), 'inline-flex items-center gap-1')}
+              onClick={() => openCatalogue('all')}
+              className={cn(
+                'inline-flex items-center gap-1 py-1 transition-colors hover:text-yinmn',
+                catalogueOpen && 'text-yinmn',
+              )}
               aria-haspopup="dialog"
               aria-expanded={catalogueOpen}
               aria-controls="catalogue-overlay"
@@ -283,13 +287,6 @@ export function Header() {
               <svg viewBox="0 0 12 12" className="h-2.5 w-2.5 opacity-60" fill="none" aria-hidden="true">
                 <path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
-              <span
-                aria-hidden="true"
-                className={cn(
-                  'absolute inset-x-0 -bottom-0.5 h-[2px] origin-left rounded-full bg-sienna transition-transform duration-300',
-                  catalogueOpen ? 'scale-x-100' : 'scale-x-0',
-                )}
-              />
             </button>
 
             {NAV_LINKS.slice(1).map((link) => {
@@ -345,7 +342,7 @@ export function Header() {
               ))}
             </ul>
 
-            <p className="mt-5 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">Shop by category</p>
+            <p className="mt-5 text-[14.5px] font-semibold uppercase tracking-[0.16em] text-muted">Shop by category</p>
             <div className="mt-2 flex flex-wrap gap-2">
               {CATEGORIES.map((category) => (
                 <button
@@ -355,7 +352,7 @@ export function Header() {
                     setMenuOpen(false);
                     openCatalogue(category.id, '');
                   }}
-                  className="rounded-full border border-line bg-mist px-3.5 py-2 text-[12px] font-medium text-gunmetal transition-colors hover:border-sienna hover:text-sienna"
+                  className="rounded-full border border-line bg-mist px-3.5 py-2 text-[15px] font-medium text-gunmetal transition-colors hover:border-sienna hover:text-sienna"
                 >
                   {category.short}
                 </button>
@@ -365,13 +362,13 @@ export function Header() {
             <div className="mt-5 grid grid-cols-2 gap-3 pb-2">
               <Link
                 to="/quote"
-                className="rounded-full bg-sienna px-4 py-3 text-center text-[13px] font-semibold text-white transition-colors hover:bg-yinmn"
+                className="rounded-full bg-sienna px-4 py-3 text-center text-[14.5px] font-semibold text-white transition-colors hover:bg-yinmn"
               >
                 Request Final Quote
               </Link>
               <a
                 href={`tel:${COMPANY.phoneMandaiRaw}`}
-                className="rounded-full border border-line px-4 py-3 text-center text-[13px] font-semibold text-gunmetal transition-colors hover:border-sienna hover:text-sienna"
+                className="rounded-full border border-line px-4 py-3 text-center text-[14.5px] font-semibold text-gunmetal transition-colors hover:border-sienna hover:text-sienna"
               >
                 Call {COMPANY.phoneMandai}
               </a>

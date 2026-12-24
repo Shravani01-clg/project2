@@ -3,9 +3,9 @@ import { CATEGORIES } from '../data/products';
 import { usePageMeta } from '../lib/meta';
 
 const PILL_DARK =
-  'inline-flex items-center justify-center gap-2 rounded-full bg-sienna px-6 py-3 text-[12.5px] font-semibold text-white transition-colors duration-200 hover:bg-[#d95c3e]';
+  'inline-flex items-center justify-center gap-2 rounded-full bg-sienna px-6 py-3 text-[14px] font-semibold text-white transition-colors duration-200 hover:bg-[#d95c3e]';
 const PILL_LIGHT =
-  'inline-flex items-center justify-center gap-2 rounded-full border border-sienna/45 bg-white px-6 py-3 text-[12.5px] font-semibold text-sienna transition-colors duration-200 hover:bg-sienna hover:text-white';
+  'inline-flex items-center justify-center gap-2 rounded-full border border-sienna/45 bg-white px-6 py-3 text-[14px] font-semibold text-sienna transition-colors duration-200 hover:bg-sienna hover:text-white';
 
 const HELP_LINKS = [
   {
@@ -45,7 +45,7 @@ export function NotFound() {
           <h1 className="mt-2 font-serif text-[30px] leading-[1.1] text-gunmetal sm:text-[44px]">
             This page could not be found.
           </h1>
-          <p className="mx-auto mt-4 max-w-xl text-[13.5px] leading-relaxed text-muted sm:text-[14.5px]">
+          <p className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-muted sm:text-[14.5px]">
             The link may be old, or the product may have moved. Browse the catalogue to find corporate apparel,
             caps, umbrellas and backpacks for your next bulk order.
           </p>
@@ -67,7 +67,7 @@ export function NotFound() {
                 <Link
                   key={category.id}
                   to={`/catalogue?category=${category.id}`}
-                  className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-[12px] font-medium text-gunmetal shadow-[0_6px_18px_-12px_rgba(41,50,65,0.4)] transition-colors duration-200 hover:bg-gunmetal hover:text-white"
+                  className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-[15px] font-medium text-gunmetal shadow-[0_6px_18px_-12px_rgba(41,50,65,0.4)] transition-colors duration-200 hover:bg-gunmetal hover:text-white"
                 >
                   {category.label}
                 </Link>
@@ -89,7 +89,7 @@ export function NotFound() {
                   →
                 </span>
               </h2>
-              <p className="mt-1.5 text-[12px] leading-relaxed text-muted">{link.text}</p>
+              <p className="mt-1.5 text-[15px] leading-relaxed text-muted">{link.text}</p>
             </Link>
           ))}
         </div>

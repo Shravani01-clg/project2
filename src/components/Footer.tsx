@@ -35,11 +35,11 @@ export function Footer() {
                 {COMPANY.descriptor}
               </span>
             </Link>
-            <p className="mt-4 max-w-sm text-[13px] leading-relaxed text-muted">
+            <p className="mt-4 max-w-sm text-[14.5px] leading-relaxed text-muted">
               Factory-direct corporate apparel, caps, umbrellas and backpacks. Commercial printing and
               embroidery from our Mandai works in Pune, with a branch at Wakad for PCMC and the IT corridor.
             </p>
-            <address className="mt-5 space-y-2 text-[12.5px] not-italic leading-relaxed text-muted">
+            <address className="mt-5 space-y-2 text-[14px] not-italic leading-relaxed text-muted">
               <p>
                 <span className="font-medium text-gunmetal">Head Office:</span> 2nd Floor, Ankita Chambers, 351,
                 Chhatrapati Shivaji Maharaj Rd, Mandai, Shukrawar Peth, Pune 411002
@@ -65,8 +65,8 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-gunmetal">Catalogue</h3>
-            <ul className="mt-4 space-y-2.5 text-[13px] text-muted">
+            <h3 className="text-[14px] font-semibold uppercase tracking-[0.18em] text-gunmetal">Catalogue</h3>
+            <ul className="mt-4 space-y-2.5 text-[14.5px] text-muted">
               <li>
                 <Link to="/catalogue" className="transition-colors hover:text-yinmn">
                   All 17 products
@@ -86,8 +86,8 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-gunmetal">Company</h3>
-            <ul className="mt-4 space-y-2.5 text-[13px] text-muted">
+            <h3 className="text-[14px] font-semibold uppercase tracking-[0.18em] text-gunmetal">Company</h3>
+            <ul className="mt-4 space-y-2.5 text-[14.5px] text-muted">
               {COMPANY_LINKS.map((link) => (
                 <li key={link.to}>
                   <Link to={link.to} className="transition-colors hover:text-yinmn">
@@ -99,8 +99,8 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-gunmetal">Support</h3>
-            <ul className="mt-4 space-y-2.5 text-[13px] text-muted">
+            <h3 className="text-[14px] font-semibold uppercase tracking-[0.18em] text-gunmetal">Support</h3>
+            <ul className="mt-4 space-y-2.5 text-[14.5px] text-muted">
               {SUPPORT_LINKS.map((link) => (
                 <li key={link.to}>
                   <Link to={link.to} className="transition-colors hover:text-yinmn">
@@ -109,11 +109,11 @@ export function Footer() {
                 </li>
               ))}
             </ul>
-            <p className="mt-5 text-[12px] leading-relaxed text-muted">{COMPANY.hours}</p>
+            <p className="mt-5 text-[15px] leading-relaxed text-muted">{COMPANY.hours}</p>
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col gap-2 border-t border-[#dbe4ec] pt-6 text-[11.5px] text-muted sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col gap-2 border-t border-[#dbe4ec] pt-6 text-[14.5px] text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 {COMPANY.legalName}. All rights reserved.</p>
           <p>100% B2B GST invoicing · Pune, PCMC &amp; Maharashtra</p>
         </div>

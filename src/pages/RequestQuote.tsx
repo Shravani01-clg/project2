@@ -70,9 +70,9 @@ function Field({ id, label, required, error, hint, className, children }: FieldP
         )}
       </label>
       {children}
-      {hint && !error && <p className="mt-1.5 text-[11px] leading-relaxed text-muted">{hint}</p>}
+      {hint && !error && <p className="mt-1.5 text-[14px] leading-relaxed text-muted">{hint}</p>}
       {error && (
-        <p id={`${id}-error`} role="alert" className="mt-1.5 text-[11.5px] font-medium text-[#a43d2c]">
+        <p id={`${id}-error`} role="alert" className="mt-1.5 text-[14.5px] font-medium text-[#a43d2c]">
           {error}
         </p>
       )}
@@ -311,7 +311,7 @@ export function RequestQuote() {
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-sienna text-[18px] text-white">✓</span>
                 <div>
                   <h2 className="font-serif text-[24px] text-gunmetal">Quote request received</h2>
-                  <p className="mt-1 text-[12.5px] text-muted">
+                  <p className="mt-1 text-[14px] text-muted">
                     Received on{' '}
                     {new Date(success.receivedAt).toLocaleString('en-IN', {
                       day: 'numeric',
@@ -325,13 +325,13 @@ export function RequestQuote() {
               </div>
 
               <div className="mt-6 rounded-md border border-line bg-white px-4 py-4">
-                <p className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-muted">Your reference number</p>
+                <p className="text-[15px] font-semibold uppercase tracking-[0.16em] text-muted">Your reference number</p>
                 <p className="mt-1 font-mono text-[20px] font-semibold tracking-wide text-yinmn">{success.reference}</p>
-                <p className="mt-1 text-[11.5px] text-muted">Keep this reference for calls, WhatsApp and email follow-up.</p>
+                <p className="mt-1 text-[14.5px] text-muted">Keep this reference for calls, WhatsApp and email follow-up.</p>
               </div>
 
-              <h3 className="mt-6 text-[13px] font-semibold text-gunmetal">What happens next</h3>
-              <ul className="mt-2 space-y-2 text-[13px] leading-relaxed text-gunmetal/80">
+              <h3 className="mt-6 text-[14.5px] font-semibold text-gunmetal">What happens next</h3>
+              <ul className="mt-2 space-y-2 text-[14.5px] leading-relaxed text-gunmetal/80">
                 <li>1. Our sales desk checks your product list, quantities and artwork.</li>
                 <li>2. We prepare a confirmed quotation with volume pricing, MOQ and a digital mockup timeline.</li>
                 <li>3. After you confirm the quotation, we share the digital proof for sign-off before production.</li>
@@ -385,7 +385,7 @@ export function RequestQuote() {
                       <div className="flex items-center gap-2 sm:gap-2.5">
                         <span
                           className={cn(
-                            'grid h-7 w-7 shrink-0 place-items-center rounded-full text-[12px] font-semibold',
+                            'grid h-7 w-7 shrink-0 place-items-center rounded-full text-[15px] font-semibold',
                             state === 'current'
                               ? 'bg-sienna text-white'
                               : state === 'done'
@@ -397,7 +397,7 @@ export function RequestQuote() {
                         </span>
                         <span
                           className={cn(
-                            'text-[11px] font-medium leading-tight sm:text-[12.5px]',
+                            'text-[14px] font-medium leading-tight sm:text-[14px]',
                             state === 'todo' ? 'text-muted' : 'text-gunmetal',
                           )}
                         >
@@ -414,7 +414,7 @@ export function RequestQuote() {
                 {step === 1 && (
                   <div>
                     <h2 className="font-serif text-[24px] text-gunmetal">Company details</h2>
-                    <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted">
+                    <p className="mt-1.5 text-[14px] leading-relaxed text-muted">
                       We use these details only to prepare and share your quotation.
                     </p>
                     <div className="mt-6 grid gap-5 sm:grid-cols-2">
@@ -493,17 +493,17 @@ export function RequestQuote() {
                 {step === 2 && (
                   <div>
                     <h2 className="font-serif text-[24px] text-gunmetal">Order &amp; branding requirements</h2>
-                    <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted">
+                    <p className="mt-1.5 text-[14px] leading-relaxed text-muted">
                       Check the products, then tell us how you want them branded and where they should be delivered.
                     </p>
 
                     {/* Items */}
                     <div className="mt-6">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <h3 className="text-[12px] font-semibold uppercase tracking-[0.13em] text-gunmetal">
+                        <h3 className="text-[15px] font-semibold uppercase tracking-[0.13em] text-gunmetal">
                           Products in this request
                         </h3>
-                        <Link to="/quote-bag" className="text-[12px] font-medium text-yinmn hover:underline">
+                        <Link to="/quote-bag" className="text-[15px] font-medium text-yinmn hover:underline">
                           Edit quantities in Quote Bag
                         </Link>
                       </div>
@@ -514,15 +514,15 @@ export function RequestQuote() {
                             <li key={item.key} className="flex items-center gap-3 px-3.5 py-3">
                               <img src={item.product.image} alt="" className="h-12 w-12 rounded object-cover" />
                               <div className="min-w-0 flex-1">
-                                <p className="truncate text-[13px] font-medium text-gunmetal">{item.product.name}</p>
-                                <p className="text-[11px] leading-relaxed text-muted">
+                                <p className="truncate text-[14.5px] font-medium text-gunmetal">{item.product.name}</p>
+                                <p className="text-[14px] leading-relaxed text-muted">
                                   Qty {item.qty}
                                   {[item.colour, item.size, item.method].filter(Boolean).length > 0
                                     ? ` · ${[item.colour, item.size, item.method].filter(Boolean).join(' · ')}`
                                     : ''}
                                 </p>
                               </div>
-                              <div className="shrink-0 text-right text-[12px]">
+                              <div className="shrink-0 text-right text-[15px]">
                                 {item.product.price != null ? (
                                   <>
                                     <span className="block text-muted">{formatINR(item.product.price)} / pc</span>
@@ -542,15 +542,15 @@ export function RequestQuote() {
                           <div className="flex flex-wrap items-center gap-3">
                             <img src={requestedItem.image} alt="" className="h-14 w-14 rounded object-cover" />
                             <div className="min-w-0 flex-1">
-                              <p className="text-[13px] font-medium text-gunmetal">{requestedItem.name}</p>
-                              <p className="text-[11px] leading-relaxed text-muted">
+                              <p className="text-[14.5px] font-medium text-gunmetal">{requestedItem.name}</p>
+                              <p className="text-[14px] leading-relaxed text-muted">
                                 {requestedItem.verifiedPricing
                                   ? `Indicative ${formatINR(requestedItem.price!)} / pc · MOQ ${requestedItem.moq} pcs`
                                   : 'Price on request · MOQ confirmed on your quotation'}
                               </p>
                             </div>
                             <div className="w-full sm:w-auto">
-                              <label htmlFor="requestedQty" className="mb-1 block text-[11px] font-medium text-gunmetal">
+                              <label htmlFor="requestedQty" className="mb-1 block text-[14px] font-medium text-gunmetal">
                                 Indicative quantity *
                               </label>
                               <input
@@ -571,11 +571,11 @@ export function RequestQuote() {
                             </div>
                           </div>
                           {errors.requestedQty && (
-                            <p id="requestedQty-error" role="alert" className="mt-1.5 text-[11.5px] font-medium text-[#a43d2c]">
+                            <p id="requestedQty-error" role="alert" className="mt-1.5 text-[14.5px] font-medium text-[#a43d2c]">
                               {errors.requestedQty}
                             </p>
                           )}
-                          <p className="mt-2 text-[11px] leading-relaxed text-muted">
+                          <p className="mt-2 text-[14px] leading-relaxed text-muted">
                             {requestedItem.verifiedPricing
                               ? 'The quantity is editable. Final MOQ and price are confirmed in your quotation.'
                               : 'Minimum order quantity, fabric options and price for this product are confirmed in your quotation.'}
@@ -584,7 +584,7 @@ export function RequestQuote() {
                       )}
 
                       {items.length === 0 && !requestedItem && (
-                        <div className="mt-3 rounded-lg border border-dashed border-[#cbd8e3] bg-mist px-4 py-4 text-[12.5px] leading-relaxed text-muted">
+                        <div className="mt-3 rounded-lg border border-dashed border-[#cbd8e3] bg-mist px-4 py-4 text-[14px] leading-relaxed text-muted">
                           Your Quote Bag is empty. You can still send a general enquiry by describing your
                           requirement in “Additional instructions” below, or{' '}
                           <Link to="/catalogue" className="font-medium text-yinmn hover:underline">
@@ -675,13 +675,13 @@ export function RequestQuote() {
                 {step === 3 && (
                   <div>
                     <h2 className="font-serif text-[24px] text-gunmetal">Artwork &amp; review</h2>
-                    <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted">
+                    <p className="mt-1.5 text-[14px] leading-relaxed text-muted">
                       Attach logo or artwork files if you have them. You can also share them later with our sales
                       desk.
                     </p>
 
                     <div className="mt-5 rounded-lg border border-line bg-mist p-4">
-                      <label htmlFor="quote-artwork" className="block text-[12px] font-medium text-gunmetal">
+                      <label htmlFor="quote-artwork" className="block text-[15px] font-medium text-gunmetal">
                         Logo / artwork upload (optional)
                       </label>
                       <div className="mt-2 flex flex-wrap items-center gap-3">
@@ -694,10 +694,10 @@ export function RequestQuote() {
                             handleArtworkFiles(event.target.files);
                             event.target.value = '';
                           }}
-                          className="block w-full cursor-pointer text-[12px] text-muted file:mr-3 file:cursor-pointer file:rounded-md file:border file:border-line file:bg-white file:px-3.5 file:py-2 file:text-[12px] file:font-medium file:text-gunmetal hover:file:border-sienna hover:file:text-sienna"
+                          className="block w-full cursor-pointer text-[15px] text-muted file:mr-3 file:cursor-pointer file:rounded-md file:border file:border-line file:bg-white file:px-3.5 file:py-2 file:text-[15px] file:font-medium file:text-gunmetal hover:file:border-sienna hover:file:text-sienna"
                         />
                       </div>
-                      <p className="mt-2 text-[11px] leading-relaxed text-muted">
+                      <p className="mt-2 text-[14px] leading-relaxed text-muted">
                         AI, CDR, EPS, PDF, SVG, PNG, JPG or ZIP · up to {MAX_ARTWORK_FILES} files · {MAX_ARTWORK_MB} MB
                         each. Stored privately and used only for your order.
                       </p>
@@ -706,7 +706,7 @@ export function RequestQuote() {
                           {artwork.map((file, index) => (
                             <li
                               key={`${file.name}-${file.size}-${index}`}
-                              className="flex items-center justify-between gap-3 rounded-md border border-line bg-white px-3 py-2 text-[11.5px]"
+                              className="flex items-center justify-between gap-3 rounded-md border border-line bg-white px-3 py-2 text-[14.5px]"
                             >
                               <span className="min-w-0 truncate text-gunmetal/85">
                                 {file.name}{' '}
@@ -728,7 +728,7 @@ export function RequestQuote() {
                     {/* Review */}
                     <div className="mt-7">
                       <h3 className="font-serif text-[20px] text-gunmetal">Review your request</h3>
-                      <dl className="mt-3 divide-y divide-line rounded-lg border border-line text-[12.5px]">
+                      <dl className="mt-3 divide-y divide-line rounded-lg border border-line text-[14px]">
                         {[
                           ['Company', form.companyName],
                           ['Contact person', form.contactName],
@@ -750,13 +750,13 @@ export function RequestQuote() {
                       </dl>
                     </div>
 
-                    <p className="mt-4 text-[11.5px] leading-relaxed text-muted">
+                    <p className="mt-4 text-[14.5px] leading-relaxed text-muted">
                       By submitting, you confirm these details are correct. This sends a quotation request to our
                       Pune sales desk; it does not place a confirmed order.
                     </p>
 
                     {submitError && (
-                      <div role="alert" className="mt-4 rounded-md border border-[#e5b8ae] bg-[#fdf3f0] px-4 py-3 text-[12.5px] leading-relaxed text-[#8a3323]">
+                      <div role="alert" className="mt-4 rounded-md border border-[#e5b8ae] bg-[#fdf3f0] px-4 py-3 text-[14px] leading-relaxed text-[#8a3323]">
                         {submitError}
                       </div>
                     )}
@@ -767,7 +767,7 @@ export function RequestQuote() {
               {/* Navigation */}
               <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5">
                 {step > 1 ? (
-                  <button type="button" onClick={goBack} className="inline-flex items-center gap-1.5 px-2 py-2 text-[12.5px] font-medium text-muted transition-colors hover:text-gunmetal" disabled={submitting}>
+                  <button type="button" onClick={goBack} className="inline-flex items-center gap-1.5 px-2 py-2 text-[14px] font-medium text-muted transition-colors hover:text-gunmetal" disabled={submitting}>
                     <span aria-hidden="true">←</span> Back
                   </button>
                 ) : (
@@ -793,7 +793,7 @@ export function RequestQuote() {
                 <h2 className="font-serif text-[21px] text-gunmetal">Order summary</h2>
                 {hasAnyItem ? (
                   <>
-                    <ul className="mt-3 space-y-2.5 text-[12px]">
+                    <ul className="mt-3 space-y-2.5 text-[15px]">
                       {items.map((item) => (
                         <li key={item.key} className="flex justify-between gap-3">
                           <span className="min-w-0 text-gunmetal/85">
@@ -815,27 +815,27 @@ export function RequestQuote() {
                         </li>
                       )}
                     </ul>
-                    <div className="mt-4 flex items-center justify-between border-t border-[#d3dfe9] pt-3 text-[12px]">
+                    <div className="mt-4 flex items-center justify-between border-t border-[#d3dfe9] pt-3 text-[15px]">
                       <span className="text-muted">Total units</span>
                       <span className="font-medium text-gunmetal">{totalUnits}</span>
                     </div>
-                    <div className="mt-2 flex items-center justify-between text-[13px]">
+                    <div className="mt-2 flex items-center justify-between text-[14.5px]">
                       <span className="text-muted">Indicative subtotal</span>
                       <span className="text-[17px] font-semibold text-gunmetal">{formatINR(subtotal)}</span>
                     </div>
-                    <p className="mt-3 text-[11px] leading-relaxed text-muted">
+                    <p className="mt-3 text-[14px] leading-relaxed text-muted">
                       Indicative only, exclusive of GST and delivery. Your final quotation confirms pricing, MOQ,
                       artwork proof and delivery.
                     </p>
                   </>
                 ) : (
-                  <p className="mt-2 text-[12px] leading-relaxed text-muted">
+                  <p className="mt-2 text-[15px] leading-relaxed text-muted">
                     No products selected yet. Add products from the catalogue, or describe your requirement in
                     the form.
                   </p>
                 )}
               </div>
-              <div className="mt-4 rounded-lg border border-line p-4 text-[11.5px] leading-relaxed text-muted">
+              <div className="mt-4 rounded-lg border border-line p-4 text-[14.5px] leading-relaxed text-muted">
                 Prefer to talk? Call our Pune sales desk at{' '}
                 <a href={`tel:${COMPANY.phoneMandaiRaw}`} className="font-medium text-yinmn hover:underline">
                   {COMPANY.phoneMandai}

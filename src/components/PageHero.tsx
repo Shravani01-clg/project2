@@ -20,7 +20,7 @@ export function PageHero({ eyebrow, title, intro, crumbs, children }: PageHeroPr
     <section className="border-b border-[#d8e6f0] bg-[linear-gradient(160deg,#eff6fb_0%,#e4f1f9_60%,#dcecf6_100%)]">
       <div className="container-page py-10 sm:py-14">
         {crumbs && crumbs.length > 0 && (
-          <nav aria-label="Breadcrumb" className="mb-5 text-[11.5px] text-muted">
+          <nav aria-label="Breadcrumb" className="mb-5 text-[14.5px] text-muted">
             <ol className="flex flex-wrap items-center gap-1.5">
               {crumbs.map((crumb, index) => (
                 <li key={`${crumb.label}-${index}`} className="flex items-center gap-1.5">

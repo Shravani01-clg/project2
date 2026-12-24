@@ -44,7 +44,7 @@ export function Faq() {
                 <p className="font-serif text-[22px] leading-none text-gunmetal transition-colors duration-300 group-hover:text-sienna sm:text-[26px]">
                   {item.value}
                 </p>
-                <p className="mt-1.5 text-[11px] text-gunmetal/65">{item.label}</p>
+                <p className="mt-1.5 text-[14px] text-gunmetal/65">{item.label}</p>
               </div>
             </Reveal>
           ))}
@@ -72,12 +72,12 @@ export function Faq() {
                     className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-sienna transition-transform duration-500 ease-out group-hover:scale-x-100"
                   />
                   <h2 className="font-serif text-[21px] text-gunmetal">Still have questions?</h2>
-                  <p className="mt-2 text-[12.5px] leading-relaxed text-muted">
+                  <p className="mt-2 text-[14px] leading-relaxed text-muted">
                     Talk directly with our technical printing team at our central Pune facility.
                   </p>
-                  <div className="mt-4 space-y-2 text-[13px]">
+                  <div className="mt-4 space-y-2 text-[14.5px]">
                     <p>
-                      <span className="block text-[10.5px] font-semibold uppercase tracking-[0.14em] text-muted">
+                      <span className="block text-[15px] font-semibold uppercase tracking-[0.14em] text-muted">
                         Call direct
                       </span>
                       <a href={`tel:${COMPANY.phoneMandaiRaw}`} className="font-medium text-yinmn transition-colors hover:text-sienna hover:underline">
@@ -85,7 +85,7 @@ export function Faq() {
                       </a>
                     </p>
                     <p>
-                      <span className="block text-[10.5px] font-semibold uppercase tracking-[0.14em] text-muted">
+                      <span className="block text-[15px] font-semibold uppercase tracking-[0.14em] text-muted">
                         Wakad / PCMC branch
                       </span>
                       <a href={`tel:${COMPANY.phoneWakadRaw}`} className="font-medium text-yinmn transition-colors hover:text-sienna hover:underline">
@@ -93,7 +93,7 @@ export function Faq() {
                       </a>
                     </p>
                     <p>
-                      <span className="block text-[10.5px] font-semibold uppercase tracking-[0.14em] text-muted">
+                      <span className="block text-[15px] font-semibold uppercase tracking-[0.14em] text-muted">
                         Email
                       </span>
                       <a href={`mailto:${COMPANY.email}`} className="font-medium text-yinmn transition-colors hover:text-sienna hover:underline">

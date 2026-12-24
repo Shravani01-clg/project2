@@ -51,15 +51,15 @@ export function Capabilities() {
             <a
               key={technique.slug}
               href={`#${technique.slug}`}
-              className="whitespace-nowrap text-[12.5px] font-medium text-gunmetal/70 transition-colors hover:text-yinmn"
+              className="whitespace-nowrap text-[14px] font-medium text-gunmetal/70 transition-colors hover:text-yinmn"
             >
               {technique.name}
             </a>
           ))}
-          <a href="#production" className="whitespace-nowrap text-[12.5px] font-medium text-gunmetal/70 transition-colors hover:text-yinmn">
+          <a href="#production" className="whitespace-nowrap text-[14px] font-medium text-gunmetal/70 transition-colors hover:text-yinmn">
             Production &amp; QC
           </a>
-          <a href="#services" className="whitespace-nowrap text-[12.5px] font-medium text-gunmetal/70 transition-colors hover:text-yinmn">
+          <a href="#services" className="whitespace-nowrap text-[14px] font-medium text-gunmetal/70 transition-colors hover:text-yinmn">
             All 30 services
           </a>
         </div>
@@ -84,7 +84,7 @@ export function Capabilities() {
                     />
                   </div>
                   {technique.imageNote && (
-                    <p className="mt-2 text-[10.5px] text-muted">{technique.imageNote}</p>
+                    <p className="mt-2 text-[15px] text-muted">{technique.imageNote}</p>
                   )}
                 </div>
 
@@ -93,8 +93,8 @@ export function Capabilities() {
                   <h2 className="mt-2 font-serif text-[28px] leading-tight text-gunmetal sm:text-[34px]">
                     {technique.name}
                   </h2>
-                  <p className="mt-2 text-[13.5px] font-medium text-yinmn">{technique.tagline}</p>
-                  <div className="mt-4 space-y-3 text-[13.5px] leading-relaxed text-gunmetal/80">
+                  <p className="mt-2 text-[15px] font-medium text-yinmn">{technique.tagline}</p>
+                  <div className="mt-4 space-y-3 text-[15px] leading-relaxed text-gunmetal/80">
                     {technique.explanation.map((paragraph) => (
                       <p key={paragraph}>{paragraph}</p>
                     ))}
@@ -102,18 +102,18 @@ export function Capabilities() {
 
                   <div className="mt-5 grid gap-5 sm:grid-cols-2">
                     <div>
-                      <h3 className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-muted">
+                      <h3 className="text-[15px] font-semibold uppercase tracking-[0.14em] text-muted">
                         Suitable products
                       </h3>
-                      <ul className="mt-2 space-y-1.5 text-[12.5px] leading-relaxed text-gunmetal/80">
+                      <ul className="mt-2 space-y-1.5 text-[14px] leading-relaxed text-gunmetal/80">
                         {technique.suitable.map((item) => (
                           <li key={item}>{item}</li>
                         ))}
                       </ul>
                     </div>
                     <div>
-                      <h3 className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-muted">Benefits</h3>
-                      <ul className="mt-2 space-y-1.5 text-[12.5px] leading-relaxed text-gunmetal/80">
+                      <h3 className="text-[15px] font-semibold uppercase tracking-[0.14em] text-muted">Benefits</h3>
+                      <ul className="mt-2 space-y-1.5 text-[14px] leading-relaxed text-gunmetal/80">
                         {technique.benefits.map((item) => (
                           <li key={item} className="flex gap-2">
                             <span aria-hidden="true" className="text-yinmn">
@@ -127,14 +127,14 @@ export function Capabilities() {
                   </div>
 
                   <div className="mt-5">
-                    <h3 className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-muted">
+                    <h3 className="text-[15px] font-semibold uppercase tracking-[0.14em] text-muted">
                       Application examples
                     </h3>
                     <div className="mt-2 flex flex-wrap gap-2">
                       {technique.applications.map((item) => (
                         <span
                           key={item}
-                          className="rounded-md border border-line bg-mist px-2.5 py-1.5 text-[11.5px] text-gunmetal/80"
+                          className="rounded-md border border-line bg-mist px-2.5 py-1.5 text-[14.5px] text-gunmetal/80"
                         >
                           {item}
                         </span>
@@ -144,7 +144,7 @@ export function Capabilities() {
 
                   <Link
                     to={`/quote?product=&service=${encodeURIComponent(technique.name)}`}
-                    className="mt-6 inline-flex items-center gap-2 text-[12.5px] font-semibold text-yinmn transition-colors hover:text-yinmn-dark"
+                    className="mt-6 inline-flex items-center gap-2 text-[14px] font-semibold text-yinmn transition-colors hover:text-yinmn-dark"
                   >
                     Enquire about {technique.name} <span aria-hidden="true">→</span>
                   </Link>
@@ -169,7 +169,7 @@ export function Capabilities() {
             <Reveal className="h-full">
               <div className="h-full rounded-lg border border-line bg-white p-5 sm:p-6">
                 <h3 className="font-serif text-[21px] text-gunmetal">Production capabilities</h3>
-                <ul className="mt-4 space-y-2.5 text-[12.5px] leading-relaxed text-gunmetal/80">
+                <ul className="mt-4 space-y-2.5 text-[14px] leading-relaxed text-gunmetal/80">
                   {PRODUCTION_POINTS.map((point) => (
                     <li key={point} className="flex gap-2">
                       <span aria-hidden="true" className="text-yinmn">
@@ -184,7 +184,7 @@ export function Capabilities() {
             <Reveal delay={60} className="h-full">
               <div className="h-full rounded-lg border border-line bg-white p-5 sm:p-6">
                 <h3 className="font-serif text-[21px] text-gunmetal">Quality control</h3>
-                <ul className="mt-4 space-y-2.5 text-[12.5px] leading-relaxed text-gunmetal/80">
+                <ul className="mt-4 space-y-2.5 text-[14px] leading-relaxed text-gunmetal/80">
                   {QC_POINTS.map((point) => (
                     <li key={point} className="flex gap-2">
                       <span aria-hidden="true" className="text-yinmn">
@@ -199,7 +199,7 @@ export function Capabilities() {
             <Reveal delay={120} className="h-full">
               <div className="h-full rounded-lg border border-line bg-white p-5 sm:p-6">
                 <h3 className="font-serif text-[21px] text-gunmetal">Custom branding</h3>
-                <ul className="mt-4 space-y-2.5 text-[12.5px] leading-relaxed text-gunmetal/80">
+                <ul className="mt-4 space-y-2.5 text-[14px] leading-relaxed text-gunmetal/80">
                   {BRANDING_POINTS.map((point) => (
                     <li key={point} className="flex gap-2">
                       <span aria-hidden="true" className="text-yinmn">
@@ -209,7 +209,7 @@ export function Capabilities() {
                     </li>
                   ))}
                 </ul>
-                <p className="mt-4 text-[11.5px] leading-relaxed text-muted">
+                <p className="mt-4 text-[14.5px] leading-relaxed text-muted">
                   Digital mockups are prepared within 24–48 hours. GST tax invoices are issued for every shipment.
                 </p>
               </div>
@@ -235,7 +235,7 @@ export function Capabilities() {
             <h2 className="mt-2 font-serif text-[28px] leading-tight text-gunmetal sm:text-[34px]">
               All 30 printing services
             </h2>
-            <p className="mt-3 max-w-2xl text-[13.5px] leading-relaxed text-muted">
+            <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-muted">
               Beyond the 17 catalogue products, we print and brand a wider range of corporate merchandise and
               promotional gifts. Choose a service to start a quote request.
             </p>
@@ -244,7 +244,7 @@ export function Capabilities() {
           <div className="mt-8 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
             {SERVICE_GROUPS.map((group) => (
               <div key={group.group}>
-                <h3 className="border-b border-line pb-2 text-[11px] font-semibold uppercase tracking-[0.15em] text-yinmn">
+                <h3 className="border-b border-line pb-2 text-[14px] font-semibold uppercase tracking-[0.15em] text-yinmn">
                   {group.group}
                 </h3>
                 <ul className="mt-3 space-y-1">
@@ -252,10 +252,10 @@ export function Capabilities() {
                     <li key={service}>
                       <Link
                         to={`/quote?service=${encodeURIComponent(service)}`}
-                        className="group flex items-center justify-between gap-2 rounded px-2 py-1.5 text-[13px] text-gunmetal/80 transition-colors hover:bg-mist hover:text-yinmn"
+                        className="group flex items-center justify-between gap-2 rounded px-2 py-1.5 text-[14.5px] text-gunmetal/80 transition-colors hover:bg-mist hover:text-yinmn"
                       >
                         <span>{service}</span>
-                        <span aria-hidden="true" className="text-[11px] text-muted opacity-0 transition-opacity group-hover:opacity-100">
+                        <span aria-hidden="true" className="text-[14px] text-muted opacity-0 transition-opacity group-hover:opacity-100">
                           Enquire →
                         </span>
                       </Link>
@@ -265,7 +265,7 @@ export function Capabilities() {
               </div>
             ))}
           </div>
-          <p className="mt-8 text-[12px] text-muted">
+          <p className="mt-8 text-[15px] text-muted">
             {ALL_SERVICES.length} services listed · Not sure which service fits? Call{' '}
             <a href={`tel:${COMPANY.phoneMandaiRaw}`} className="font-medium text-yinmn hover:underline">
               {COMPANY.phoneMandai}
