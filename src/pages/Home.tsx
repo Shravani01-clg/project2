@@ -108,7 +108,7 @@ function HeroSlideshow() {
               aria-roledescription="slide"
               aria-label={`${index + 1} of ${HERO_SLIDES.length}`}
             >
-              <div className="relative w-[228px] sm:w-[268px] lg:w-[290px]">
+              <div className="relative w-[262px] sm:w-[320px] lg:w-[356px]">
                 <div
                   aria-hidden="true"
                   className={cn(
@@ -118,7 +118,7 @@ function HeroSlideshow() {
                   style={{ transitionTimingFunction: SLIDE_EASE }}
                 />
                 <div
-                  className="relative rounded-xl bg-white p-2.5 pb-3 shadow-[0_24px_50px_-24px_rgba(41,50,65,0.55)] ring-1 ring-gunmetal/5 transition-transform duration-700 group-hover/hero:-translate-y-2 group-hover/hero:scale-[1.025] motion-reduce:transition-none motion-reduce:group-hover/hero:translate-y-0 motion-reduce:group-hover/hero:scale-100"
+                  className="relative rounded-xl bg-white p-3 pb-3.5 shadow-[0_24px_50px_-24px_rgba(41,50,65,0.55)] ring-1 ring-gunmetal/5 transition-transform duration-700 group-hover/hero:-translate-y-2 group-hover/hero:scale-[1.025] motion-reduce:transition-none motion-reduce:group-hover/hero:translate-y-0 motion-reduce:group-hover/hero:scale-100"
                   style={{ transitionTimingFunction: SLIDE_EASE }}
                 >
                   <div className="overflow-hidden rounded-lg">
@@ -291,7 +291,7 @@ export function Home() {
                       onClick={() => setActiveTab(tab.id)}
                       className={cn(
                         'relative whitespace-nowrap pb-3 text-[12.5px] font-medium transition-colors duration-200',
-                        selected ? 'text-yinmn' : 'text-gunmetal/65 hover:text-gunmetal',
+                        selected ? 'text-sienna' : 'text-gunmetal/65 hover:text-gunmetal',
                       )}
                     >
                       {tab.label}
@@ -299,7 +299,7 @@ export function Home() {
                         aria-hidden="true"
                         className={cn(
                           'absolute inset-x-0 bottom-0 h-[2px] rounded-full transition-colors duration-200',
-                          selected ? 'bg-yinmn' : 'bg-transparent',
+                          selected ? 'bg-sienna' : 'bg-transparent',
                         )}
                       />
                     </button>
@@ -352,7 +352,7 @@ export function Home() {
                   setQuery('');
                   setActiveTab('all');
                 }}
-                className="mt-5 rounded-md border border-yinmn/40 px-4 py-2 text-[12.5px] font-semibold text-yinmn transition-colors hover:bg-yinmn hover:text-white"
+                className="mt-5 rounded-md border border-sienna/45 px-4 py-2 text-[12.5px] font-semibold text-sienna transition-colors hover:bg-sienna hover:text-white"
               >
                 Clear search
               </button>

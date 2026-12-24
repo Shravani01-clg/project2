@@ -170,7 +170,7 @@ export function CatalogueOverlay({ open, initialFilter = 'all', initialQuery = '
                 type="button"
                 onClick={onClose}
                 aria-label="Close catalogue"
-                className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gunmetal text-white transition-colors hover:bg-sienna"
+                className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-sienna text-white transition-colors hover:bg-[#d95c3e]"
               >
                 <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" aria-hidden="true">
                   <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
@@ -359,7 +359,7 @@ export function CatalogueOverlay({ open, initialFilter = 'all', initialQuery = '
                   setQuery('');
                   setFilter('all');
                 }}
-                className="mt-5 rounded-full bg-sienna px-5 py-2.5 text-[12.5px] font-semibold text-white transition-colors hover:bg-yinmn"
+                className="mt-5 rounded-full bg-sienna px-5 py-2.5 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#d95c3e]"
               >
                 Clear search &amp; filter
               </button>
