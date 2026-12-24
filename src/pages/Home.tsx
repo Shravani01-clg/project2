@@ -101,11 +101,7 @@ function HeroSlideshow() {
 
   return (
     <div
-      className="group/hero relative flex h-full min-h-[500px] flex-col overflow-hidden bg-[#f0e7d8] px-5 py-6 sm:min-h-[560px] sm:px-7 sm:py-7 lg:min-h-0 lg:px-8"
-      style={{
-        backgroundImage: 'radial-gradient(circle at 1px 1px, rgba(41,50,65,0.10) 1px, transparent 0)',
-        backgroundSize: '18px 18px',
-      }}
+      className="bg-warm-dots group/hero relative flex h-full min-h-[500px] flex-col overflow-hidden px-5 py-6 sm:min-h-[560px] sm:px-7 sm:py-7 lg:min-h-0 lg:px-8"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -265,13 +261,7 @@ export function Home() {
         <div className="mx-auto grid max-w-[1440px] lg:grid-cols-[52fr_48fr]">
           <HeroSlideshow />
 
-          <div
-            className="flex flex-col justify-center bg-[#f0e7d8] px-5 py-10 sm:px-8 sm:py-12 lg:py-16 lg:pl-12 lg:pr-[max(2.5rem,calc((100vw-1200px)/2))]"
-            style={{
-              backgroundImage: 'radial-gradient(circle at 1px 1px, rgba(41,50,65,0.10) 1px, transparent 0)',
-              backgroundSize: '18px 18px',
-            }}
-          >
+          <div className="bg-warm-dots flex flex-col justify-center px-5 py-10 sm:px-8 sm:py-12 lg:py-16 lg:pl-12 lg:pr-[max(2.5rem,calc((100vw-1200px)/2))]">
             <p className="hero-enter eyebrow text-sienna" style={{ animationDelay: '250ms' }}>
               Custom B2B Printing &amp; Corporate Merchandise
             </p>

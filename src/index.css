@@ -54,6 +54,13 @@
   padding-inline: 1.25rem;
 }
 
+/* Warm beige dotted paper background used by the Home hero and inner page headers. */
+@utility bg-warm-dots {
+  background-color: #f0e7d8;
+  background-image: radial-gradient(circle at 1px 1px, rgba(41, 50, 65, 0.1) 1px, transparent 0);
+  background-size: 18px 18px;
+}
+
 @utility eyebrow {
   font-size: 0.6875rem;
   font-weight: 600;
