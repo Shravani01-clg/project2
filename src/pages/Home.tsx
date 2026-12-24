@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import { ProductCard } from '../components/ProductCard';
 import { Reveal } from '../components/Reveal';
@@ -52,20 +52,52 @@ const HERO_SLIDES = [
 const SLIDE_INTERVAL_MS = 3200;
 const SLIDE_EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
 
-/** Hero slideshow: a "print output" panel. One product sits like a printed sheet on cream paper and changes every few seconds. Hover pauses it and lifts the sheet a little. */
+/* Intro: cards deal one by one onto each other (last dealt card, the hoodie, sits on top), then the slideshow starts. */
+const DEAL_START_MS = 250;
+const DEAL_STEP_MS = 150;
+const DEAL_DURATION_MS = 750;
+const INTRO_TOTAL_MS = DEAL_START_MS + DEAL_STEP_MS * (HERO_SLIDES.length - 1) + DEAL_DURATION_MS + 250;
+
+/* Offsets that fan the dealt cards out behind the top card, like a loose stack. */
+const DEAL_STACK = [
+  { x: 0, y: 0, r: 0 },
+  { x: 7, y: -5, r: -2.5 },
+  { x: -6, y: 4, r: 2.5 },
+  { x: 11, y: -8, r: -4 },
+  { x: -10, y: 7, r: 4 },
+  { x: 15, y: -11, r: -5.5 },
+];
+
+function dealStyle(index: number): CSSProperties {
+  const card = DEAL_STACK[index] ?? DEAL_STACK[0];
+  return {
+    animationDelay: `${DEAL_START_MS + (HERO_SLIDES.length - 1 - index) * DEAL_STEP_MS}ms`,
+    '--deal-x': `${card.x}px`,
+    '--deal-y': `${card.y}px`,
+    '--deal-r': `${card.r}deg`,
+  } as CSSProperties;
+}
+
+/** Hero slideshow: a "print output" panel. One product sits like a printed sheet on cream paper and changes every few seconds. Hover pauses it and lifts the sheet a little. On first load the cards deal onto each other, then the slideshow starts. */
 function HeroSlideshow() {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [intro, setIntro] = useState(true);
   const total = String(HERO_SLIDES.length).padStart(2, '0');
 
   useEffect(() => {
-    if (paused) return;
+    const timer = window.setTimeout(() => setIntro(false), INTRO_TOTAL_MS);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    if (intro || paused) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const timer = window.setInterval(() => {
       setActive((index) => (index + 1) % HERO_SLIDES.length);
     }, SLIDE_INTERVAL_MS);
     return () => window.clearInterval(timer);
-  }, [paused]);
+  }, [intro, paused]);
 
   return (
     <div
@@ -95,12 +127,13 @@ function HeroSlideshow() {
 
         {HERO_SLIDES.map((slide, index) => {
           const isActive = index === active;
+          const shown = intro || isActive;
           return (
             <div
               key={slide.name}
               className={cn(
                 'absolute inset-0 flex items-center justify-center transition-all duration-700',
-                isActive ? 'translate-y-0 scale-100 opacity-100' : 'pointer-events-none translate-y-8 scale-95 opacity-0',
+                shown ? 'translate-y-0 scale-100 opacity-100' : 'pointer-events-none translate-y-8 scale-95 opacity-0',
                 'motion-reduce:transition-none',
               )}
               style={{ transitionTimingFunction: SLIDE_EASE }}
@@ -108,12 +141,15 @@ function HeroSlideshow() {
               aria-roledescription="slide"
               aria-label={`${index + 1} of ${HERO_SLIDES.length}`}
             >
-              <div className="relative w-[262px] sm:w-[320px] lg:w-[356px]">
+              <div
+                className={cn('relative w-[262px] sm:w-[320px] lg:w-[356px]', intro && 'hero-deal')}
+                style={intro ? dealStyle(index) : undefined}
+              >
                 <div
                   aria-hidden="true"
                   className={cn(
                     'absolute inset-0 rounded-xl bg-white/70 shadow-[0_10px_30px_-12px_rgba(41,50,65,0.35)] transition-transform duration-700 motion-reduce:transition-none',
-                    isActive ? 'translate-x-2.5 translate-y-3 rotate-[2.5deg]' : 'translate-x-0 translate-y-0 rotate-0',
+                    shown ? 'translate-x-2.5 translate-y-3 rotate-[2.5deg]' : 'translate-x-0 translate-y-0 rotate-0',
                   )}
                   style={{ transitionTimingFunction: SLIDE_EASE }}
                 />
@@ -149,7 +185,10 @@ function HeroSlideshow() {
         })}
       </div>
 
-      <div className="relative z-10 mt-4 flex items-center justify-center gap-2 sm:mt-5 sm:gap-2.5">
+      <div
+        className="hero-enter relative z-10 mt-4 flex items-center justify-center gap-2 sm:mt-5 sm:gap-2.5"
+        style={{ animationDelay: '1500ms' }}
+      >
         {HERO_SLIDES.map((slide, index) => {
           const isActive = index === active;
           return (
@@ -175,7 +214,7 @@ function HeroSlideshow() {
                 decoding="async"
                 className="h-full w-full object-cover object-center"
               />
-              {isActive && (
+              {!intro && isActive && (
                 <span
                   key={active}
                   aria-hidden="true"
@@ -233,18 +272,26 @@ export function Home() {
               backgroundSize: '18px 18px',
             }}
           >
-            <p className="eyebrow text-sienna">Custom B2B Printing &amp; Corporate Merchandise</p>
-            <h1 className="mt-4 font-serif text-[36px] leading-[1.06] tracking-[-0.01em] text-gunmetal sm:text-[42px] lg:text-[40px] xl:text-[46px]">
+            <p className="hero-enter eyebrow text-sienna" style={{ animationDelay: '150ms' }}>
+              Custom B2B Printing &amp; Corporate Merchandise
+            </p>
+            <h1
+              className="hero-enter mt-4 font-serif text-[36px] leading-[1.06] tracking-[-0.01em] text-gunmetal sm:text-[42px] lg:text-[40px] xl:text-[46px]"
+              style={{ animationDelay: '250ms' }}
+            >
               Precision. Efficiency.
               <br />
               Your Branded Fleet.
             </h1>
-            <p className="mt-5 max-w-[50ch] text-[13.5px] leading-relaxed text-gunmetal/75 sm:text-[14.5px]">
+            <p
+              className="hero-enter mt-5 max-w-[50ch] text-[13.5px] leading-relaxed text-gunmetal/75 sm:text-[14.5px]"
+              style={{ animationDelay: '350ms' }}
+            >
               Factory-direct corporate apparel, caps, umbrellas, and laptop backpacks with Pantone
               true-colour matching, 24–48h digital mockups, and MOQ-ready bulk pricing.
             </p>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3">
+            <div className="hero-enter mt-7 flex flex-wrap items-center gap-3" style={{ animationDelay: '450ms' }}>
               <a href="#featured" className={btnPrimary}>
                 Browse Featured Products
               </a>
@@ -254,7 +301,7 @@ export function Home() {
               </Link>
             </div>
 
-            <div className="mt-8 border-t border-gunmetal/15 pt-6">
+            <div className="hero-enter mt-8 border-t border-gunmetal/15 pt-6" style={{ animationDelay: '550ms' }}>
               <div className="grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4">
                 {STATS.map((stat) => (
                   <div key={stat.label}>
