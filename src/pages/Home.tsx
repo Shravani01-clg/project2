@@ -108,7 +108,7 @@ function HeroSlideshow() {
               aria-roledescription="slide"
               aria-label={`${index + 1} of ${HERO_SLIDES.length}`}
             >
-              <div className="relative w-[228px] sm:w-[268px] lg:w-[290px]">
+              <div className="relative w-[262px] sm:w-[320px] lg:w-[356px]">
                 <div
                   aria-hidden="true"
                   className={cn(
@@ -118,7 +118,7 @@ function HeroSlideshow() {
                   style={{ transitionTimingFunction: SLIDE_EASE }}
                 />
                 <div
-                  className="relative rounded-xl bg-white p-2.5 pb-3 shadow-[0_24px_50px_-24px_rgba(41,50,65,0.55)] ring-1 ring-gunmetal/5 transition-transform duration-700 group-hover/hero:-translate-y-2 group-hover/hero:scale-[1.025] motion-reduce:transition-none motion-reduce:group-hover/hero:translate-y-0 motion-reduce:group-hover/hero:scale-100"
+                  className="relative rounded-xl bg-white p-3 pb-3.5 shadow-[0_24px_50px_-24px_rgba(41,50,65,0.55)] ring-1 ring-gunmetal/5 transition-transform duration-700 group-hover/hero:-translate-y-2 group-hover/hero:scale-[1.025] motion-reduce:transition-none motion-reduce:group-hover/hero:translate-y-0 motion-reduce:group-hover/hero:scale-100"
                   style={{ transitionTimingFunction: SLIDE_EASE }}
                 >
                   <div className="overflow-hidden rounded-lg">
