@@ -8,6 +8,8 @@ type FilterId = 'all' | CategoryId;
 interface CatalogueOverlayProps {
   open: boolean;
   initialFilter?: FilterId;
+  /** Words typed in the header search, applied to the product list on open. */
+  initialQuery?: string;
   onClose: () => void;
 }
 
@@ -75,16 +77,16 @@ function matchesQuery(product: Product, query: string) {
 }
 
 /** Full-screen catalogue. Opens from the "Catalogue" button in the header. */
-export function CatalogueOverlay({ open, initialFilter = 'all', onClose }: CatalogueOverlayProps) {
+export function CatalogueOverlay({ open, initialFilter = 'all', initialQuery = '', onClose }: CatalogueOverlayProps) {
   const [filter, setFilter] = useState<FilterId>(initialFilter);
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState(initialQuery);
   const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!open) return;
     setFilter(initialFilter);
-    setQuery('');
-  }, [open, initialFilter]);
+    setQuery(initialQuery.trim().toLowerCase());
+  }, [open, initialFilter, initialQuery]);
 
   useEffect(() => {
     if (!open) return;

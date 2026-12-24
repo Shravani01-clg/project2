@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ANNOUNCEMENTS, COMPANY } from '../data/content';
 import { CATEGORIES, type CategoryId } from '../data/products';
@@ -6,11 +6,16 @@ import { useQuoteBag } from '../lib/bag';
 import { cn } from '../lib/format';
 import { CatalogueOverlay } from './CatalogueOverlay';
 
-const PRIMARY_LINKS = [
+/** Desktop navigation row (second line of the header). */
+const NAV_LINKS = [
   { label: 'Featured', to: '/#featured' },
   { label: 'Capabilities', to: '/capabilities' },
   { label: 'Clients', to: '/clients' },
+  { label: 'Gallery', to: '/gallery' },
+  { label: 'About', to: '/about' },
+  { label: 'Blog', to: '/blog' },
   { label: 'FAQ', to: '/faq' },
+  { label: 'Contact', to: '/contact' },
 ];
 
 const MOBILE_LINKS = [
@@ -39,29 +44,61 @@ function BagIcon({ className }: { className?: string }) {
   );
 }
 
+function SearchIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" className={className}>
+      <circle cx="9" cy="9" r="5.5" stroke="currentColor" strokeWidth="1.6" />
+      <path d="m13.2 13.2 3.3 3.3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 export function Header() {
   const { count } = useQuoteBag();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchValue, setSearchValue] = useState('');
   const [catalogueOpen, setCatalogueOpen] = useState(false);
   const [catalogueFilter, setCatalogueFilter] = useState<'all' | CategoryId>('all');
+  const [catalogueQuery, setCatalogueQuery] = useState('');
+  const mobileSearchRef = useRef<HTMLInputElement>(null);
   const location = useLocation();
 
-  const openCatalogue = useCallback((filter: 'all' | CategoryId = 'all') => {
+  const openCatalogue = useCallback((filter: 'all' | CategoryId = 'all', query = '') => {
     setCatalogueFilter(filter);
+    setCatalogueQuery(query);
     setCatalogueOpen(true);
   }, []);
 
   const closeCatalogue = useCallback(() => setCatalogueOpen(false), []);
 
+  const submitSearch = (event: FormEvent) => {
+    event.preventDefault();
+    setMenuOpen(false);
+    setSearchOpen(false);
+    openCatalogue('all', searchValue.trim());
+  };
+
   useEffect(() => {
     setMenuOpen(false);
+    setSearchOpen(false);
     setCatalogueOpen(false);
   }, [location.pathname, location.search, location.hash]);
+
+  useEffect(() => {
+    if (searchOpen) mobileSearchRef.current?.focus();
+  }, [searchOpen]);
 
   const isActive = (to: string) => {
     if (to === '/#featured') return location.pathname === '/' && location.hash === '#featured';
     return location.pathname === to || location.pathname.startsWith(`${to}/`);
   };
+
+  const navLinkClass = (active: boolean) =>
+    cn(
+      'relative py-1.5 transition-colors duration-200 hover:text-gunmetal',
+      active ? 'text-gunmetal' : 'text-gunmetal/70',
+    );
 
   return (
     <>
@@ -85,18 +122,21 @@ export function Header() {
 
       {/* Main navigation */}
       <header className="sticky top-0 z-50 border-b border-line bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/90">
-        <div className="container-page grid h-[62px] grid-cols-[1fr_auto_1fr] items-center gap-2 sm:h-[70px]">
-          {/* Left: desktop nav / mobile menu button */}
-          <div className="flex items-center">
+        {/* Row 1: search (left), wordmark (centre), actions (right) */}
+        <div className="container-page grid h-[68px] grid-cols-[1fr_auto_1fr] items-center gap-2 lg:h-[86px]">
+          {/* Left */}
+          <div className="flex items-center gap-1">
             <button
               type="button"
-              onClick={() => setMenuOpen((open) => !open)}
+              onClick={() => {
+                setSearchOpen(false);
+                setMenuOpen((open) => !open);
+              }}
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
               aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-              className="-ml-1 grid h-10 w-10 place-items-center rounded-md text-gunmetal transition-colors hover:bg-mist lg:hidden"
+              className="-ml-2 grid h-10 w-10 place-items-center rounded-full text-gunmetal transition-colors hover:bg-mist hover:text-sienna lg:hidden"
             >
-              <span className="sr-only">Menu</span>
               <svg viewBox="0 0 22 22" className="h-5 w-5" fill="none" aria-hidden="true">
                 {menuOpen ? (
                   <path d="M5 5l12 12M17 5L5 17" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
@@ -106,51 +146,43 @@ export function Header() {
               </svg>
             </button>
 
-            <nav aria-label="Primary" className="hidden items-center gap-7 text-[13px] font-medium text-gunmetal/80 lg:flex">
-              {PRIMARY_LINKS.slice(0, 1).map((link) => (
-                <Link
-                  key={link.to}
-                  to={link.to}
-                  className={cn(
-                    'relative py-1 transition-colors hover:text-yinmn',
-                    isActive(link.to) && 'text-yinmn',
-                  )}
-                >
-                  {link.label}
-                </Link>
-              ))}
+            <button
+              type="button"
+              onClick={() => {
+                setMenuOpen(false);
+                setSearchOpen((open) => !open);
+              }}
+              aria-expanded={searchOpen}
+              aria-controls="mobile-search"
+              aria-label="Search products"
+              className="grid h-10 w-10 place-items-center rounded-full text-gunmetal transition-colors hover:bg-mist hover:text-sienna lg:hidden"
+            >
+              <SearchIcon className="h-[18px] w-[18px]" />
+            </button>
 
-              {/* Catalogue opens the full-screen catalogue */}
-              <button
-                type="button"
-                onClick={() => openCatalogue('all')}
-                className={cn(
-                  'inline-flex items-center gap-1 py-1 transition-colors hover:text-yinmn',
-                  catalogueOpen && 'text-yinmn',
-                )}
-                aria-haspopup="dialog"
-                aria-expanded={catalogueOpen}
-                aria-controls="catalogue-overlay"
-              >
-                Catalogue
-                <svg viewBox="0 0 12 12" className="h-2.5 w-2.5 opacity-60" fill="none" aria-hidden="true">
-                  <path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </button>
-
-              {PRIMARY_LINKS.slice(1).map((link) => (
-                <Link
-                  key={link.to}
-                  to={link.to}
-                  className={cn(
-                    'relative py-1 transition-colors hover:text-yinmn',
-                    isActive(link.to) && 'text-yinmn',
-                  )}
+            {/* Desktop search */}
+            <form onSubmit={submitSearch} role="search" className="hidden lg:block">
+              <label htmlFor="site-search" className="sr-only">
+                Search products or fabrics
+              </label>
+              <div className="relative w-[280px]">
+                <input
+                  id="site-search"
+                  type="search"
+                  value={searchValue}
+                  onChange={(event) => setSearchValue(event.target.value)}
+                  placeholder="Search products or fabrics..."
+                  className="w-full border-b border-gunmetal/20 bg-transparent pb-2 pl-1 pr-9 text-[13.5px] text-gunmetal placeholder:text-muted/60 transition-colors duration-200 focus:border-sienna focus:outline-none"
+                />
+                <button
+                  type="submit"
+                  aria-label="Search"
+                  className="absolute right-0 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full text-gunmetal/60 transition-colors hover:bg-sienna/10 hover:text-sienna"
                 >
-                  {link.label}
-                </Link>
-              ))}
-            </nav>
+                  <SearchIcon className="h-[18px] w-[18px]" />
+                </button>
+              </div>
+            </form>
           </div>
 
           {/* Centre: wordmark */}
@@ -159,26 +191,123 @@ export function Header() {
             className="flex flex-col items-center text-center leading-none"
             aria-label={`${COMPANY.name} — home`}
           >
-            <span className="font-serif text-[15px] font-medium tracking-[0.13em] text-gunmetal sm:text-[19px] sm:tracking-[0.17em] lg:text-[21px]">
+            <span className="font-serif text-[16px] font-medium tracking-[0.12em] text-gunmetal transition-colors hover:text-sienna sm:text-[20px] sm:tracking-[0.16em] lg:text-[25px] lg:tracking-[0.18em]">
               SYSTEMAGIC PRINTERS
             </span>
-            <span className="mt-1 text-[7.5px] font-medium tracking-[0.24em] text-gunmetal/55 sm:text-[8.5px] sm:tracking-[0.3em]">
+            <span className="mt-1 text-[7.5px] font-medium tracking-[0.24em] text-gunmetal/55 sm:text-[9px] sm:tracking-[0.3em]">
               {COMPANY.descriptor}
             </span>
           </Link>
 
           {/* Right: quote bag */}
-          <div className="flex items-center justify-end">
+          <div className="flex items-center justify-end gap-3">
+            <Link
+              to="/quote"
+              className="hidden text-[13px] font-medium text-gunmetal/70 transition-colors hover:text-sienna lg:inline-flex"
+            >
+              Request a Quote
+            </Link>
             <Link
               to="/quote-bag"
               aria-label={`Quote Bag, ${count} unit${count === 1 ? '' : 's'}`}
-              className="inline-flex items-center gap-1.5 rounded-md border border-[#c7d4e0] bg-white px-2.5 py-2 text-[12px] font-medium text-gunmetal transition-colors duration-200 hover:border-yinmn hover:text-yinmn sm:gap-2 sm:px-3.5 sm:text-[12.5px]"
+              className="group relative inline-flex items-center gap-2 rounded-full border border-line bg-white py-1.5 pl-2 pr-2 text-[12.5px] font-medium text-gunmetal transition-colors duration-200 hover:border-sienna hover:text-sienna sm:pl-3 sm:pr-3.5"
             >
-              <BagIcon className="h-4 w-4 text-yinmn sm:hidden" />
-              <span className="hidden sm:inline">Quote Bag</span>
-              <span className="tabular-nums">({count})</span>
+              <span className="relative grid h-8 w-8 place-items-center">
+                <BagIcon className="h-[18px] w-[18px] text-gunmetal transition-colors group-hover:text-sienna" />
+                <span className="absolute -right-1.5 -top-1.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-sienna px-1 text-[10px] font-semibold leading-none text-white tabular-nums shadow-[0_4px_10px_-4px_rgba(238,108,77,0.9)]">
+                  {count}
+                </span>
+              </span>
+              <span className="hidden pr-1 sm:inline">Quote Bag</span>
             </Link>
           </div>
+        </div>
+
+        {/* Mobile search row */}
+        <div
+          id="mobile-search"
+          className={cn(
+            'overflow-hidden border-t border-line bg-white transition-[max-height,opacity] duration-300 ease-out lg:hidden',
+            searchOpen ? 'max-h-24 opacity-100' : 'max-h-0 opacity-0',
+          )}
+        >
+          <form role="search" onSubmit={submitSearch} className="container-page py-3">
+            <label htmlFor="mobile-site-search" className="sr-only">
+              Search products or fabrics
+            </label>
+            <div className="relative">
+              <SearchIcon className="pointer-events-none absolute left-3.5 top-1/2 h-[17px] w-[17px] -translate-y-1/2 text-gunmetal/45" />
+              <input
+                ref={mobileSearchRef}
+                id="mobile-site-search"
+                type="search"
+                value={searchValue}
+                onChange={(event) => setSearchValue(event.target.value)}
+                placeholder="Search products, fabrics, categories..."
+                className="w-full rounded-full border border-gunmetal/15 bg-mist py-2.5 pl-10 pr-[86px] text-[13px] text-gunmetal placeholder:text-muted/60 transition-colors focus:border-sienna focus:bg-white focus:outline-none"
+              />
+              <button
+                type="submit"
+                className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded-full bg-sienna px-4 py-1.5 text-[11.5px] font-semibold text-white transition-colors hover:bg-yinmn"
+              >
+                Search
+              </button>
+            </div>
+          </form>
+        </div>
+
+        {/* Desktop nav row (centred links) */}
+        <div className="hidden border-t border-line/80 lg:block">
+          <nav aria-label="Primary" className="container-page flex h-[46px] items-center justify-center gap-8 text-[13.5px] font-medium">
+            <Link to={NAV_LINKS[0].to} className={navLinkClass(isActive(NAV_LINKS[0].to))}>
+              {NAV_LINKS[0].label}
+              <span
+                aria-hidden="true"
+                className={cn(
+                  'absolute inset-x-0 -bottom-0.5 h-[2px] origin-left rounded-full bg-sienna transition-transform duration-300',
+                  isActive(NAV_LINKS[0].to) ? 'scale-x-100' : 'scale-x-0',
+                )}
+              />
+            </Link>
+
+            {/* Catalogue opens the full-screen catalogue */}
+            <button
+              type="button"
+              onClick={() => openCatalogue('all', '')}
+              className={cn(navLinkClass(catalogueOpen), 'inline-flex items-center gap-1')}
+              aria-haspopup="dialog"
+              aria-expanded={catalogueOpen}
+              aria-controls="catalogue-overlay"
+            >
+              Catalogue
+              <svg viewBox="0 0 12 12" className="h-2.5 w-2.5 opacity-60" fill="none" aria-hidden="true">
+                <path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              <span
+                aria-hidden="true"
+                className={cn(
+                  'absolute inset-x-0 -bottom-0.5 h-[2px] origin-left rounded-full bg-sienna transition-transform duration-300',
+                  catalogueOpen ? 'scale-x-100' : 'scale-x-0',
+                )}
+              />
+            </button>
+
+            {NAV_LINKS.slice(1).map((link) => {
+              const active = isActive(link.to);
+              return (
+                <Link key={link.to} to={link.to} className={navLinkClass(active)}>
+                  {link.label}
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      'absolute inset-x-0 -bottom-0.5 h-[2px] origin-left rounded-full bg-sienna transition-transform duration-300',
+                      active ? 'scale-x-100' : 'scale-x-0',
+                    )}
+                  />
+                </Link>
+              );
+            })}
+          </nav>
         </div>
 
         {/* Mobile menu */}
@@ -198,16 +327,16 @@ export function Header() {
                       type="button"
                       onClick={() => {
                         setMenuOpen(false);
-                        openCatalogue('all');
+                        openCatalogue('all', '');
                       }}
-                      className="block w-full border-b border-line/70 py-3 text-left text-[14px] font-medium text-gunmetal transition-colors hover:text-yinmn"
+                      className="block w-full border-b border-line/70 py-3 text-left text-[14px] font-medium text-gunmetal transition-colors hover:text-sienna"
                     >
                       {link.label}
                     </button>
                   ) : (
                     <Link
                       to={link.to}
-                      className="block border-b border-line/70 py-3 text-[14px] font-medium text-gunmetal transition-colors hover:text-yinmn"
+                      className="block border-b border-line/70 py-3 text-[14px] font-medium text-gunmetal transition-colors hover:text-sienna"
                     >
                       {link.label}
                     </Link>
@@ -224,9 +353,9 @@ export function Header() {
                   type="button"
                   onClick={() => {
                     setMenuOpen(false);
-                    openCatalogue(category.id);
+                    openCatalogue(category.id, '');
                   }}
-                  className="rounded-md border border-line bg-mist px-3 py-2 text-[12px] font-medium text-gunmetal transition-colors hover:border-sienna hover:text-sienna"
+                  className="rounded-full border border-line bg-mist px-3.5 py-2 text-[12px] font-medium text-gunmetal transition-colors hover:border-sienna hover:text-sienna"
                 >
                   {category.short}
                 </button>
@@ -236,13 +365,13 @@ export function Header() {
             <div className="mt-5 grid grid-cols-2 gap-3 pb-2">
               <Link
                 to="/quote"
-                className="rounded-md bg-yinmn px-4 py-3 text-center text-[13px] font-semibold text-white transition-colors hover:bg-yinmn-dark"
+                className="rounded-full bg-sienna px-4 py-3 text-center text-[13px] font-semibold text-white transition-colors hover:bg-yinmn"
               >
                 Request Final Quote
               </Link>
               <a
                 href={`tel:${COMPANY.phoneMandaiRaw}`}
-                className="rounded-md border border-line px-4 py-3 text-center text-[13px] font-semibold text-gunmetal transition-colors hover:border-yinmn hover:text-yinmn"
+                className="rounded-full border border-line px-4 py-3 text-center text-[13px] font-semibold text-gunmetal transition-colors hover:border-sienna hover:text-sienna"
               >
                 Call {COMPANY.phoneMandai}
               </a>
@@ -251,7 +380,12 @@ export function Header() {
         </div>
       </header>
 
-      <CatalogueOverlay open={catalogueOpen} initialFilter={catalogueFilter} onClose={closeCatalogue} />
+      <CatalogueOverlay
+        open={catalogueOpen}
+        initialFilter={catalogueFilter}
+        initialQuery={catalogueQuery}
+        onClose={closeCatalogue}
+      />
     </>
   );
 }
