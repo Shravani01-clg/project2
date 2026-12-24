@@ -17,10 +17,14 @@ function ScrollManager() {
     };
     toTop();
     const frame = window.requestAnimationFrame(toTop);
+    const timers = [120, 350, 900].map((ms) => window.setTimeout(toTop, ms));
     window.addEventListener('load', toTop);
+    window.addEventListener('pageshow', toTop);
     return () => {
       window.cancelAnimationFrame(frame);
+      timers.forEach((id) => window.clearTimeout(id));
       window.removeEventListener('load', toTop);
+      window.removeEventListener('pageshow', toTop);
     };
   }, []);
 

@@ -25,6 +25,16 @@
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      /* Open every fresh page load at the top: no restored scroll spot and no #section jump. */
+      (function () {
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+        window.addEventListener('load', function () {
+          window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+        });
+      })();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
