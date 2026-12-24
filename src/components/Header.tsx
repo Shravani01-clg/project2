@@ -123,13 +123,13 @@ export function Header() {
       {/* Main navigation */}
       <header className="sticky top-0 z-50 border-b border-line bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/90">
         {/* Row 1: search (left), wordmark (centre), actions (right) */}
-        <div className="container-page grid h-[68px] grid-cols-[1fr_auto_1fr] items-center gap-2 lg:h-[86px]">
-          {/* Left: logo, then search actions */}
-          <div className="flex items-center gap-1">
+        <div className="relative flex h-[68px] items-center gap-3 px-4 sm:px-6 lg:h-[86px] lg:px-8">
+          {/* Left: logo in the corner, then search actions */}
+          <div className="flex items-center gap-2 lg:gap-6">
             <Link
               to="/"
               aria-label={`${COMPANY.name} — home`}
-              className="mr-1 inline-flex shrink-0 items-center transition-opacity duration-200 hover:opacity-80 lg:mr-6"
+              className="inline-flex shrink-0 items-center transition-opacity duration-200 hover:opacity-80"
             >
               <img
                 src="/images/company/logo.png"
@@ -149,7 +149,7 @@ export function Header() {
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
               aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-              className="-ml-2 grid h-10 w-10 place-items-center rounded-full text-gunmetal transition-colors hover:bg-mist hover:text-sienna lg:hidden"
+              className="grid h-10 w-10 place-items-center rounded-full text-gunmetal transition-colors hover:bg-mist hover:text-sienna lg:hidden"
             >
               <svg viewBox="0 0 22 22" className="h-5 w-5" fill="none" aria-hidden="true">
                 {menuOpen ? (
@@ -202,7 +202,7 @@ export function Header() {
           {/* Centre: wordmark (small screens show the logo only) */}
           <Link
             to="/"
-            className="hidden flex-col items-center text-center leading-none sm:flex"
+            className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 flex-col items-center text-center leading-none sm:flex"
             aria-label={`${COMPANY.name} — home`}
           >
             <span className="font-serif text-[16px] font-medium tracking-[0.12em] text-gunmetal transition-colors hover:text-sienna sm:text-[20px] sm:tracking-[0.16em] lg:text-[25px] lg:tracking-[0.18em]">
@@ -214,7 +214,7 @@ export function Header() {
           </Link>
 
           {/* Right: quote bag */}
-          <div className="flex items-center justify-end gap-3">
+          <div className="ml-auto flex items-center justify-end gap-3">
             <Link
               to="/quote"
               className="hidden text-[13px] font-medium text-gunmetal/70 transition-colors hover:text-sienna lg:inline-flex"
