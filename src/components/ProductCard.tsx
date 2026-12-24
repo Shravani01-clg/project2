@@ -15,7 +15,7 @@ export function ProductCard({ product }: { product: Product }) {
   };
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-lg border border-line bg-white transition-shadow duration-300 hover:shadow-[0_14px_40px_rgba(41,50,65,0.08)]">
+    <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-white shadow-[0_2px_12px_rgba(41,50,65,0.04)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_18px_44px_rgba(41,50,65,0.12)]">
       <Link
         to={`/catalogue/${product.slug}`}
         className="relative block overflow-hidden bg-cream"
@@ -41,7 +41,7 @@ export function ProductCard({ product }: { product: Product }) {
         <h3 className="mt-1.5">
           <Link
             to={`/catalogue/${product.slug}`}
-            className="font-serif text-[17px] leading-snug text-gunmetal transition-colors hover:text-yinmn sm:text-[21px]"
+            className="font-serif text-[18px] leading-snug text-gunmetal transition-colors hover:text-yinmn sm:text-[22px]"
           >
             {product.name}
           </Link>

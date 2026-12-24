@@ -69,6 +69,7 @@ function BackButton() {
 }
 
 export function Layout() {
+  const location = useLocation();
   return (
     <div className="flex min-h-screen flex-col">
       <a
@@ -80,7 +81,9 @@ export function Layout() {
       <ScrollManager />
       <Header />
       <main id="main" className="flex-1">
-        <Outlet />
+        <div key={location.pathname} className="page-enter">
+          <Outlet />
+        </div>
       </main>
       <Footer />
       <Toaster />

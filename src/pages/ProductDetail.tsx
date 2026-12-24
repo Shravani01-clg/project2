@@ -732,9 +732,22 @@ export function ProductDetail() {
             >
               {tab === 'description' && (
                 <div className="max-w-3xl space-y-4">
-                  <p className="font-serif text-[19px] leading-relaxed text-gunmetal sm:text-[22px]">
-                    {product.description}
-                  </p>
+                  <div className="rounded-2xl border border-sienna/20 bg-[linear-gradient(135deg,rgba(238,108,77,0.08),rgba(255,255,255,0.9))] p-5 shadow-[0_8px_24px_rgba(238,108,77,0.08)] sm:p-6">
+                    <p className="font-serif text-[19px] leading-relaxed text-gunmetal sm:text-[22px]">
+                      {product.description}
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap gap-3">
+                    {['Pantone true-colour matching', 'Digital mockup in 24-48h', 'QC before dispatch'].map((item) => (
+                      <span
+                        key={item}
+                        className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3.5 py-2 text-[13.5px] font-medium text-gunmetal shadow-[0_2px_8px_rgba(41,50,65,0.04)]"
+                      >
+                        <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-sienna" />
+                        {item}
+                      </span>
+                    ))}
+                  </div>
                   <p className="max-w-2xl text-[14px] leading-relaxed text-muted">
                     Every batch is checked before dispatch for fabric, stitch, shade and print quality. Digital
                     mockups are shared for your sign-off before production begins.

@@ -42,10 +42,15 @@ export function PageHero({ eyebrow, title, intro, crumbs, children }: PageHeroPr
           </nav>
         )}
         <p className="eyebrow text-yinmn">{eyebrow}</p>
-        <h1 className="mt-3 max-w-3xl font-serif text-[32px] leading-[1.1] text-gunmetal sm:text-[44px]">
+        <h1 className="mt-3 max-w-3xl font-serif text-[34px] leading-[1.08] text-gunmetal sm:text-[46px]">
           {title}
         </h1>
-        {intro && <p className="mt-4 max-w-2xl text-[14px] leading-relaxed text-gunmetal/70 sm:text-[15px]">{intro}</p>}
+        <span aria-hidden="true" className="accent-line mt-3 block h-[3px] w-16 rounded-full bg-sienna" />
+        {intro && (
+          <div className="mt-4 max-w-2xl rounded-xl border border-yinmn/15 bg-white/70 px-4 py-3 shadow-[0_8px_24px_rgba(41,50,65,0.05)] backdrop-blur sm:px-5 sm:py-4">
+            <p className="text-[15px] leading-relaxed text-gunmetal/80 sm:text-[16px]">{intro}</p>
+          </div>
+        )}
         {children}
       </div>
     </section>
