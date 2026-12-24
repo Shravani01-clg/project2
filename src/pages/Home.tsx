@@ -292,9 +292,15 @@ export function Home() {
             </p>
 
             <div className="hero-enter mt-7 flex flex-wrap items-center gap-3" style={{ animationDelay: '813ms' }}>
-              <a href="#featured" className={btnPrimary}>
+              <button
+                type="button"
+                className={btnPrimary}
+                onClick={() =>
+                  document.getElementById('featured')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                }
+              >
                 Browse Featured Products
-              </a>
+              </button>
               <Link to="/catalogue" className={btnSecondary}>
                 Explore 17-Item Catalogue
                 <span aria-hidden="true">→</span>

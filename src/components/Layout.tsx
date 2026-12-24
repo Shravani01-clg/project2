@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { Toaster } from '../lib/toast';
 import { Footer } from './Footer';
@@ -7,12 +7,12 @@ import { Header } from './Header';
 /** Scroll to the top on page change, or to the hash target when a hash is present. */
 function ScrollManager() {
   const { pathname, hash, search } = useLocation();
+  const firstRun = useRef(true);
 
-  /* On refresh, start at the top so the hero intro is always seen. Do not let the browser restore the old scroll position. */
+  /* On refresh, always start at the top so the hero intro is seen. Do not let the browser restore the old scroll position or jump to a hash. */
   useEffect(() => {
     if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
     const toTop = () => {
-      if (window.location.hash) return;
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
     };
     toTop();
@@ -25,6 +25,10 @@ function ScrollManager() {
   }, []);
 
   useEffect(() => {
+    if (firstRun.current) {
+      firstRun.current = false;
+      return;
+    }
     if (hash) {
       const id = window.setTimeout(() => {
         const target = document.getElementById(hash.slice(1));
