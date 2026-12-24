@@ -187,7 +187,7 @@ function HeroSlideshow() {
 
       <div
         className="hero-enter relative z-10 mt-4 flex items-center justify-center gap-2 sm:mt-5 sm:gap-2.5"
-        style={{ animationDelay: '1500ms' }}
+        style={{ animationDelay: '1250ms' }}
       >
         {HERO_SLIDES.map((slide, index) => {
           const isActive = index === active;
@@ -272,12 +272,12 @@ export function Home() {
               backgroundSize: '18px 18px',
             }}
           >
-            <p className="hero-enter eyebrow text-sienna" style={{ animationDelay: '150ms' }}>
+            <p className="hero-enter eyebrow text-sienna" style={{ animationDelay: '250ms' }}>
               Custom B2B Printing &amp; Corporate Merchandise
             </p>
             <h1
               className="hero-enter mt-4 font-serif text-[36px] leading-[1.06] tracking-[-0.01em] text-gunmetal sm:text-[42px] lg:text-[40px] xl:text-[46px]"
-              style={{ animationDelay: '250ms' }}
+              style={{ animationDelay: '438ms' }}
             >
               Precision. Efficiency.
               <br />
@@ -285,13 +285,13 @@ export function Home() {
             </h1>
             <p
               className="hero-enter mt-5 max-w-[50ch] text-[13.5px] leading-relaxed text-gunmetal/75 sm:text-[14.5px]"
-              style={{ animationDelay: '350ms' }}
+              style={{ animationDelay: '625ms' }}
             >
               Factory-direct corporate apparel, caps, umbrellas, and laptop backpacks with Pantone
               true-colour matching, 24–48h digital mockups, and MOQ-ready bulk pricing.
             </p>
 
-            <div className="hero-enter mt-7 flex flex-wrap items-center gap-3" style={{ animationDelay: '450ms' }}>
+            <div className="hero-enter mt-7 flex flex-wrap items-center gap-3" style={{ animationDelay: '813ms' }}>
               <a href="#featured" className={btnPrimary}>
                 Browse Featured Products
               </a>
@@ -301,7 +301,7 @@ export function Home() {
               </Link>
             </div>
 
-            <div className="hero-enter mt-8 border-t border-gunmetal/15 pt-6" style={{ animationDelay: '550ms' }}>
+            <div className="hero-enter mt-8 border-t border-gunmetal/15 pt-6" style={{ animationDelay: '1000ms' }}>
               <div className="grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4">
                 {STATS.map((stat) => (
                   <div key={stat.label}>
