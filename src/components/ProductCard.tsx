@@ -69,7 +69,7 @@ export function ProductCard({ product }: { product: Product }) {
                 <button
                   type="button"
                   onClick={handleAddMoq}
-                  className="inline-flex items-center gap-1 rounded-md bg-yinmn px-2.5 py-2 text-[10.5px] font-semibold text-white transition-colors duration-200 hover:bg-yinmn-dark sm:px-3 sm:text-[12px]"
+                  className="inline-flex items-center gap-1 rounded-md bg-sienna px-2.5 py-2 text-[10.5px] font-semibold text-white transition-colors duration-200 hover:bg-[#d95c3e] sm:px-3 sm:text-[12px]"
                 >
                   + Add MOQ ({product.moq})
                 </button>
@@ -84,7 +84,7 @@ export function ProductCard({ product }: { product: Product }) {
                 </div>
                 <Link
                   to={`/quote?product=${product.slug}`}
-                  className="inline-flex items-center gap-1 rounded-md border border-yinmn/40 px-2.5 py-2 text-[10.5px] font-semibold text-yinmn transition-colors duration-200 hover:bg-yinmn hover:text-white sm:px-3 sm:text-[12px]"
+                  className="inline-flex items-center gap-1 rounded-md border border-sienna/45 px-2.5 py-2 text-[10.5px] font-semibold text-sienna transition-colors duration-200 hover:bg-sienna hover:text-white sm:px-3 sm:text-[12px]"
                 >
                   Request Quote
                 </Link>

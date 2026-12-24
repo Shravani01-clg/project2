@@ -3,9 +3,9 @@ import { CATEGORIES } from '../data/products';
 import { usePageMeta } from '../lib/meta';
 
 const PILL_DARK =
-  'inline-flex items-center justify-center gap-2 rounded-full bg-gunmetal px-6 py-3 text-[12.5px] font-semibold text-white transition-colors duration-200 hover:bg-sienna';
+  'inline-flex items-center justify-center gap-2 rounded-full bg-sienna px-6 py-3 text-[12.5px] font-semibold text-white transition-colors duration-200 hover:bg-[#d95c3e]';
 const PILL_LIGHT =
-  'inline-flex items-center justify-center gap-2 rounded-full border border-gunmetal/15 bg-white px-6 py-3 text-[12.5px] font-semibold text-gunmetal transition-colors duration-200 hover:border-sienna hover:text-sienna';
+  'inline-flex items-center justify-center gap-2 rounded-full border border-sienna/45 bg-white px-6 py-3 text-[12.5px] font-semibold text-sienna transition-colors duration-200 hover:bg-sienna hover:text-white';
 
 const HELP_LINKS = [
   {

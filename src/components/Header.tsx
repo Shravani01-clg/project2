@@ -236,13 +236,13 @@ export function Header() {
             <div className="mt-5 grid grid-cols-2 gap-3 pb-2">
               <Link
                 to="/quote"
-                className="rounded-md bg-yinmn px-4 py-3 text-center text-[13px] font-semibold text-white transition-colors hover:bg-yinmn-dark"
+                className="rounded-md bg-sienna px-4 py-3 text-center text-[13px] font-semibold text-white transition-colors hover:bg-[#d95c3e]"
               >
                 Request Final Quote
               </Link>
               <a
                 href={`tel:${COMPANY.phoneMandaiRaw}`}
-                className="rounded-md border border-line px-4 py-3 text-center text-[13px] font-semibold text-gunmetal transition-colors hover:border-yinmn hover:text-yinmn"
+                className="rounded-md border border-sienna/45 px-4 py-3 text-center text-[13px] font-semibold text-sienna transition-colors hover:bg-sienna hover:text-white"
               >
                 Call {COMPANY.phoneMandai}
               </a>

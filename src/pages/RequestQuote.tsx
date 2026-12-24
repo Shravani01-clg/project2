@@ -308,7 +308,7 @@ export function RequestQuote() {
           <div className="container-page py-10 sm:py-12">
             <div className="mx-auto max-w-2xl rounded-lg border border-line bg-mist p-6 sm:p-8">
               <div className="flex items-start gap-4">
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-yinmn text-[18px] text-white">✓</span>
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-sienna text-[18px] text-white">✓</span>
                 <div>
                   <h2 className="font-serif text-[24px] text-gunmetal">Quote request received</h2>
                   <p className="mt-1 text-[12.5px] text-muted">
@@ -387,9 +387,9 @@ export function RequestQuote() {
                           className={cn(
                             'grid h-7 w-7 shrink-0 place-items-center rounded-full text-[12px] font-semibold',
                             state === 'current'
-                              ? 'bg-yinmn text-white'
+                              ? 'bg-sienna text-white'
                               : state === 'done'
-                                ? 'bg-yinmn/15 text-yinmn'
+                                ? 'bg-sienna/15 text-sienna'
                                 : 'border border-line bg-mist text-muted',
                           )}
                         >
@@ -694,7 +694,7 @@ export function RequestQuote() {
                             handleArtworkFiles(event.target.files);
                             event.target.value = '';
                           }}
-                          className="block w-full cursor-pointer text-[12px] text-muted file:mr-3 file:cursor-pointer file:rounded-md file:border file:border-line file:bg-white file:px-3.5 file:py-2 file:text-[12px] file:font-medium file:text-gunmetal hover:file:border-yinmn hover:file:text-yinmn"
+                          className="block w-full cursor-pointer text-[12px] text-muted file:mr-3 file:cursor-pointer file:rounded-md file:border file:border-line file:bg-white file:px-3.5 file:py-2 file:text-[12px] file:font-medium file:text-gunmetal hover:file:border-sienna hover:file:text-sienna"
                         />
                       </div>
                       <p className="mt-2 text-[11px] leading-relaxed text-muted">

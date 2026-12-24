@@ -32,8 +32,8 @@ export function Accordion({ items, defaultOpen = -1 }: AccordionProps) {
                 <span
                   aria-hidden="true"
                   className={
-                    'grid h-6 w-6 shrink-0 place-items-center rounded-full border border-line text-[15px] leading-none text-yinmn transition-transform duration-300 ' +
-                    (isOpen ? 'rotate-45 border-yinmn/40 bg-mist' : '')
+                    'grid h-6 w-6 shrink-0 place-items-center rounded-full border border-line text-[15px] leading-none text-sienna transition-transform duration-300 ' +
+                    (isOpen ? 'rotate-45 border-sienna/40 bg-sienna/10' : '')
                   }
                 >
                   +

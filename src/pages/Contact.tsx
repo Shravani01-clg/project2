@@ -177,7 +177,7 @@ export function Contact() {
                     setStatus('idle');
                     setReference('');
                   }}
-                  className="mt-5 rounded-md border border-yinmn/40 px-4 py-2 text-[12.5px] font-semibold text-yinmn transition-colors hover:bg-yinmn hover:text-white"
+                  className="mt-5 rounded-md border border-sienna/45 px-4 py-2 text-[12.5px] font-semibold text-sienna transition-colors hover:bg-sienna hover:text-white"
                 >
                   Send another message
                 </button>

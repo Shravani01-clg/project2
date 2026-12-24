@@ -291,7 +291,7 @@ export function Home() {
                       onClick={() => setActiveTab(tab.id)}
                       className={cn(
                         'relative whitespace-nowrap pb-3 text-[12.5px] font-medium transition-colors duration-200',
-                        selected ? 'text-yinmn' : 'text-gunmetal/65 hover:text-gunmetal',
+                        selected ? 'text-sienna' : 'text-gunmetal/65 hover:text-gunmetal',
                       )}
                     >
                       {tab.label}
@@ -299,7 +299,7 @@ export function Home() {
                         aria-hidden="true"
                         className={cn(
                           'absolute inset-x-0 bottom-0 h-[2px] rounded-full transition-colors duration-200',
-                          selected ? 'bg-yinmn' : 'bg-transparent',
+                          selected ? 'bg-sienna' : 'bg-transparent',
                         )}
                       />
                     </button>
@@ -352,7 +352,7 @@ export function Home() {
                   setQuery('');
                   setActiveTab('all');
                 }}
-                className="mt-5 rounded-md border border-yinmn/40 px-4 py-2 text-[12.5px] font-semibold text-yinmn transition-colors hover:bg-yinmn hover:text-white"
+                className="mt-5 rounded-md border border-sienna/45 px-4 py-2 text-[12.5px] font-semibold text-sienna transition-colors hover:bg-sienna hover:text-white"
               >
                 Clear search
               </button>

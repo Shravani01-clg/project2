@@ -111,7 +111,7 @@ export function Catalogue() {
                       aria-pressed={active}
                       className={cn(
                         'relative whitespace-nowrap pb-3 text-[12.5px] font-medium transition-colors duration-200',
-                        active ? 'text-yinmn' : 'text-gunmetal/65 hover:text-gunmetal',
+                        active ? 'text-sienna' : 'text-gunmetal/65 hover:text-gunmetal',
                       )}
                     >
                       {option.label}
@@ -119,7 +119,7 @@ export function Catalogue() {
                         aria-hidden="true"
                         className={cn(
                           'absolute inset-x-0 bottom-0 h-[2px] rounded-full transition-colors duration-200',
-                          active ? 'bg-yinmn' : 'bg-transparent',
+                          active ? 'bg-sienna' : 'bg-transparent',
                         )}
                       />
                     </button>
@@ -227,13 +227,13 @@ export function Catalogue() {
                     setQuery('');
                     setCategory('all');
                   }}
-                  className="rounded-md border border-yinmn/40 px-4 py-2 text-[12.5px] font-semibold text-yinmn transition-colors hover:bg-yinmn hover:text-white"
+                  className="rounded-md border border-sienna/45 px-4 py-2 text-[12.5px] font-semibold text-sienna transition-colors hover:bg-sienna hover:text-white"
                 >
                   Clear search &amp; filters
                 </button>
                 <Link
                   to="/quote"
-                  className="rounded-md bg-yinmn px-4 py-2 text-[12.5px] font-semibold text-white transition-colors hover:bg-yinmn-dark"
+                  className="rounded-md bg-sienna px-4 py-2 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#d95c3e]"
                 >
                   Request a custom item
                 </Link>
