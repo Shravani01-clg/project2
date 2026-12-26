@@ -203,32 +203,41 @@ export function ContactUs() {
   return (
     <>
       {/* ---------- HERO ---------- */}
-      <section className="relative overflow-hidden" style={{ background: 'var(--color-gunmetal)' }}>
-        
+      <section className="relative overflow-hidden border-b border-[#e2d7c5] bg-[#f8f1e4]">
+        <img
+          src="/images/hero/page-title-banner.webp"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-right-bottom sm:object-[center_bottom]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(248,243,232,0.92)_0%,rgba(248,243,232,0.76)_100%)] sm:bg-[linear-gradient(90deg,rgba(248,243,232,0.95)_0%,rgba(248,243,232,0.88)_48%,rgba(248,243,232,0.42)_72%,rgba(248,243,232,0.05)_95%)]"
+        />
         <div className="contact-hero-arrow relative z-10 mx-auto max-w-[1200px] px-5 py-14 sm:px-8 sm:py-18 lg:px-10">
           <div className="text-center">
             <div aria-hidden="true" className="relative mx-auto mb-6 h-16 w-16 sm:h-20 sm:w-20">
               <span className="absolute right-0 top-1 h-9 w-9 rounded-full bg-sienna/10 ring-1 ring-sienna/20" />
               <span className="absolute left-2 top-2 h-4 w-4 rotate-45 bg-sienna/20 ring-1 ring-sienna/10" />
               <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full" fill="none" aria-hidden="true">
-                <path d="M9 55 L45 14 L91 55 L45 96 L9 55 Z" stroke="rgba(255,255,255,0.08)" strokeWidth="2.4" strokeLinejoin="round" />
-                <path d="M9 55 L45 96 L91 55" stroke="rgba(255,255,255,0.14)" strokeWidth="2.4" strokeLinejoin="round" />
+                <path d="M9 55 L45 14 L91 55 L45 96 L9 55 Z" stroke="rgba(41,50,65,0.10)" strokeWidth="2.4" strokeLinejoin="round" />
+                <path d="M9 55 L45 96 L91 55" stroke="rgba(41,50,65,0.18)" strokeWidth="2.4" strokeLinejoin="round" />
               </svg>
               <span className="absolute left-0 top-3 h-9 w-9 rounded-full bg-yinmn/15 ring-1 ring-yinmn/25" />
             </div>
 
-            <p className="hero-hero-enter text-[13.5px] font-semibold uppercase tracking-[0.2em] text-powder">Every project, one conversation</p>
-            <h1 className="hero-hero-enter mt-4 font-serif text-[58px] leading-[1.02] tracking-[-0.01em] text-white sm:text-[78px] lg:text-[96px]">
+            <p className="hero-hero-enter text-[13.5px] font-semibold uppercase tracking-[0.2em] text-yinmn">Every project, one conversation</p>
+            <h1 className="hero-hero-enter mt-4 font-serif text-[58px] leading-[1.02] tracking-[-0.01em] text-gunmetal sm:text-[78px] lg:text-[96px]">
               Contact Us
             </h1>
-            <span aria-hidden="true" className="hero-hero-enter mx-auto mt-5 h-[4px] w-20 rounded-full bg-sienna" />
-            <p className="hero-hero-enter mt-5 max-w-xl text-center text-[18px] leading-relaxed text-white/80 sm:text-[20px]">
+            <span aria-hidden="true" className="hero-hero-enter mx-auto mt-5 block h-[4px] w-20 rounded-full bg-sienna" />
+            <p className="hero-hero-enter mt-5 max-w-xl text-center text-[18px] leading-relaxed text-gunmetal/75 sm:text-[20px]">
               Have a project in mind? Let’s bring your ideas to life.
             </p>
 
             <div className="relative" aria-hidden="true">
-              <span className="absolute left-0 top-0 h-24 w-6 -translate-y-1/2 border-y border-r border-white/10 rounded-br-[2rem]" />
-              <span className="absolute right-0 top-0 h-24 w-6 translate-y-1/2 border-y border-l border-white/10 rounded-bl-[2rem]" />
+              <span className="absolute left-0 top-0 h-24 w-6 -translate-y-1/2 border-y border-r border-gunmetal/10 rounded-br-[2rem]" />
+              <span className="absolute right-0 top-0 h-24 w-6 translate-y-1/2 border-y border-l border-gunmetal/10 rounded-bl-[2rem]" />
             </div>
           </div>
         </div>
@@ -236,13 +245,13 @@ export function ContactUs() {
           <div className="contact-hero-arrow mx-auto max-w-[1200px] px-5 pb-9 sm:px-8 sm:pb-12 lg:px-10">
             <div className="flex items-center justify-center gap-6 sm:gap-9">
               <span className="relative">
-                <span className="relative h-2 w-24 rounded-full bg-white/10 ring-1 ring-white/15" />
-                <span className="absolute right-0 top-1/2 -translate-y-1/2 h-5 w-5 rounded-full bg-white/20 ring-1 ring-white/20" />
+                <span className="relative block h-2 w-24 rounded-full bg-white/70 ring-1 ring-gunmetal/10" />
+                <span className="absolute right-0 top-1/2 -translate-y-1/2 h-5 w-5 rounded-full bg-sienna/80 ring-1 ring-white/60" />
               </span>
-              <span className="relative h-2 w-24 rounded-full bg-white/6" />
-              <span className="relative h-2 w-24 rounded-full bg-white/10 ring-1 ring-white/15" />
-              <span className="relative h-2 w-24 rounded-full bg-white/6" />
-              <span className="relative h-2 w-24 rounded-full bg-white/10 ring-1 ring-white/15" />
+              <span className="relative h-2 w-24 rounded-full bg-white/40" />
+              <span className="relative h-2 w-24 rounded-full bg-white/70 ring-1 ring-gunmetal/10" />
+              <span className="relative h-2 w-24 rounded-full bg-white/40" />
+              <span className="relative h-2 w-24 rounded-full bg-white/70 ring-1 ring-gunmetal/10" />
             </div>
           </div>
         </div>

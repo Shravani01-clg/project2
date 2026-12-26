@@ -14,11 +14,21 @@ interface PageHeroProps {
   children?: ReactNode;
 }
 
-/** Warm beige page header used on inner pages. Text fades in one block after another when the page opens. */
+/** Page header used on inner pages, set on the print-press banner. Text fades in one block after another when the page opens. */
 export function PageHero({ eyebrow, title, intro, crumbs, children }: PageHeroProps) {
   return (
-    <section className="bg-warm-dots border-b border-[#e2d7c5]">
-      <div className="container-page py-10 sm:py-14">
+    <section className="relative overflow-hidden border-b border-[#e2d7c5] bg-[#f8f1e4]">
+      <img
+        src="/images/hero/page-title-banner.webp"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-right-bottom sm:object-[center_bottom]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(248,243,232,0.9)_0%,rgba(248,243,232,0.72)_100%)] sm:bg-[linear-gradient(90deg,rgba(248,243,232,0.94)_0%,rgba(248,243,232,0.82)_40%,rgba(248,243,232,0.3)_62%,rgba(248,243,232,0)_88%)]"
+      />
+      <div className="container-page relative py-10 sm:py-14">
         {crumbs && crumbs.length > 0 && (
           <nav
             aria-label="Breadcrumb"

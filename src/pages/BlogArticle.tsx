@@ -30,8 +30,18 @@ export function BlogArticle() {
 
   return (
     <>
-      <section className="border-b border-[#d8e6f0] bg-[linear-gradient(160deg,#eff6fb_0%,#e4f1f9_60%,#dcecf6_100%)]">
-        <div className="container-page py-10 sm:py-14">
+      <section className="relative overflow-hidden border-b border-[#e2d7c5] bg-[#f8f1e4]">
+        <img
+          src="/images/hero/page-title-banner.webp"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-right-bottom sm:object-[center_bottom]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(248,243,232,0.9)_0%,rgba(248,243,232,0.72)_100%)] sm:bg-[linear-gradient(90deg,rgba(248,243,232,0.94)_0%,rgba(248,243,232,0.82)_40%,rgba(248,243,232,0.3)_62%,rgba(248,243,232,0)_88%)]"
+        />
+        <div className="container-page relative py-10 sm:py-14">
           <nav aria-label="Breadcrumb" className="mb-5 text-[14.5px] text-muted">
             <ol className="flex flex-wrap items-center gap-1.5">
               <li>
