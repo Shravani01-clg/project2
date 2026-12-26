@@ -467,26 +467,26 @@ export function Home() {
           </div>
           {/* Mobile-only scrim so overlaid copy stays readable. */}
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/45 via-black/15 to-transparent xl:hidden" aria-hidden="true" />
-        </div>
 
-        {/* Mobile-only: eyebrow + heading + body overlaid on the image. */}
-        <div className="absolute inset-x-0 top-0 z-10 px-5 pt-12 xl:hidden">
-          <div className="max-w-[85%]">
-            <h1
-              className="hero-enter mt-3 font-serif text-[30px] leading-[1.06] tracking-[-0.01em] text-white drop-shadow-lg sm:text-[36px]"
-              style={{ animationDelay: '438ms' }}
-            >
-              Precision. Efficiency.
-              <br />
-              Your Branded Fleet.
-            </h1>
-            <p
-              className="hero-enter mt-3 max-w-[50ch] text-[14px] leading-relaxed text-white/85 drop-shadow"
-              style={{ animationDelay: '625ms' }}
-            >
-              Factory-direct corporate apparel, caps, umbrellas, and laptop backpacks with Pantone
-              true-colour matching, 24–48h digital mockups, and MOQ-ready bulk pricing.
-            </p>
+          {/* Mobile-only: heading + body overlaid on the image. */}
+          <div className="absolute inset-x-0 top-0 z-10 px-5 pt-16 xl:hidden">
+            <div className="max-w-[85%]">
+              <h1
+                className="hero-enter mt-3 font-serif text-[30px] leading-[1.06] tracking-[-0.01em] text-white drop-shadow-lg sm:text-[36px]"
+                style={{ animationDelay: '438ms' }}
+              >
+                Precision. Efficiency.
+                <br />
+                Your Branded Fleet.
+              </h1>
+              <p
+                className="hero-enter mt-3 max-w-[50ch] text-[14px] leading-relaxed text-white/85 drop-shadow"
+                style={{ animationDelay: '625ms' }}
+              >
+                Factory-direct corporate apparel, caps, umbrellas, and laptop backpacks with Pantone
+                true-colour matching, 24–48h digital mockups, and MOQ-ready bulk pricing.
+              </p>
+            </div>
           </div>
         </div>
 
