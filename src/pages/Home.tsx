@@ -425,7 +425,7 @@ export function Home() {
         className="isolate overflow-hidden border-b border-line bg-[#f1e8da] xl:relative xl:aspect-[1600/693] xl:bg-[#d9c5a7]"
       >
         {/* Below xl the scene sits on top; from xl it fills the hero behind the copy. */}
-        <div className="relative aspect-[1600/693] w-full overflow-hidden xl:absolute xl:inset-0 xl:aspect-auto xl:h-full">
+        <div className="relative aspect-[4/3] w-full overflow-hidden sm:aspect-[1600/693] xl:absolute xl:inset-0 xl:aspect-auto xl:h-full">
           <div
             role="img"
             aria-label="Systemagic branded t-shirt, cap, hoodie and umbrella in a warm display scene"
@@ -481,7 +481,7 @@ export function Home() {
               Your Branded Fleet.
             </h1>
             <p
-              className="hero-enter mt-5 max-w-[50ch] text-[15px] leading-relaxed text-gunmetal/75 sm:text-[14.5px]"
+              className="hero-enter mt-5 max-w-[50ch] text-[16px] leading-relaxed text-gunmetal sm:text-[14.5px] sm:text-gunmetal/75"
               style={{ animationDelay: '625ms' }}
             >
               Factory-direct corporate apparel, caps, umbrellas, and laptop backpacks with Pantone

@@ -208,7 +208,7 @@ export function ContactUs() {
           src="/images/hero/page-title-banner.webp"
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-right-bottom sm:object-[center_bottom]"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[center_bottom]"
         />
         <div
           aria-hidden="true"
