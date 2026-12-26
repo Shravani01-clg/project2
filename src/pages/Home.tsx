@@ -58,6 +58,58 @@ const DEAL_STEP_MS = 150;
 const DEAL_DURATION_MS = 750;
 const INTRO_TOTAL_MS = DEAL_START_MS + DEAL_STEP_MS * (HERO_SLIDES.length - 1) + DEAL_DURATION_MS + 250;
 
+/* Hero scene cutouts: each item sits at its place in the 1600x693 stage (percent) and glides in from its own side. */
+const HERO_MERCH = [
+  {
+    key: 'umbrella',
+    src: '/images/hero/merch-umbrella.webp',
+    left: '76%',
+    top: '1%',
+    width: '22%',
+    shadow: 'drop-shadow(0 10px 14px rgba(41, 50, 65, 0.16))',
+    x: '30%',
+    y: '-35%',
+    r: '10deg',
+    delay: '1050ms',
+  },
+  {
+    key: 'tee',
+    src: '/images/hero/merch-tee.webp',
+    left: '47.5%',
+    top: '2%',
+    width: '22%',
+    shadow: 'drop-shadow(0 10px 14px rgba(41, 50, 65, 0.14))',
+    x: '0%',
+    y: '-40%',
+    r: '-6deg',
+    delay: '200ms',
+  },
+  {
+    key: 'hoodie',
+    src: '/images/hero/merch-hoodie.webp',
+    left: '72%',
+    top: '41%',
+    width: '21%',
+    shadow: 'drop-shadow(0 12px 16px rgba(41, 50, 65, 0.18))',
+    x: '35%',
+    y: '25%',
+    r: '6deg',
+    delay: '760ms',
+  },
+  {
+    key: 'cap',
+    src: '/images/hero/merch-cap.webp',
+    left: '47.5%',
+    top: '58%',
+    width: '17%',
+    shadow: 'drop-shadow(0 8px 10px rgba(41, 50, 65, 0.22))',
+    x: '-45%',
+    y: '32%',
+    r: '-10deg',
+    delay: '480ms',
+  },
+];
+
 /* Offsets that fan the dealt cards out behind the top card, like a loose stack. */
 const DEAL_STACK = [
   { x: 0, y: 0, r: 0 },
@@ -324,16 +376,46 @@ export function Home() {
         className="isolate overflow-hidden border-b border-line bg-[#f1e8da] xl:relative xl:aspect-[1600/693] xl:bg-[#d9c5a7]"
       >
         {/* Below xl the scene sits on top; from xl it fills the hero behind the copy. */}
-        <div className="relative aspect-[1600/693] w-full xl:absolute xl:inset-0 xl:aspect-auto xl:h-full">
-          <img
-            src="/images/hero/branded-merch-display.webp"
-            alt="Systemagic branded t-shirt, cap, hoodie and umbrella in a warm display scene"
-            width={1600}
-            height={693}
-            loading="eager"
-            decoding="async"
-            className="hero-scene h-full w-full object-cover object-[70%_center] xl:object-left"
-          />
+        <div className="relative aspect-[1600/693] w-full overflow-hidden xl:absolute xl:inset-0 xl:aspect-auto xl:h-full">
+          <div
+            role="img"
+            aria-label="Systemagic branded t-shirt, cap, hoodie and umbrella in a warm display scene"
+            className="hero-scene absolute inset-0"
+          >
+            <img
+              src="/images/hero/branded-merch-display-empty.webp"
+              alt=""
+              width={1600}
+              height={693}
+              loading="eager"
+              decoding="async"
+              className="h-full w-full object-cover object-[70%_center] xl:object-left"
+            />
+            {HERO_MERCH.map((item) => (
+              <img
+                key={item.key}
+                src={item.src}
+                alt=""
+                width={640}
+                height={640}
+                loading="eager"
+                decoding="async"
+                className="merch-item absolute h-auto"
+                style={
+                  {
+                    left: item.left,
+                    top: item.top,
+                    width: item.width,
+                    filter: item.shadow,
+                    '--merch-x': item.x,
+                    '--merch-y': item.y,
+                    '--merch-r': item.r,
+                    animationDelay: item.delay,
+                  } as CSSProperties
+                }
+              />
+            ))}
+          </div>
         </div>
 
         <div className="mx-auto max-w-[1440px] px-5 py-10 sm:px-8 sm:py-12 xl:absolute xl:inset-0 xl:flex xl:items-center xl:px-12">
