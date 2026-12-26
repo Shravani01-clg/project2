@@ -176,7 +176,7 @@ export function About() {
                       src={pillar.image}
                       alt={pillar.alt}
                       loading="lazy"
-                      className="aspect-[4/3] w-full object-cover grayscale transition-all duration-500 ease-out group-hover:scale-[1.03] group-hover:grayscale-0"
+                      className="aspect-[4/3] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                     />
                   </div>
                   <h3 className="mt-4 font-editorial text-[21px] font-medium text-gunmetal">{pillar.title}</h3>
