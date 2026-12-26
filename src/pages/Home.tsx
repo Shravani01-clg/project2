@@ -12,40 +12,64 @@ type TabId = 'all' | CategoryId;
 
 const HERO_SLIDES = [
   {
-    image: '/images/products/promotional-hoodies.jpg',
-    name: 'Hoodies & Sweatshirts',
-    methods: 'Screen print · Embroidery · DTF',
-    alt: 'Stacked grey corporate hoodies with an embroidered chest logo on a stone display block',
-  },
-  {
-    image: '/images/products/customized-polo-t-shirts.jpg',
-    name: 'Polo T-Shirts',
-    methods: 'Embroidery · Screen print',
-    alt: 'Navy corporate polo t-shirt with an embroidered logo on a stone display block',
-  },
-  {
-    image: '/images/products/corporate-promotional-caps.jpg',
+    image: '/images/prints/caps-navy.jpg',
     name: 'Caps & Headwear',
     methods: 'Embroidery · Appliqué',
-    alt: 'Navy and off-white corporate caps with embroidered logos',
+    alt: 'Navy cap with an embroidered house-and-stars logo and Dust to Delight text',
   },
   {
-    image: '/images/products/laptop-bags.jpg',
-    name: 'Laptop Backpacks',
-    methods: 'Screen print · Embroidery · Patches',
-    alt: 'Black padded corporate laptop backpack on a stone display block',
+    image: '/images/prints/polo-sahyadri.jpg',
+    name: 'Polo T-Shirts',
+    methods: 'Screen print · DTF',
+    alt: 'Black Sahyadri Echoes t-shirt with a mountain print next to a black polo with a printed chest logo',
   },
   {
-    image: '/images/products/corporate-promotional-umbrellas.jpg',
+    image: '/images/prints/tee-orange.jpg',
+    name: 'Round-Neck T-Shirts',
+    methods: 'Screen print · DTF',
+    alt: 'Orange round-neck t-shirt with a navy Camp Half-Blood winged horse print',
+  },
+  {
+    image: '/images/prints/tee-pink.jpg',
+    name: 'Graphic T-Shirts',
+    methods: 'DTF · Sublimation',
+    alt: 'Pink round-neck t-shirt with a red Atarangi Manasa Marathi print',
+  },
+  {
+    image: '/images/prints/tee-quote.jpg',
+    name: 'Statement Tees',
+    methods: 'Screen print · DTF',
+    alt: 'Black round-neck t-shirt with a white Jiyaah Jayena quote print',
+  },
+  {
+    image: '/images/prints/tee-media.jpg',
+    name: 'Team T-Shirts',
+    methods: 'Screen print · DTF',
+    alt: 'Black Media Team t-shirt with a camera graphic and yellow print',
+  },
+  {
+    image: '/images/prints/caps-event.jpg',
+    name: 'Event Caps',
+    methods: 'Embroidery · Print',
+    alt: 'Black cap with a RISE 2025 SKS Welding Systems print',
+  },
+  {
+    image: '/images/prints/mug-cartoon.jpg',
+    name: 'Sublimation Mugs',
+    methods: 'Sublimation · Full wrap',
+    alt: 'White mug printed with cartoon mood stickers: Angry, Achoos, So sleepy and Good morning',
+  },
+  {
+    image: '/images/prints/mug-logo.jpg',
+    name: 'Logo Mugs',
+    methods: 'Sublimation',
+    alt: 'White mug with a blue handle and the Aspireon International Finishing School logo',
+  },
+  {
+    image: '/images/prints/umbrella.jpg',
     name: 'Umbrellas',
     methods: 'Screen print · Digital transfer',
-    alt: 'Navy corporate umbrella with a printed logo and wooden handle',
-  },
-  {
-    image: '/images/products/corporate-t-shirt.jpg',
-    name: 'Round-Neck T-Shirts',
-    methods: 'Screen print · DTF · Sublimation',
-    alt: 'Corporate round-neck t-shirt with a printed chest logo on a stone display block',
+    alt: 'Navy and white umbrella with the Systemagic Printers logo printed on the panel',
   },
 ];
 
@@ -118,6 +142,10 @@ const DEAL_STACK = [
   { x: 11, y: -8, r: -4 },
   { x: -10, y: 7, r: 4 },
   { x: 15, y: -11, r: -5.5 },
+  { x: -14, y: 10, r: 5.5 },
+  { x: 18, y: -12, r: -6.5 },
+  { x: -17, y: 12, r: 6.5 },
+  { x: 21, y: -14, r: -7.5 },
 ];
 
 function dealStyle(index: number): CSSProperties {
@@ -217,7 +245,7 @@ function HeroSlideshow() {
           const shown = started && (intro || isActive);
           return (
             <div
-              key={slide.name}
+              key={slide.image}
               className={cn(
                 'absolute inset-0 flex items-center justify-center transition-all duration-700',
                 shown ? 'translate-y-0 scale-100 opacity-100' : 'pointer-events-none translate-y-8 scale-95 opacity-0',
@@ -274,7 +302,7 @@ function HeroSlideshow() {
 
       <div
         className={cn(
-          'relative z-10 mt-4 flex items-center justify-center gap-2 sm:mt-5 sm:gap-2.5',
+          'relative z-10 mt-4 flex flex-wrap items-center justify-center gap-2 sm:mt-5 sm:gap-2.5',
           started ? 'hero-enter' : 'opacity-0',
         )}
         style={{ animationDelay: '1250ms' }}
@@ -283,7 +311,7 @@ function HeroSlideshow() {
           const isActive = index === active;
           return (
             <button
-              key={slide.name}
+              key={slide.image}
               type="button"
               onClick={() => setActive(index)}
               aria-label={`Show ${slide.name}`}
