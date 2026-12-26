@@ -196,10 +196,9 @@ export function ContactUs() {
     }
   };
 
-  const mapSrc =
-    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3528.8977024626765!2d73.85673967946053!3d18.35285197118574!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2c27a4eebf6e1%3A0x9e4f5bba4fc4f2ca!2sAnkita+Chambers%2C+351%2C+Chhatrapati+Shivaji+Maharaj+Rd%2C+Shukrawar+Peth%2C+Pune%2C+Maharashtra+411002%2C+India!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin';
-  const mapFallback =
-    'https://www.google.com/maps?q=18.35285197118574%2C73.85673967946053&z=16&output=embed';
+  const mapQuery = '2nd Floor, Ankita Chambers, 351, Chhatrapati Shivaji Maharaj Rd, above Hotel Avishkar, Mandai, Shukrawar Peth, Pune, Maharashtra 411002';
+  const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(mapQuery)}&output=embed`;
+  const mapFallback = `https://www.google.com/maps?q=${encodeURIComponent(mapQuery)}&z=16&output=embed`;
 
   return (
     <>
@@ -439,7 +438,7 @@ export function ContactUs() {
                     label="Visit Us"
                     primary="Pune, Maharashtra"
                     subtext="Come to our Mandai & Shukrawar Peth office for fabric swatches and walk-in quotations."
-                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Ankita Chambers, 351, Chhatrapati Shivaji Maharaj Road, Mandai, Shukrawar Peth, Pune, Maharashtra 411002')}`}
+                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('2nd Floor, Ankita Chambers, 351, Chhatrapati Shivaji Maharaj Rd, above Hotel Avishkar, Mandai, Shukrawar Peth, Pune, Maharashtra 411002')}`}
                     tint="card-a"
                   />
                 </div>

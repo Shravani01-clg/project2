@@ -43,7 +43,7 @@ export function Footer() {
             <address className="mt-5 space-y-2 text-[14px] not-italic leading-relaxed text-muted">
               <p>
                 <span className="font-medium text-gunmetal">Head Office:</span> 2nd Floor, Ankita Chambers, 351,
-                Chhatrapati Shivaji Maharaj Rd, Mandai, Shukrawar Peth, Pune 411002
+                Chhatrapati Shivaji Maharaj Rd, above Hotel Avishkar, Mandai, Shukrawar Peth, Pune 411002
               </p>
               <p>
                 <span className="font-medium text-gunmetal">Branch:</span> Shop No. 01, Shivaji Chowk, Hinjawadi
