@@ -25,6 +25,27 @@ const PILLARS = [
   },
 ];
 
+const CERTIFICATES = [
+  {
+    title: 'GST Registration',
+    detail: 'Form GST REG-06 · GSTIN 27AAZCS8123L1ZG',
+    image: '/images/certificates/gst-registration.jpg',
+    alt: 'Form GST REG-06 registration certificate of Systemagic Printers Private Limited',
+  },
+  {
+    title: 'ISO 9001:2015',
+    detail: 'Quality Management System · MQA Certification',
+    image: '/images/certificates/iso-9001.jpg',
+    alt: 'MQA Certification ISO 9001:2015 certificate for Systemagic Printers Private Limited',
+  },
+  {
+    title: 'Certificate of Incorporation',
+    detail: 'Ministry of Corporate Affairs · CIN U93000PN2018PTC174628',
+    image: '/images/certificates/certificate-of-incorporation.jpg',
+    alt: 'Certificate of Incorporation issued by the Ministry of Corporate Affairs to Systemagic Printers Private Limited',
+  },
+];
+
 export function About() {
   usePageMeta(
     'About Us — Systemagic Printers Pvt. Ltd., Pune',
@@ -182,6 +203,46 @@ export function About() {
                   <h3 className="mt-4 font-editorial text-[21px] font-medium text-gunmetal">{pillar.title}</h3>
                   <p className="mt-2 text-[13px] leading-[1.8] text-gunmetal/75">{pillar.text}</p>
                 </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Certificates */}
+      <section className="border-t border-gunmetal/10 bg-cream">
+        <div className="container-page py-14 sm:py-16">
+          <Reveal className="text-center">
+            <p className="eyebrow text-gunmetal/60">Certificates</p>
+            <h2 className="mt-3 font-editorial text-[30px] font-medium leading-tight text-gunmetal sm:text-[40px]">
+              Registered and <span className="italic">certified</span>
+            </h2>
+            <p className="mx-auto mt-4 max-w-md text-[13.5px] leading-[1.8] text-gunmetal/75">
+              Our registration and quality certificates are on file. Tap a certificate to view it in full size.
+            </p>
+          </Reveal>
+          <div className="mt-10 grid gap-8 sm:grid-cols-3 sm:gap-6 lg:gap-8">
+            {CERTIFICATES.map((cert, index) => (
+              <Reveal key={cert.title} delay={index * 90} className="h-full">
+                <a
+                  href={cert.image}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex h-full flex-col"
+                >
+                  <figure className="overflow-hidden rounded-lg border border-line bg-white p-2.5 shadow-[0_14px_34px_-24px_rgba(41,50,65,0.35)] transition-all duration-300 group-hover:-translate-y-1 group-hover:border-sienna/40">
+                    <img
+                      src={cert.image}
+                      alt={cert.alt}
+                      loading="lazy"
+                      className="aspect-[4/5] w-full object-cover"
+                    />
+                  </figure>
+                  <h3 className="mt-4 font-editorial text-[20px] font-medium leading-snug text-gunmetal transition-colors duration-300 group-hover:text-sienna">
+                    {cert.title}
+                  </h3>
+                  <p className="mt-1 text-[12px] leading-[1.7] text-gunmetal/65">{cert.detail}</p>
+                </a>
               </Reveal>
             ))}
           </div>
