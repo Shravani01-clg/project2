@@ -414,81 +414,8 @@ export function ContactUs() {
                 )}
               </div>
 
-              {/* NEWSLETTER */}
-              <aside className="relative order-2 lg:order-2 lg:min-w-[360px] space-y-4">
-                <div className="reveal">
-                  <div className="relative rounded-2xl border border-line bg-cream/60 p-6 sm:p-8 shadow-[0_10px_30px_-18px_rgba(41,50,65,0.08)] lg:p-9">
-                    <div aria-hidden="true" className="absolute -right-3 -top-3 h-20 w-20 rounded-full bg-[radial-gradient(circle,rgba(238,108,77,0.12),transparent_60%)] ring-1 ring-sienna/10" />
-
-                    <p className="eyebrow text-yinmn">Stay Connected</p>
-                    <h2 className="mt-2 font-serif text-[24px] leading-[1.1] text-gunmetal sm:text-[28px]">
-                      Get the latest from Systemagic
-                    </h2>
-                    <p className="mt-3 max-w-sm text-[14.5px] leading-relaxed text-gunmetal/75 sm:text-[15px]">
-                      Monthly updates on new products, printing solutions, Pantone colour guides and exclusive offers for corporate clients.
-                    </p>
-
-                    <div className="mt-6 flex gap-3">
-                      <label htmlFor="newsletter-email" className="sr-only">
-                        Email address
-                      </label>
-                      <input
-                        id="newsletter-email"
-                        type="email"
-                        required
-                        placeholder="you@company.com"
-                        className="friend-input flex-1 min-w-0 rounded-xl border border-yinmn/20 bg-white px-4 py-3.5 text-[15px] text-gunmetal placeholder:text-muted/65 transition-colors duration-200 focus:border-yinmn/40 focus:outline-none focus:ring-2 focus:ring-yinmn/20"
-                      />
-                      <button
-                        type="submit"
-                        className="inline-flex items-center justify-center rounded-xl bg-yinmn px-4.5 py-3.5 text-[13.5px] font-semibold uppercase tracking-[0.16em] text-white transition-colors duration-200 hover:bg-yinmn-dark focus:outline-none focus:ring-2 focus:ring-yinmn/30 active:scale-[0.98]"
-                        onClick={() => {
-                          const email = (document.getElementById('newsletter-email') as HTMLInputElement)?.value?.trim() ?? '';
-                          if (!email) {
-                            const input = document.getElementById('newsletter-email') as HTMLInputElement;
-                            input?.focus();
-                            return;
-                          }
-                          const input = document.getElementById('newsletter-email') as HTMLInputElement;
-                          input.value = '';
-                          input.focus();
-                        }}
-                      >
-                        Subscribe
-                        <svg viewBox="0 0 20 20" className="ml-1.5 h-4 w-4" fill="none" aria-hidden="true">
-                          <path d="M4 10h12M12 7l3 3-3 3" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
-                      </button>
-                    </div>
-                    <p className="mt-3 text-[13px] text-muted">Too busy now? Leave your details and we’ll share the next issue.</p>
-
-                    <div className="mt-5 border-t border-line/60 pt-4">
-                      <div className="grid gap-4 text-[13.5px] text-gunmetal/75">
-                        <div className="flex items-center gap-3 rounded-xl border border-line/60 bg-white/50 px-3.5 py-2.5">
-                          <svg viewBox="0 0 20 20" className="h-5 w-5 shrink-0 text-dawn" fill="none" aria-hidden="true">
-                            <path d="M3 5.5 11 12l8-6.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                            <path d="M5 9.5h2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-                          </svg>
-                          <span>Pantone colour guides</span>
-                        </div>
-                        <div className="flex items-center gap-3 rounded-xl border border-line/60 bg-white/50 px-3.5 py-2.5">
-                          <svg viewBox="0 0 20 20" className="h-5 w-5 shrink-0 text-dawn" fill="none" aria-hidden="true">
-                            <path d="M3 5.5 11 12l8-6.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                            <path d="M5 9.5h2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-                          </svg>
-                          <span>New product previews</span>
-                        </div>
-                        <div className="flex items-center gap-3 rounded-xl border border-line/60 bg-white/50 px-3.5 py-2.5">
-                          <svg viewBox="0 0 20 20" className="h-5 w-5 shrink-0 text-dawn" fill="none" aria-hidden="true">
-                            <path d="M3 5.5 11 12l8-6.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                            <path d="M5 9.5h2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-                          </svg>
-                          <span>Bulk pricing alerts</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+              {/* CONTACT DETAILS */}
+              <aside className="relative order-2 flex flex-col gap-4 lg:order-2 lg:min-w-[360px]">
                 <div className="flex flex-col gap-3">
                   <ContactInfoCard
                     icon={<svg viewBox="0 0 20 20" className="h-5 w-5" fill="none" aria-hidden="true"><path d="M3 4h14v12H3z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" /><path d="M3 7l7 5 7-5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>}
