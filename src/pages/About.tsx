@@ -1,24 +1,29 @@
 import { Link } from 'react-router-dom';
-import { PageHero } from '../components/PageHero';
 import { Reveal } from '../components/Reveal';
 import { COMPANY, STATS } from '../data/content';
 import { usePageMeta } from '../lib/meta';
 import { btnPrimary, btnSecondary } from '../lib/ui';
 
-const FACTS = [
-  { value: '500+', label: 'Corporate clients' },
-  { value: '61', label: 'Pune & PCMC service localities' },
-  { value: '100%', label: 'B2B GST invoicing' },
+const PILLARS = [
+  {
+    title: 'What We Print',
+    image: '/images/work/corporate-polos.jpg',
+    alt: 'Stack of branded corporate polo t-shirts printed by Systemagic Printers',
+    text: 'Corporate apparel, caps, umbrellas and backpacks, plus bottles, mugs, badges, diaries, pens, mouse pads, ID cards, lanyards and corporate gifting. 17 catalogue products and 13 printing services, all ready for bulk branding.',
+  },
+  {
+    title: 'How We Print',
+    image: '/images/factory/dtf-heatpress.jpg',
+    alt: 'Operator heat-pressing a DTF print onto a t-shirt at the Mandai works',
+    text: 'Automatic 8-colour carousel screen printing, 12-needle multi-head embroidery, DTF lines and large-format sublimation — with Pantone colour matching, digital mockups in 24–48 hours and an on-site quality check before dispatch.',
+  },
+  {
+    title: 'What You Get',
+    image: '/images/work/umbrella-workshop.jpg',
+    alt: 'Branded promotional umbrellas displayed at the Systemagic Printers showroom',
+    text: 'Factory-direct pricing at MOQ, 50+ wash durability on printed apparel, 100% B2B GST invoicing and delivery across 61 localities in Pune and PCMC. ISO 9001, Form Registration and MOQ certificates are on file.',
+  },
 ];
-
-const MACHINERY = [
-  'Automatic 8-colour carousel screen printing presses',
-  '12-needle multi-head computerized embroidery units',
-  'Industrial DTF lines and pneumatic heat presses',
-  'Large-format sublimation printers',
-];
-
-const CERTIFICATES = ['ISO 9001 certificate', 'Form Registration', 'MOQ Certificate'];
 
 export function About() {
   usePageMeta(
@@ -28,208 +33,189 @@ export function About() {
 
   return (
     <>
-      <PageHero
-        eyebrow="Established commercial printing excellence"
-        title="The trusted name in B2B printing across Pune"
-        intro="From our central manufacturing facility in Mandai, Shukrawar Peth to our Wakad branch serving the IT corridor, Systemagic Printers empowers enterprises with custom merchandise."
-        crumbs={[{ label: 'Home', to: '/' }, { label: 'About Us' }]}
-      >
-        <div className="accent-line mt-6 h-[3px] w-24 rounded-full bg-sienna" />
-      </PageHero>
-
-      {/* Story */}
-      <section className="relative overflow-hidden bg-white">
-        <div
-          aria-hidden="true"
-          className="orb-drift pointer-events-none absolute -right-24 top-10 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(238,108,77,0.16)_0%,rgba(238,108,77,0)_70%)]"
-        />
-        <div className="container-page relative grid gap-10 py-14 sm:py-16 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
-          <Reveal>
-            <p className="eyebrow flex items-center gap-2 text-yinmn">
-              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-sienna" />
-              Our story
-            </p>
-            <h2 className="mt-3 font-serif text-[28px] leading-tight text-gunmetal sm:text-[34px]">
-              Pioneering precision printing &amp;{' '}
-              <span className="relative inline-block">
-                corporate apparel
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-x-0 -bottom-0.5 h-[3px] rounded-full bg-sienna/60"
-                />
-              </span>{' '}
-              in Pune
-            </h2>
-            <div className="mt-5 space-y-4 text-[15px] leading-relaxed text-gunmetal/80">
-              <p>
-                From the initial launch of our commercial printing operations, {COMPANY.legalName} has committed to
-                elevating the standard of promotional apparel and corporate gifting throughout Pune and PCMC. We
-                understand that every garment, umbrella and branded accessory represents your company’s prestige
-                in front of clients, employees and stakeholders.
-              </p>
-              <p>
-                We operate modern automatic carousel screen printing machines, multi-head computer embroidery
-                units, high-pressure digital heat presses and large-format sublimation printers.
-              </p>
-              <p>
-                Whether manufacturing 50 polo t-shirts for an IT startup in Hinjewadi or 10,000 promotional
-                umbrellas for a corporate campaign in Hadapsar, we deliver crisp results, exact Pantone shade
-                matching and durable fabrics that withstand repeated industrial laundering.
-              </p>
-            </div>
-
-            <dl className="mt-8 grid grid-cols-3 gap-4 border-t border-line pt-6">
-              {FACTS.map((fact) => (
-                <div key={fact.label} className="group relative pl-3">
-                  <span
-                    aria-hidden="true"
-                    className="absolute left-0 top-0 h-full w-[2px] rounded-full bg-sienna/70 transition-all duration-300 group-hover:bg-sienna"
-                  />
-                  <dd className="font-serif text-[26px] leading-none text-gunmetal transition-colors duration-300 group-hover:text-sienna sm:text-[30px]">
-                    {fact.value}
-                  </dd>
-                  <dt className="mt-1.5 text-[14px] leading-snug text-muted">{fact.label}</dt>
-                </div>
-              ))}
-            </dl>
+      {/* Intro */}
+      <section className="bg-cream">
+        <div className="container-page pb-14 pt-14 sm:pb-20 sm:pt-20">
+          <Reveal className="text-center">
+            <p className="eyebrow text-gunmetal/60">About</p>
+            <h1 className="mx-auto mt-5 max-w-4xl font-editorial text-[36px] font-medium leading-[1.08] text-gunmetal sm:text-[56px]">
+              We don’t just print merchandise—
+              <span className="block italic">we build your brand.</span>
+            </h1>
           </Reveal>
-
-          <Reveal delay={80}>
-            <div className="group relative overflow-hidden rounded-lg border border-line bg-mist p-6 transition-all duration-300 hover:-translate-y-1 hover:border-sienna/40 hover:shadow-[0_18px_44px_-20px_rgba(238,108,77,0.45)] sm:p-7">
-              <span
-                aria-hidden="true"
-                className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-sienna transition-transform duration-500 ease-out group-hover:scale-x-100"
-              />
-              <img
-                src="/images/company/logo.png"
-                alt="Systemagic Printers Pvt. Ltd. logo"
-                className="h-16 w-auto object-contain"
-              />
-              <h3 className="mt-5 font-serif text-[21px] text-gunmetal">Why teams choose Systemagic</h3>
-              <ul className="mt-3 space-y-2.5 text-[14px] leading-relaxed text-gunmetal/80">
-                <li className="flex gap-2">
-                  <span aria-hidden="true" className="text-sienna">✓</span>
-                  <span>100% on-site manufacturing at our Mandai works — no job-work hand-offs.</span>
-                </li>
-                <li className="flex gap-2">
-                  <span aria-hidden="true" className="text-sienna">✓</span>
-                  <span>Pantone true-colour matching with spectral colorimetric validation.</span>
-                </li>
-                <li className="flex gap-2">
-                  <span aria-hidden="true" className="text-sienna">✓</span>
-                  <span>Digital mockups in 24–48 hours and written sign-off before every production run.</span>
-                </li>
-                <li className="flex gap-2">
-                  <span aria-hidden="true" className="text-sienna">✓</span>
-                  <span>50+ wash durability standard on printed apparel.</span>
-                </li>
-                <li className="flex gap-2">
-                  <span aria-hidden="true" className="text-sienna">✓</span>
-                  <span>100% B2B GST invoicing with input tax credit.</span>
-                </li>
-              </ul>
+          <Reveal delay={100}>
+            <div className="mx-auto mt-10 grid max-w-4xl gap-6 text-[13.5px] leading-[1.85] text-gunmetal/80 sm:grid-cols-2 sm:gap-10 sm:text-[14px]">
+              <p>
+                From the first commercial printing run, {COMPANY.legalName} has worked to raise the standard of
+                promotional apparel, corporate gifting and branded merchandise across Pune and PCMC. Every
+                garment, umbrella and branded accessory carries your company’s prestige in front of clients,
+                employees and stakeholders.
+              </p>
+              <p>
+                From our central works at Mandai, Shukrawar Peth and our Wakad branch on the Hinjewadi corridor,
+                we run automatic carousel presses, multi-head embroidery units and large-format sublimation
+                lines. Whether it is 50 polo t-shirts for an IT startup in Hinjewadi or 10,000 promotional
+                umbrellas for a campaign in Hadapsar, the result is crisp, colour-matched and built to last.
+              </p>
             </div>
           </Reveal>
         </div>
       </section>
 
+      {/* From the founder */}
+      <section className="bg-cream">
+        <div className="container-page pb-16 sm:pb-24">
+          <div className="grid gap-8 md:grid-cols-[0.85fr_1.15fr] md:gap-12 lg:gap-16">
+            <Reveal>
+              <figure className="overflow-hidden bg-sand">
+                <img
+                  src="/images/factory/embroidery.jpg"
+                  alt="A Systemagic Printers operator checks a multi-head embroidery machine"
+                  loading="lazy"
+                  className="aspect-[4/5] w-full object-cover grayscale"
+                />
+              </figure>
+            </Reveal>
+            <Reveal delay={100}>
+              <div className="flex h-full flex-col">
+                <h2 className="font-editorial text-[40px] font-medium uppercase leading-[0.95] text-gunmetal sm:text-[64px]">
+                  From the
+                  <br />
+                  Founder
+                </h2>
+                <div className="mt-6 max-w-xl space-y-4 text-[14px] leading-[1.85] text-gunmetal/80">
+                  <p>
+                    From the first day of commercial printing at Mandai, Systemagic Printers Pvt. Ltd. has held
+                    one standard: the merchandise we print should look as sharp as the brand it represents.
+                    Every garment, umbrella and branded accessory carries your company’s prestige in front of
+                    clients, employees and stakeholders.
+                  </p>
+                  <p>
+                    We invest in the machines and the people behind every run — automatic 8-colour carousel
+                    presses, 12-needle multi-head embroidery units and large-format sublimation printers — so a
+                    50-piece order for an IT startup in Hinjewadi and a 10,000-piece campaign in Hadapsar get
+                    the same care. Crisp results, Pantone shade matching and fabrics built to last repeated
+                    industrial laundering.
+                  </p>
+                </div>
+                <div className="mt-8 flex items-end gap-5">
+                  <img
+                    src="/images/factory/qc-inspection.jpg"
+                    alt="Quality check of printed apparel at the Mandai works"
+                    loading="lazy"
+                    className="h-28 w-24 shrink-0 object-cover grayscale sm:h-36 sm:w-28"
+                  />
+                  <div className="pb-1">
+                    <p className="font-editorial text-[26px] italic leading-none text-gunmetal sm:text-[32px]">
+                      Systemagic Printers
+                    </p>
+                    <p className="mt-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-gunmetal/55">
+                      Pvt. Ltd. · Est. 1999 · Pune
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* Pull quote */}
+      <section className="bg-cream">
+        <div className="container-page pb-16 sm:pb-24">
+          <div className="grid items-center gap-8 md:grid-cols-2 md:gap-12 lg:gap-16">
+            <Reveal>
+              <div>
+                <blockquote className="font-editorial text-[28px] leading-[1.25] text-gunmetal sm:text-[36px] lg:text-[42px]">
+                  “Every shirt, cap and umbrella we make carries{' '}
+                  <span className="italic">someone’s brand — we print it like it is our own.</span>”
+                </blockquote>
+                <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.2em] text-gunmetal/55">
+                  Systemagic Printers · Mandai Works, Pune
+                </p>
+              </div>
+            </Reveal>
+            <Reveal delay={100}>
+              <figure className="overflow-hidden bg-sand">
+                <img
+                  src="/images/factory/screen-printing.jpg"
+                  alt="Automatic 8-colour carousel screen printing press at the Mandai works"
+                  loading="lazy"
+                  className="aspect-[5/4] w-full object-cover grayscale"
+                />
+              </figure>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* Beyond the brand */}
+      <section className="bg-cream">
+        <div className="container-page pb-16 sm:pb-24">
+          <Reveal className="text-center">
+            <h2 className="font-editorial text-[44px] font-medium leading-[0.98] text-gunmetal sm:text-[68px]">
+              <span className="block italic">Beyond</span>
+              <span className="mt-1 block uppercase">The Brand:</span>
+            </h2>
+            <p className="mx-auto mt-7 max-w-md text-[14px] leading-[1.85] text-gunmetal/80">
+              A brand is more than a logo on a shirt. It is the hoodie your team reaches for on a Monday, the
+              umbrella a client keeps for years, and the cap that introduces you before you say a word. We
+              print those things every day — and we take that job seriously.
+            </p>
+            <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.2em] text-gunmetal/55">
+              Systemagic Printers Pvt. Ltd. · Est. 1999 · Pune, Maharashtra
+            </p>
+          </Reveal>
+
+          <div className="mt-12 grid gap-8 text-left sm:grid-cols-3 sm:gap-6 lg:gap-8">
+            {PILLARS.map((pillar, index) => (
+              <Reveal key={pillar.title} delay={index * 90}>
+                <article className="group">
+                  <div className="overflow-hidden bg-sand">
+                    <img
+                      src={pillar.image}
+                      alt={pillar.alt}
+                      loading="lazy"
+                      className="aspect-[4/3] w-full object-cover grayscale transition-all duration-500 ease-out group-hover:scale-[1.03] group-hover:grayscale-0"
+                    />
+                  </div>
+                  <h3 className="mt-4 font-editorial text-[21px] font-medium text-gunmetal">{pillar.title}</h3>
+                  <p className="mt-2 text-[13px] leading-[1.8] text-gunmetal/75">{pillar.text}</p>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Stats band */}
-      <section className="relative overflow-hidden border-y border-[#dbe8f1] bg-[linear-gradient(180deg,#f5fafc_0%,#eaf4fa_100%)]">
-        <div
-          aria-hidden="true"
-          className="orb-drift pointer-events-none absolute -left-16 bottom-0 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(238,108,77,0.18)_0%,rgba(238,108,77,0)_70%)]"
-        />
-        <div className="container-page relative grid grid-cols-2 gap-6 py-10 sm:grid-cols-4">
+      <section className="border-y border-gunmetal/10 bg-cream">
+        <div className="container-page grid grid-cols-2 gap-6 py-10 sm:grid-cols-4">
           {STATS.map((stat, index) => (
             <Reveal key={stat.label} delay={index * 70}>
-              <div className="group text-center">
-                <p className="font-serif text-[28px] leading-none text-yinmn transition-colors duration-300 group-hover:text-sienna sm:text-[34px]">
+              <div className="text-center">
+                <p className="font-editorial text-[28px] leading-none text-gunmetal sm:text-[34px]">
                   {stat.value}
                 </p>
-                <span
-                  aria-hidden="true"
-                  className="mx-auto mt-2 block h-[2px] w-8 origin-center scale-x-50 rounded-full bg-sienna/70 transition-transform duration-300 group-hover:scale-x-100"
-                />
-                <p className="mt-2 text-[14px] text-gunmetal/65">{stat.label}</p>
+                <p className="mt-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-gunmetal/55">
+                  {stat.label}
+                </p>
               </div>
             </Reveal>
           ))}
         </div>
       </section>
 
-      {/* Facility + certificates */}
-      <section className="bg-white">
-        <div className="container-page grid gap-8 py-14 sm:py-16 lg:grid-cols-2">
-          <Reveal className="h-full">
-            <div className="group relative h-full overflow-hidden rounded-lg border border-line p-6 transition-all duration-300 hover:-translate-y-1 hover:border-sienna/40 hover:shadow-[0_18px_44px_-22px_rgba(41,50,65,0.28)] sm:p-7">
-              <span
-                aria-hidden="true"
-                className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-sienna transition-transform duration-500 ease-out group-hover:scale-x-100"
-              />
-              <p className="eyebrow flex items-center gap-2 text-yinmn">
-                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-sienna" />
-                Our works
-              </p>
-              <h2 className="mt-2 font-serif text-[26px] text-gunmetal">Machinery at our Mandai facility</h2>
-              <ul className="mt-4 space-y-2.5 text-[14.5px] leading-relaxed text-gunmetal/80">
-                {MACHINERY.map((item) => (
-                  <li key={item} className="flex gap-2">
-                    <span aria-hidden="true" className="text-sienna">·</span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-              <Link
-                to="/capabilities"
-                className="mt-5 inline-flex items-center gap-2 text-[14px] font-semibold text-yinmn transition-colors hover:text-sienna"
-              >
-                See printing capabilities{' '}
-                <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">
-                  →
-                </span>
-              </Link>
-            </div>
-          </Reveal>
-          <Reveal delay={60} className="h-full">
-            <div className="group relative h-full overflow-hidden rounded-lg border border-line p-6 transition-all duration-300 hover:-translate-y-1 hover:border-sienna/40 hover:shadow-[0_18px_44px_-22px_rgba(41,50,65,0.28)] sm:p-7">
-              <span
-                aria-hidden="true"
-                className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-sienna transition-transform duration-500 ease-out group-hover:scale-x-100"
-              />
-              <p className="eyebrow flex items-center gap-2 text-yinmn">
-                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-sienna" />
-                Certificates
-              </p>
-              <h2 className="mt-2 font-serif text-[26px] text-gunmetal">Registrations on file</h2>
-              <ul className="mt-4 space-y-2.5 text-[14.5px] leading-relaxed text-gunmetal/80">
-                {CERTIFICATES.map((item) => (
-                  <li key={item} className="flex gap-2">
-                    <span aria-hidden="true" className="text-sienna">✓</span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-4 text-[15px] leading-relaxed text-muted">
-                Certificates are published on the company’s certificate page. Ask our sales desk for copies or the
-                relevant compliance documents with your quotation.
-              </p>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
       {/* Locations */}
-      <section className="border-t border-line bg-mist">
+      <section className="bg-white">
         <div className="container-page py-14 sm:py-16">
-          <Reveal>
-            <p className="eyebrow flex items-center gap-2 text-yinmn">
-              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-sienna" />
-              Verified locations
-            </p>
-            <h2 className="mt-2 font-serif text-[28px] text-gunmetal sm:text-[32px]">Visit our Pune offices</h2>
-            <span aria-hidden="true" className="mt-4 block h-[3px] w-16 rounded-full bg-sienna/70" />
+          <Reveal className="text-center">
+            <p className="eyebrow text-gunmetal/60">Verified locations</p>
+            <h2 className="mt-3 font-editorial text-[32px] font-medium text-gunmetal sm:text-[42px]">
+              Visit our Pune offices
+            </h2>
           </Reveal>
-          <div className="mt-7 grid gap-5 md:grid-cols-2">
+          <div className="mt-8 grid gap-5 md:grid-cols-2">
             {COMPANY.offices.map((office, index) => (
               <Reveal key={office.name} delay={index * 90} className="h-full">
                 <div className="group relative flex h-full flex-col overflow-hidden rounded-lg border border-line bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-sienna/40 hover:shadow-[0_18px_44px_-22px_rgba(41,50,65,0.28)]">
@@ -244,7 +230,10 @@ export function About() {
                   <p className="mt-3 text-[14.5px] leading-relaxed text-gunmetal/80">{office.address}</p>
                   <p className="mt-4 text-[14.5px]">
                     <span className="text-muted">Direct phone: </span>
-                    <a href={`tel:${office.phoneRaw}`} className="font-medium text-yinmn hover:text-sienna hover:underline">
+                    <a
+                      href={`tel:${office.phoneRaw}`}
+                      className="font-medium text-yinmn hover:text-sienna hover:underline"
+                    >
                       {office.phone}
                     </a>
                   </p>
@@ -272,7 +261,7 @@ export function About() {
           </div>
 
           <Reveal delay={80}>
-            <div className="mt-10 flex flex-wrap gap-3">
+            <div className="mt-10 flex flex-wrap justify-center gap-3">
               <Link to="/contact" className={`${btnPrimary} transition-colors hover:bg-sienna`}>
                 Contact our sales desks
               </Link>
