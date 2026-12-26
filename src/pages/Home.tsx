@@ -226,10 +226,10 @@ function HeroSlideshow() {
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
       aria-roledescription="carousel"
-      aria-label="What we print on"
+      aria-label="Our Work"
     >
       <div className="flex items-center justify-between">
-        <p className="eyebrow text-gunmetal/60">What we print on</p>
+        <p className="eyebrow text-gunmetal/60">Our Work</p>
         <p className="flex items-baseline gap-1 font-serif text-gunmetal">
           <span className="text-[22px] leading-none">{String(active + 1).padStart(2, '0')}</span>
           <span className="text-[14px] text-gunmetal/45">/ {total}</span>
@@ -500,7 +500,7 @@ export function Home() {
         </div>
       </section>
 
-      {/* ---------- WHAT WE PRINT ON (moved below the hero for now) ---------- */}
+      {/* ---------- OUR WORK (moved below the hero for now) ---------- */}
       <section className="border-b border-line bg-white">
         <div className="container-page py-10 sm:py-12 lg:py-14">
           <div className="overflow-hidden rounded-2xl border border-line">
