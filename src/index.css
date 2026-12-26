@@ -263,6 +263,61 @@ button {
   will-change: transform, opacity;
 }
 
+/* Catalogue overlay: fades in, the top bar drops down and the cards rise one after another. */
+@keyframes catalogue-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes catalogue-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes catalogue-bar-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes catalogue-rise-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 34px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.catalogue-overlay {
+  animation: catalogue-fade-in 0.32s ease both;
+}
+.catalogue-overlay.is-closing {
+  animation: catalogue-fade-out 0.24s ease both;
+  pointer-events: none;
+}
+.catalogue-overlay .catalogue-bar {
+  animation: catalogue-bar-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.catalogue-overlay .catalogue-rise {
+  animation: catalogue-rise-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.catalogue-overlay.is-closing .catalogue-bar,
+.catalogue-overlay.is-closing .catalogue-rise {
+  animation: none;
+}
+
 /* Hide scrollbars on horizontal tab strips while keeping them scrollable. */
 .no-scrollbar {
   scrollbar-width: none;
@@ -287,7 +342,10 @@ button {
   .hero-deal,
   .hero-enter,
   .hero-scene,
-  .merch-item {
+  .merch-item,
+  .catalogue-overlay,
+  .catalogue-overlay .catalogue-bar,
+  .catalogue-overlay .catalogue-rise {
     animation: none;
   }
   .accent-line,
