@@ -226,6 +226,7 @@ button {
 /* Hero intro: copy slides in from the right and settles in its place. */
 @keyframes hero-enter {
   from {
+    opacity: 0;
     transform: translate3d(0, 14px, 0);
   }
   to {
@@ -255,9 +256,14 @@ button {
 /* Hero merch: each cutout glides in from its own side and lands in its place. */
 @keyframes merch-item {
   from {
+    opacity: 0;
     transform: translate3d(var(--merch-x, 0%), var(--merch-y, 40%), 0) rotate(var(--merch-r, 0deg)) scale(0.94);
   }
+  55% {
+    opacity: 1;
+  }
   to {
+    opacity: 1;
     transform: none;
   }
 }
