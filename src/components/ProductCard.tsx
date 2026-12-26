@@ -29,16 +29,10 @@ export function ProductCard({ product }: { product: Product }) {
             className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
           />
         </div>
-        <span className="absolute left-2.5 top-2.5 rounded bg-white/95 px-2 py-1 text-[15px] font-semibold uppercase tracking-[0.08em] text-yinmn shadow-[0_1px_4px_rgba(41,50,65,0.08)] sm:left-3 sm:top-3 sm:text-[14px]">
-          {hasPublishedPrice ? `MOQ ${product.moq} pcs` : 'MOQ on request'}
-        </span>
       </Link>
 
       <div className="flex flex-1 flex-col p-3.5 sm:p-5">
-        <p className="text-[8.5px] font-semibold uppercase tracking-[0.16em] text-muted sm:text-[14.5px]">
-          {product.cardLabel}
-        </p>
-        <h3 className="mt-1.5">
+        <h3>
           <Link
             to={`/catalogue/${product.slug}`}
             className="font-serif text-[18px] leading-snug text-gunmetal transition-colors hover:text-yinmn sm:text-[22px]"
@@ -46,28 +40,6 @@ export function ProductCard({ product }: { product: Product }) {
             {product.name}
           </Link>
         </h3>
-        <p className="mt-1.5 line-clamp-1 text-[14.5px] leading-relaxed text-muted sm:mt-2 sm:text-[14px]">
-          {product.shortDescription}
-        </p>
-
-        <div className="mt-2 flex flex-wrap gap-1.5">
-          {product.methods.slice(0, 2).map((method) => (
-            <span
-              key={method}
-              className="rounded-md border border-line bg-mist px-2.5 py-1.5 text-[14px] font-semibold leading-none text-gunmetal"
-            >
-              {method}
-            </span>
-          ))}
-          {product.specLine && (
-            <span
-              title={product.specLine}
-              className="max-w-full truncate rounded-md border border-line bg-white px-2.5 py-1.5 text-[14px] font-semibold leading-none text-gunmetal/80"
-            >
-              {product.specLine.replace(/^Specs:\s*/i, '')}
-            </span>
-          )}
-        </div>
 
         <div className="mt-auto pt-3.5 sm:pt-4">
           <div className="border-t border-line pt-3 sm:pt-3.5">
@@ -96,7 +68,6 @@ export function ProductCard({ product }: { product: Product }) {
                   <span className="block text-[15px] font-semibold text-gunmetal sm:text-[15px]">
                     Price on request
                   </span>
-                  <span className="text-[14.5px] text-muted sm:text-[15px]">MOQ confirmed on quote</span>
                 </div>
                 <Link
                   to={`/quote?product=${product.slug}`}
