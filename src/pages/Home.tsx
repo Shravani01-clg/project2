@@ -470,7 +470,7 @@ export function Home() {
         </div>
 
         {/* Mobile-only: eyebrow + heading + body overlaid on the image. */}
-        <div className="absolute inset-x-0 top-0 z-10 px-5 pt-6 xl:hidden">
+        <div className="absolute inset-x-0 top-0 z-10 px-5 pt-12 xl:hidden">
           <div className="max-w-[85%]">
             <p className="hero-enter eyebrow text-white/90 drop-shadow" style={{ animationDelay: '250ms' }}>
               Custom B2B Printing &amp; Corporate Merchandise
