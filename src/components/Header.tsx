@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { COMPANY } from '../data/content';
 import { CATEGORIES, type CategoryId } from '../data/products';
 import { useQuoteBag } from '../lib/bag';
+import { OPEN_CATALOGUE_EVENT, type OpenCatalogueDetail } from '../lib/catalogue';
 import { cn } from '../lib/format';
 import { CatalogueOverlay } from './CatalogueOverlay';
 
@@ -89,6 +90,16 @@ export function Header() {
   useEffect(() => {
     if (searchOpen) mobileSearchRef.current?.focus();
   }, [searchOpen]);
+
+  // Other pages can open the same overlay with openCatalogueOverlay().
+  useEffect(() => {
+    const handler = (event: Event) => {
+      const detail = (event as CustomEvent<OpenCatalogueDetail>).detail ?? {};
+      openCatalogue(detail.filter ?? 'all', detail.query ?? '');
+    };
+    window.addEventListener(OPEN_CATALOGUE_EVENT, handler);
+    return () => window.removeEventListener(OPEN_CATALOGUE_EVENT, handler);
+  }, [openCatalogue]);
 
   const isActive = (to: string) => {
     if (to === '/#featured') return location.pathname === '/' && location.hash === '#featured';

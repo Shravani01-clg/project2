@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { PageHero } from '../components/PageHero';
 import { Reveal } from '../components/Reveal';
 import { CLIENTS, PROJECTS, SECTORS, TESTIMONIALS } from '../data/content';
+import { openCatalogueOverlay } from '../lib/catalogue';
 import { usePageMeta } from '../lib/meta';
 import { btnPrimary, btnSecondary } from '../lib/ui';
 
@@ -154,9 +155,9 @@ export function Clients() {
               <Link to="/quote" className={btnPrimary}>
                 Request a Quote
               </Link>
-              <Link to="/catalogue" className={btnSecondary}>
+              <button type="button" onClick={() => openCatalogueOverlay()} className={btnSecondary}>
                 View Catalogue
-              </Link>
+              </button>
             </div>
           </div>
         </div>

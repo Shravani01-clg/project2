@@ -4,6 +4,7 @@ import { ProductCard } from '../components/ProductCard';
 import { Reveal } from '../components/Reveal';
 import { CLIENTS, COMPANY, STATS, TECHNIQUES } from '../data/content';
 import { HOME_TABS, PRODUCTS, type CategoryId } from '../data/products';
+import { openCatalogueOverlay } from '../lib/catalogue';
 import { cn } from '../lib/format';
 import { usePageMeta } from '../lib/meta';
 import { btnPrimary, btnSecondary } from '../lib/ui';
@@ -498,10 +499,10 @@ export function Home() {
                 Browse Featured Products
                 <span aria-hidden="true">→</span>
               </button>
-              <Link to="/catalogue" className={btnSecondary}>
+              <button type="button" onClick={() => openCatalogueOverlay()} className={btnSecondary}>
                 Explore 17-Item Catalogue
                 <span aria-hidden="true">→</span>
-              </Link>
+              </button>
             </div>
 
             <div className="hero-enter mt-8" style={{ animationDelay: '1000ms' }}>
@@ -639,9 +640,13 @@ export function Home() {
           <p className="mt-7 text-center text-[14.5px] text-muted">
             Prices are indicative starting prices per piece and exclude GST. Final pricing is confirmed in your
             written quotation.{' '}
-            <Link to="/catalogue" className="font-medium text-yinmn hover:underline">
+            <button
+              type="button"
+              onClick={() => openCatalogueOverlay()}
+              className="font-medium text-yinmn hover:underline"
+            >
               View the complete catalogue →
-            </Link>
+            </button>
           </p>
         </div>
       </section>

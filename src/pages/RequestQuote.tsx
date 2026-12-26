@@ -4,6 +4,7 @@ import { PageHero } from '../components/PageHero';
 import { COMPANY } from '../data/content';
 import { getProduct } from '../data/products';
 import { useQuoteBag } from '../lib/bag';
+import { openCatalogueOverlay } from '../lib/catalogue';
 import { ACCEPTED_ARTWORK, MAX_ARTWORK_FILES, MAX_ARTWORK_MB, cn, formatINR } from '../lib/format';
 import { usePageMeta } from '../lib/meta';
 import { showToast } from '../lib/toast';
@@ -338,9 +339,9 @@ export function RequestQuote() {
               </ul>
 
               <div className="mt-7 flex flex-wrap gap-3">
-                <Link to="/catalogue" className={btnPrimary}>
+                <button type="button" onClick={() => openCatalogueOverlay()} className={btnPrimary}>
                   Back to catalogue
-                </Link>
+                </button>
                 <a
                   href={`${COMPANY.whatsapp}?text=${encodeURIComponent(`Hello Systemagic Printers, I submitted quote request ${success.reference}.`)}`}
                   target="_blank"
@@ -587,9 +588,13 @@ export function RequestQuote() {
                         <div className="mt-3 rounded-lg border border-dashed border-[#cbd8e3] bg-mist px-4 py-4 text-[14px] leading-relaxed text-muted">
                           Your Quote Bag is empty. You can still send a general enquiry by describing your
                           requirement in “Additional instructions” below, or{' '}
-                          <Link to="/catalogue" className="font-medium text-yinmn hover:underline">
+                          <button
+                            type="button"
+                            onClick={() => openCatalogueOverlay()}
+                            className="font-medium text-yinmn hover:underline"
+                          >
                             add products from the catalogue
-                          </Link>
+                          </button>
                           .
                         </div>
                       )}

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { COMPANY } from '../data/content';
 import { CATEGORIES } from '../data/products';
+import { openCatalogueOverlay } from '../lib/catalogue';
 
 const COMPANY_LINKS = [
   { label: 'About Us', to: '/about' },
@@ -68,18 +69,23 @@ export function Footer() {
             <h3 className="text-[14px] font-semibold uppercase tracking-[0.18em] text-gunmetal">Catalogue</h3>
             <ul className="mt-4 space-y-2.5 text-[14.5px] text-muted">
               <li>
-                <Link to="/catalogue" className="transition-colors hover:text-yinmn">
+                <button
+                  type="button"
+                  onClick={() => openCatalogueOverlay()}
+                  className="text-left transition-colors hover:text-yinmn"
+                >
                   All 17 products
-                </Link>
+                </button>
               </li>
               {CATEGORIES.map((category) => (
                 <li key={category.id}>
-                  <Link
-                    to={`/catalogue?category=${category.id}`}
-                    className="transition-colors hover:text-yinmn"
+                  <button
+                    type="button"
+                    onClick={() => openCatalogueOverlay(category.id)}
+                    className="text-left transition-colors hover:text-yinmn"
                   >
                     {category.label}
-                  </Link>
+                  </button>
                 </li>
               ))}
             </ul>

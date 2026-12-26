@@ -274,6 +274,9 @@ export function About() {
           <Reveal delay={80}>
             <div className="mt-10 flex flex-wrap gap-3">
               <Link to="/contact" className={`${btnPrimary} transition-colors hover:bg-sienna`}>
+                Schedule an on-site meeting
+              </Link>
+              <Link to="/contact" className={`${btnSecondary} transition-colors`}>
                 Contact our sales desks
               </Link>
               <Link to="/gallery" className={btnSecondary}>

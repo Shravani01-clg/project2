@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router-dom';
 import { ProductCard } from '../components/ProductCard';
 import { BLOG_POSTS, BLOG_BY_SLUG } from '../data/content';
 import { FEATURED_PRODUCTS } from '../data/products';
+import { openCatalogueOverlay } from '../lib/catalogue';
 import { usePageMeta } from '../lib/meta';
 import { btnPrimary, btnSecondary } from '../lib/ui';
 import { NotFound } from './NotFound';
@@ -123,9 +124,9 @@ export function BlogArticle() {
                 <Link to="/quote" className={btnPrimary}>
                   Request a Quote
                 </Link>
-                <Link to="/catalogue" className={btnSecondary}>
+                <button type="button" onClick={() => openCatalogueOverlay()} className={btnSecondary}>
                   Browse Catalogue
-                </Link>
+                </button>
               </div>
             </div>
           </div>

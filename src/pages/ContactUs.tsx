@@ -1,4 +1,5 @@
 import { useState, useRef, type FormEvent } from 'react';
+import { Link } from 'react-router-dom';
 import { Reveal } from '../components/Reveal';
 import { COMPANY } from '../data/content';
 import { usePageMeta } from '../lib/meta';
@@ -443,6 +444,43 @@ export function ContactUs() {
                   />
                 </div>
               </aside>
+            </div>
+          </Reveal>
+        </div>
+
+        {/* ---------- B2B QUOTE DESK ---------- */}
+        <div className="mx-auto max-w-[1200px] px-5 py-8 sm:px-8 sm:py-10 lg:px-10">
+          <Reveal>
+            <div className="rounded-2xl border border-line bg-white p-6 sm:p-8 shadow-[0_10px_30px_-18px_rgba(41,50,65,0.12)]">
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <p className="eyebrow text-sienna">B2B wholesale quote desk</p>
+                  <h2 className="mt-2 font-serif text-[24px] text-gunmetal sm:text-[28px]">
+                    Need a bulk quotation? Use our 3-step form.
+                  </h2>
+                  <p className="mt-2 max-w-xl text-[14.5px] leading-relaxed text-muted">
+                    Three short steps: company details, order &amp; branding requirements, then artwork &amp; review. Our
+                    Pune sales desk replies with a confirmed quotation.
+                  </p>
+                  <ol className="mt-4 flex flex-wrap gap-3 text-[13.5px] font-medium text-gunmetal/80">
+                    <li className="flex items-center gap-2">
+                      <span className="grid h-6 w-6 place-items-center rounded-full bg-sienna text-white">1</span>
+                      Company details
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <span className="grid h-6 w-6 place-items-center rounded-full bg-sienna text-white">2</span>
+                      Order &amp; branding
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <span className="grid h-6 w-6 place-items-center rounded-full bg-sienna text-white">3</span>
+                      Artwork &amp; review
+                    </li>
+                  </ol>
+                </div>
+                <Link to="/quote" className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-gunmetal px-6 py-3 text-[14.5px] font-semibold text-white transition-colors duration-200 hover:bg-yinmn">
+                  Open the quote desk →
+                </Link>
+              </div>
             </div>
           </Reveal>
         </div>

@@ -6,6 +6,7 @@ import { Reveal } from '../components/Reveal';
 import { FAQS } from '../data/content';
 import { PRODUCTS, getProduct, type CategoryId } from '../data/products';
 import { useQuoteBag } from '../lib/bag';
+import { openCatalogueOverlay } from '../lib/catalogue';
 import { ACCEPTED_ARTWORK, MAX_ARTWORK_FILES, MAX_ARTWORK_MB, cn, formatINR } from '../lib/format';
 import { usePageMeta } from '../lib/meta';
 import { showToast } from '../lib/toast';
@@ -854,12 +855,13 @@ export function ProductDetail() {
                   Related products
                 </h2>
               </div>
-              <Link
-                to="/catalogue"
+              <button
+                type="button"
+                onClick={() => openCatalogueOverlay()}
                 className="text-[14px] font-semibold uppercase tracking-[0.14em] text-gunmetal underline decoration-sienna decoration-2 underline-offset-4 transition-colors hover:text-sienna"
               >
                 View full catalogue
-              </Link>
+              </button>
             </div>
             <div className="mt-6 grid grid-cols-2 gap-3.5 sm:gap-5 lg:grid-cols-3 lg:gap-6">
               {related.map((item) => (

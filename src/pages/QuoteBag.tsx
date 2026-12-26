@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { PageHero } from '../components/PageHero';
 import { CATEGORY_BY_ID, type CategoryId } from '../data/products';
 import { useQuoteBag, type BagLineView } from '../lib/bag';
+import { openCatalogueOverlay } from '../lib/catalogue';
 import { cn, formatINR } from '../lib/format';
 import { usePageMeta } from '../lib/meta';
 import { showToast } from '../lib/toast';
@@ -319,9 +320,9 @@ export function QuoteBag() {
                 “Request Quote” on the product card instead.
               </p>
               <div className="mt-6 flex flex-wrap justify-center gap-3">
-                <Link to="/catalogue" className={PILL_DARK}>
+                <button type="button" onClick={() => openCatalogueOverlay()} className={PILL_DARK}>
                   Browse the catalogue
-                </Link>
+                </button>
                 <Link to="/quote" className={PILL_LIGHT}>
                   Send a general enquiry
                 </Link>
@@ -405,12 +406,13 @@ export function QuoteBag() {
                       Request Final Quote
                       <span aria-hidden="true">→</span>
                     </Link>
-                    <Link
-                      to="/catalogue"
-                      className="mt-3 block text-center text-[15px] font-medium text-white/65 transition-colors hover:text-white"
+                    <button
+                      type="button"
+                      onClick={() => openCatalogueOverlay()}
+                      className="mt-3 block w-full text-center text-[15px] font-medium text-white/65 transition-colors hover:text-white"
                     >
                       Continue browsing catalogue
-                    </Link>
+                    </button>
                   </div>
                 </aside>
               </div>

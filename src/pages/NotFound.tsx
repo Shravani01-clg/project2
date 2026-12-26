@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { CATEGORIES } from '../data/products';
+import { openCatalogueOverlay } from '../lib/catalogue';
 import { usePageMeta } from '../lib/meta';
 
 const PILL_DARK =
@@ -51,10 +52,10 @@ export function NotFound() {
           </p>
 
           <div className="mt-7 flex flex-wrap justify-center gap-3">
-            <Link to="/catalogue" className={PILL_DARK}>
+            <button type="button" onClick={() => openCatalogueOverlay()} className={PILL_DARK}>
               Browse the catalogue
               <span aria-hidden="true">→</span>
-            </Link>
+            </button>
             <Link to="/" className={PILL_LIGHT}>
               Back to home
             </Link>
