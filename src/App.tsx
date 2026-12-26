@@ -7,6 +7,7 @@ import { Capabilities } from './pages/Capabilities';
 import { Catalogue } from './pages/Catalogue';
 import { Clients } from './pages/Clients';
 import { Contact } from './pages/Contact';
+import { ContactUs } from './pages/ContactUs';
 import { Faq } from './pages/Faq';
 import { Gallery } from './pages/Gallery';
 import { Home } from './pages/Home';
@@ -32,7 +33,7 @@ export default function App() {
         <Route path="/gallery" element={<Gallery />} />
         <Route path="/blog" element={<Blog />} />
         <Route path="/blog/:slug" element={<BlogArticle />} />
-        <Route path="/contact" element={<Contact />} />
+        <Route path="/contact" element={<ContactUs />} />
         <Route path="/privacy-policy" element={<LegalPage kind="privacy" />} />
         <Route path="/terms" element={<LegalPage kind="terms" />} />
         <Route path="/shipping" element={<LegalPage kind="shipping" />} />

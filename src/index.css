@@ -180,6 +180,40 @@ button {
   animation: hero-enter 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* Hero scene: a slow, gentle zoom and pan so the display photo stays alive. */
+@keyframes hero-scene {
+  0% {
+    transform: translate3d(0, var(--hero-shift, 0px), 0) scale(1.04);
+  }
+  100% {
+    transform: translate3d(-0.8%, calc(var(--hero-shift, 0px) - 0.5%), 0) scale(1.09);
+  }
+}
+.hero-scene {
+  animation: hero-scene 18s ease-in-out infinite alternate;
+  transform-origin: 68% 50%;
+  will-change: transform;
+}
+
+/* Hero merch: each cutout glides in from its own side and lands in its place. */
+@keyframes merch-item {
+  from {
+    opacity: 0;
+    transform: translate3d(var(--merch-x, 0%), var(--merch-y, 40%), 0) rotate(var(--merch-r, 0deg)) scale(0.94);
+  }
+  55% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.merch-item {
+  animation: merch-item 1.05s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
 /* Hide scrollbars on horizontal tab strips while keeping them scrollable. */
 .no-scrollbar {
   scrollbar-width: none;
@@ -202,7 +236,9 @@ button {
   .orb-drift,
   .fade-up,
   .hero-deal,
-  .hero-enter {
+  .hero-enter,
+  .hero-scene,
+  .merch-item {
     animation: none;
   }
   .accent-line,

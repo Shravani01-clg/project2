@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type CSSProperties } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import { ProductCard } from '../components/ProductCard';
 import { Reveal } from '../components/Reveal';
@@ -58,6 +58,58 @@ const DEAL_STEP_MS = 150;
 const DEAL_DURATION_MS = 750;
 const INTRO_TOTAL_MS = DEAL_START_MS + DEAL_STEP_MS * (HERO_SLIDES.length - 1) + DEAL_DURATION_MS + 250;
 
+/* Hero scene cutouts: each item sits at its place in the 1600x693 stage (percent) and glides in from its own side. */
+const HERO_MERCH = [
+  {
+    key: 'umbrella',
+    src: '/images/hero/merch-umbrella.webp',
+    left: '76%',
+    top: '1%',
+    width: '22%',
+    shadow: 'drop-shadow(0 10px 14px rgba(41, 50, 65, 0.16))',
+    x: '30%',
+    y: '-35%',
+    r: '10deg',
+    delay: '1050ms',
+  },
+  {
+    key: 'tee',
+    src: '/images/hero/merch-tee.webp',
+    left: '47.5%',
+    top: '2%',
+    width: '22%',
+    shadow: 'drop-shadow(0 10px 14px rgba(41, 50, 65, 0.14))',
+    x: '0%',
+    y: '-40%',
+    r: '-6deg',
+    delay: '200ms',
+  },
+  {
+    key: 'hoodie',
+    src: '/images/hero/merch-hoodie.webp',
+    left: '72%',
+    top: '41%',
+    width: '21%',
+    shadow: 'drop-shadow(0 12px 16px rgba(41, 50, 65, 0.18))',
+    x: '35%',
+    y: '25%',
+    r: '6deg',
+    delay: '760ms',
+  },
+  {
+    key: 'cap',
+    src: '/images/hero/merch-cap.webp',
+    left: '47.5%',
+    top: '58%',
+    width: '17%',
+    shadow: 'drop-shadow(0 8px 10px rgba(41, 50, 65, 0.22))',
+    x: '-45%',
+    y: '32%',
+    r: '-10deg',
+    delay: '480ms',
+  },
+];
+
 /* Offsets that fan the dealt cards out behind the top card, like a loose stack. */
 const DEAL_STACK = [
   { x: 0, y: 0, r: 0 },
@@ -82,13 +134,51 @@ function dealStyle(index: number): CSSProperties {
 function HeroSlideshow() {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [started, setStarted] = useState(false);
   const [intro, setIntro] = useState(true);
+  const rootRef = useRef<HTMLDivElement>(null);
   const total = String(HERO_SLIDES.length).padStart(2, '0');
 
+  /* Start the card deal only when the panel scrolls into view. */
   useEffect(() => {
+    const el = rootRef.current;
+    if (!el) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setStarted(true);
+      setIntro(false);
+      return;
+    }
+    let done = false;
+    const check = () => {
+      if (done) return;
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      const visible = Math.min(rect.bottom, vh) - Math.max(rect.top, 0);
+      if (rect.height > 0 && visible / rect.height >= 0.35) {
+        done = true;
+        setStarted(true);
+        observer.disconnect();
+        window.removeEventListener('scroll', check);
+        window.removeEventListener('resize', check);
+      }
+    };
+    const observer = new IntersectionObserver(check, { threshold: 0.35 });
+    observer.observe(el);
+    window.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('resize', check);
+    check();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', check);
+      window.removeEventListener('resize', check);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!started || !intro) return;
     const timer = window.setTimeout(() => setIntro(false), INTRO_TOTAL_MS);
     return () => window.clearTimeout(timer);
-  }, []);
+  }, [started, intro]);
 
   useEffect(() => {
     if (intro || paused) return;
@@ -101,7 +191,8 @@ function HeroSlideshow() {
 
   return (
     <div
-      className="bg-warm-dots group/hero relative flex h-full min-h-[500px] flex-col overflow-hidden px-5 py-6 sm:min-h-[560px] sm:px-7 sm:py-7 lg:min-h-0 lg:px-8"
+      ref={rootRef}
+      className="bg-warm-dots group/hero relative flex h-full min-h-[500px] flex-col overflow-hidden px-5 py-6 sm:min-h-[560px] sm:px-7 sm:py-7 lg:min-h-[520px] lg:px-8"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -123,7 +214,7 @@ function HeroSlideshow() {
 
         {HERO_SLIDES.map((slide, index) => {
           const isActive = index === active;
-          const shown = intro || isActive;
+          const shown = started && (intro || isActive);
           return (
             <div
               key={slide.name}
@@ -138,8 +229,8 @@ function HeroSlideshow() {
               aria-label={`${index + 1} of ${HERO_SLIDES.length}`}
             >
               <div
-                className={cn('relative w-[262px] sm:w-[320px] lg:w-[356px]', intro && 'hero-deal')}
-                style={intro ? dealStyle(index) : undefined}
+                className={cn('relative w-[262px] sm:w-[320px] lg:w-[356px]', started && intro && 'hero-deal')}
+                style={started && intro ? dealStyle(index) : undefined}
               >
                 <div
                   aria-hidden="true"
@@ -182,7 +273,10 @@ function HeroSlideshow() {
       </div>
 
       <div
-        className="hero-enter relative z-10 mt-4 flex items-center justify-center gap-2 sm:mt-5 sm:gap-2.5"
+        className={cn(
+          'relative z-10 mt-4 flex items-center justify-center gap-2 sm:mt-5 sm:gap-2.5',
+          started ? 'hero-enter' : 'opacity-0',
+        )}
         style={{ animationDelay: '1250ms' }}
       >
         {HERO_SLIDES.map((slide, index) => {
@@ -244,8 +338,28 @@ export function Home() {
     'Factory-direct corporate apparel, caps, umbrellas and laptop backpacks from Systemagic Printers, Pune. Pantone true-colour matching, 24–48h digital mockups and MOQ-ready bulk pricing.',
   );
 
+  const heroRef = useRef<HTMLElement>(null);
   const [activeTab, setActiveTab] = useState<TabId>('all');
   const [query, setQuery] = useState('');
+
+  /* Hero parallax: the scene moves a little slower than the page while scrolling. */
+  useEffect(() => {
+    const el = heroRef.current;
+    if (!el) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const update = () => {
+      const rect = el.getBoundingClientRect();
+      const progress = Math.min(1, Math.max(0, -rect.top / Math.max(1, rect.height)));
+      el.style.setProperty('--hero-shift', `${(progress * rect.height * 0.02).toFixed(2)}px`);
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, []);
 
   const filtered = useMemo(() => {
     return PRODUCTS.filter((product) => {
@@ -257,16 +371,60 @@ export function Home() {
   return (
     <>
       {/* ---------- HERO ---------- */}
-      <section className="border-b border-line">
-        <div className="mx-auto grid max-w-[1440px] lg:grid-cols-[52fr_48fr]">
-          <HeroSlideshow />
+      <section
+        ref={heroRef}
+        className="isolate overflow-hidden border-b border-line bg-[#f1e8da] xl:relative xl:aspect-[1600/693] xl:bg-[#d9c5a7]"
+      >
+        {/* Below xl the scene sits on top; from xl it fills the hero behind the copy. */}
+        <div className="relative aspect-[1600/693] w-full overflow-hidden xl:absolute xl:inset-0 xl:aspect-auto xl:h-full">
+          <div
+            role="img"
+            aria-label="Systemagic branded t-shirt, cap, hoodie and umbrella in a warm display scene"
+            className="hero-scene absolute inset-0"
+          >
+            <img
+              src="/images/hero/branded-merch-display-empty.webp"
+              alt=""
+              width={1600}
+              height={693}
+              loading="eager"
+              decoding="async"
+              className="h-full w-full object-cover object-[70%_center] xl:object-left"
+            />
+            {HERO_MERCH.map((item) => (
+              <img
+                key={item.key}
+                src={item.src}
+                alt=""
+                width={640}
+                height={640}
+                loading="eager"
+                decoding="async"
+                className="merch-item absolute h-auto"
+                style={
+                  {
+                    left: item.left,
+                    top: item.top,
+                    width: item.width,
+                    filter: item.shadow,
+                    '--merch-x': item.x,
+                    '--merch-y': item.y,
+                    '--merch-r': item.r,
+                    animationDelay: item.delay,
+                  } as CSSProperties
+                }
+              />
+            ))}
+          </div>
+        </div>
 
-          <div className="bg-warm-dots flex flex-col justify-center px-5 py-10 sm:px-8 sm:py-12 lg:py-16 lg:pl-12 lg:pr-[max(2.5rem,calc((100vw-1200px)/2))]">
+        <div className="mx-auto max-w-[1440px] px-5 py-10 sm:px-8 sm:py-12 xl:absolute xl:inset-0 xl:flex xl:items-center xl:px-12">
+          <div className="w-full max-w-[560px] xl:max-w-[min(46%,540px)]">
             <p className="hero-enter eyebrow text-sienna" style={{ animationDelay: '250ms' }}>
               Custom B2B Printing &amp; Corporate Merchandise
             </p>
             <h1
-              className="hero-enter mt-4 font-serif text-[36px] leading-[1.06] tracking-[-0.01em] text-gunmetal sm:text-[42px] lg:text-[40px] xl:text-[46px]"
+              className="hero-enter mt-4 font-serif text-[36px] leading-[1.06] tracking-[-0.01em] text-gunmetal sm:text-[42px] xl:text-[44px] 2xl:text-[46px]"
               style={{ animationDelay: '438ms' }}
             >
               Precision. Efficiency.
@@ -307,6 +465,15 @@ export function Home() {
                 ))}
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- WHAT WE PRINT ON (moved below the hero for now) ---------- */}
+      <section className="border-b border-line bg-white">
+        <div className="container-page py-10 sm:py-12 lg:py-14">
+          <div className="overflow-hidden rounded-2xl border border-line">
+            <HeroSlideshow />
           </div>
         </div>
       </section>

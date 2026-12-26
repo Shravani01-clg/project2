@@ -123,10 +123,10 @@ export function Header() {
 
       {/* Main navigation */}
       <header ref={headerRef} className="sticky top-0 z-50 border-b border-line bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/90">
-        {/* Row 1: search (left), wordmark (centre), actions (right) */}
+        {/* Row 1: logo + name (left), search (middle), actions (right) */}
         <div className="relative flex h-[68px] items-center gap-3 px-4 sm:px-6 lg:h-[86px] lg:px-8">
-          {/* Left: logo in the corner, then search actions */}
-          <div className="flex items-center gap-2 lg:gap-6">
+          {/* Left: logo with the company name next to it */}
+          <div className="flex items-center gap-2 lg:gap-4">
             <Link
               to="/"
               aria-label={`${COMPANY.name} — home`}
@@ -139,6 +139,19 @@ export function Header() {
                 height={97}
                 className="h-11 w-auto sm:h-12 lg:h-[56px]"
               />
+            </Link>
+
+            <Link
+              to="/"
+              className="hidden flex-col items-start leading-none sm:flex"
+              aria-label={`${COMPANY.name} — home`}
+            >
+              <span className="font-sans text-[16px] font-bold tracking-[0.14em] text-gunmetal transition-colors hover:text-sienna sm:text-[20px] sm:tracking-[0.18em] lg:text-[26px] lg:tracking-[0.2em]">
+                SYSTEMAGIC PRINTERS
+              </span>
+              <span className="mt-1 text-[7.5px] font-medium tracking-[0.24em] text-gunmetal/55 sm:text-[15px] sm:tracking-[0.3em]">
+                {COMPANY.descriptor}
+              </span>
             </Link>
 
             <button
@@ -174,13 +187,15 @@ export function Header() {
             >
               <SearchIcon className="h-[18px] w-[18px]" />
             </button>
+          </div>
 
-            {/* Desktop search */}
-            <form onSubmit={submitSearch} role="search" className="hidden lg:block">
+          {/* Middle: search bar */}
+          <div className="hidden flex-1 items-center justify-center lg:flex">
+            <form onSubmit={submitSearch} role="search">
               <label htmlFor="site-search" className="sr-only">
                 Search products or fabrics
               </label>
-              <div className="relative w-[280px]">
+              <div className="relative w-[360px]">
                 <input
                   id="site-search"
                   type="search"
@@ -199,20 +214,6 @@ export function Header() {
               </div>
             </form>
           </div>
-
-          {/* Centre: wordmark (small screens show the logo only) */}
-          <Link
-            to="/"
-            className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 flex-col items-center text-center leading-none sm:flex"
-            aria-label={`${COMPANY.name} — home`}
-          >
-            <span className="font-sans text-[16px] font-bold tracking-[0.14em] text-gunmetal transition-colors hover:text-sienna sm:text-[20px] sm:tracking-[0.18em] lg:text-[26px] lg:tracking-[0.2em]">
-              SYSTEMAGIC PRINTERS
-            </span>
-            <span className="mt-1 text-[7.5px] font-medium tracking-[0.24em] text-gunmetal/55 sm:text-[15px] sm:tracking-[0.3em]">
-              {COMPANY.descriptor}
-            </span>
-          </Link>
 
           {/* Right: quote bag */}
           <div className="ml-auto flex items-center justify-end gap-3">
