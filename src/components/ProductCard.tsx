@@ -15,7 +15,7 @@ export function ProductCard({ product }: { product: Product }) {
   };
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-white shadow-[0_2px_12px_rgba(41,50,65,0.04)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_18px_44px_rgba(41,50,65,0.12)]">
+    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-[0_2px_12px_rgba(41,50,65,0.04)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_18px_44px_rgba(41,50,65,0.12)]">
       <Link
         to={`/catalogue/${product.slug}`}
         className="relative block overflow-hidden bg-cream"
@@ -85,7 +85,7 @@ export function ProductCard({ product }: { product: Product }) {
                 <button
                   type="button"
                   onClick={handleAddMoq}
-                  className="inline-flex items-center gap-1 rounded-md bg-sienna px-2.5 py-2 text-[15px] font-semibold text-white transition-colors duration-200 hover:bg-[#d95c3e] sm:px-3 sm:text-[15px]"
+                  className="inline-flex items-center gap-1 rounded-full bg-gunmetal px-3.5 py-2 text-[15px] font-semibold text-white transition-colors duration-200 hover:bg-yinmn sm:px-4 sm:text-[15px]"
                 >
                   + Add MOQ ({product.moq})
                 </button>
@@ -100,7 +100,7 @@ export function ProductCard({ product }: { product: Product }) {
                 </div>
                 <Link
                   to={`/quote?product=${product.slug}`}
-                  className="inline-flex items-center gap-1 rounded-md border border-sienna/45 px-2.5 py-2 text-[15px] font-semibold text-sienna transition-colors duration-200 hover:bg-sienna hover:text-white sm:px-3 sm:text-[15px]"
+                  className="inline-flex items-center gap-1 rounded-full border-[1.5px] border-gunmetal/60 px-3.5 py-2 text-[15px] font-semibold text-gunmetal transition-colors duration-200 hover:bg-gunmetal hover:text-white sm:px-4 sm:text-[15px]"
                 >
                   Request Quote
                 </Link>

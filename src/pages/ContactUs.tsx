@@ -367,7 +367,7 @@ export function ContactUs() {
                     type="submit"
                     disabled={status === 'submitting'}
                     className={cn(
-                      'inline-flex items-center justify-center rounded-full bg-sienna px-6 py-3.5 text-[15px] font-semibold uppercase tracking-[0.18em] text-white shadow-[0_8px_22px_rgba(238,108,77,0.28)] transition-all duration-200 hover:bg-[#d95c3e] focus:outline-none focus:ring-2 focus:ring-sienna/30 active:scale-[0.98]',
+                      'inline-flex items-center justify-center rounded-full bg-gunmetal px-6 py-3.5 text-[15px] font-semibold uppercase tracking-[0.18em] text-white shadow-[0_8px_22px_rgba(41,50,65,0.25)] transition-all duration-200 hover:bg-yinmn focus:outline-none focus:ring-2 focus:ring-gunmetal/30 active:scale-[0.98]',
                       status === 'submitting' && 'opacity-80 cursor-wait pointer-events-none',
                     )}
                   >
