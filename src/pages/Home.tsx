@@ -63,35 +63,35 @@ const HERO_MERCH = [
   {
     key: 'umbrella',
     src: '/images/hero/merch-umbrella.webp',
-    left: '76%',
-    top: '1%',
-    width: '22%',
+    left: '45.94%',
+    top: '45.74%',
+    width: '20%',
     shadow: 'drop-shadow(0 10px 14px rgba(41, 50, 65, 0.16))',
-    x: '30%',
-    y: '-35%',
-    r: '10deg',
+    x: '0%',
+    y: '-50%',
+    r: '8deg',
     delay: '1050ms',
   },
   {
     key: 'tee',
     src: '/images/hero/merch-tee.webp',
-    left: '47.5%',
-    top: '2%',
-    width: '22%',
+    left: '61.31%',
+    top: '20.49%',
+    width: '18%',
     shadow: 'drop-shadow(0 10px 14px rgba(41, 50, 65, 0.14))',
     x: '0%',
-    y: '-40%',
+    y: '-35%',
     r: '-6deg',
     delay: '200ms',
   },
   {
     key: 'hoodie',
     src: '/images/hero/merch-hoodie.webp',
-    left: '72%',
-    top: '41%',
-    width: '21%',
+    left: '75.5%',
+    top: '43.29%',
+    width: '20%',
     shadow: 'drop-shadow(0 12px 16px rgba(41, 50, 65, 0.18))',
-    x: '35%',
+    x: '30%',
     y: '25%',
     r: '6deg',
     delay: '760ms',
@@ -99,12 +99,12 @@ const HERO_MERCH = [
   {
     key: 'cap',
     src: '/images/hero/merch-cap.webp',
-    left: '47.5%',
-    top: '58%',
+    left: '64.38%',
+    top: '63.49%',
     width: '17%',
     shadow: 'drop-shadow(0 8px 10px rgba(41, 50, 65, 0.22))',
-    x: '-45%',
-    y: '32%',
+    x: '-55%',
+    y: '25%',
     r: '-10deg',
     delay: '480ms',
   },
@@ -208,7 +208,7 @@ function HeroSlideshow() {
         </p>
       </div>
 
-      <div className="relative flex flex-1 items-center justify-center py-3">
+      <div className="relative flex min-h-[380px] flex-1 items-center justify-center py-3 sm:min-h-[440px] lg:min-h-[485px]">
         <span aria-hidden="true" className="pointer-events-none absolute top-2 left-0 h-3 w-3 border-t border-l border-gunmetal/20" />
         <span aria-hidden="true" className="pointer-events-none absolute right-0 bottom-2 h-3 w-3 border-r border-b border-gunmetal/20" />
 
@@ -455,12 +455,15 @@ export function Home() {
               </Link>
             </div>
 
-            <div className="hero-enter mt-8 border-t border-gunmetal/15 pt-6" style={{ animationDelay: '1000ms' }}>
-              <div className="grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4">
+            <div className="hero-enter mt-8" style={{ animationDelay: '1000ms' }}>
+              <div className="grid grid-cols-2 gap-3">
                 {STATS.map((stat) => (
-                  <div key={stat.label}>
-                    <p className="font-serif text-[24px] leading-none text-yinmn sm:text-[27px]">{stat.value}</p>
-                    <p className="mt-1.5 text-[15px] leading-snug text-gunmetal/60 sm:text-[14px]">{stat.label}</p>
+                  <div
+                    key={stat.label}
+                    className="rounded-xl border border-gunmetal/15 bg-white/55 px-4 py-3 backdrop-blur-[2px]"
+                  >
+                    <p className="font-serif text-[22px] leading-none text-yinmn sm:text-[24px]">{stat.value}</p>
+                    <p className="mt-1.5 text-[13.5px] leading-snug text-gunmetal/70 sm:text-[14px]">{stat.label}</p>
                   </div>
                 ))}
               </div>

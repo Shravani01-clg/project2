@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ANNOUNCEMENTS, COMPANY } from '../data/content';
+import { COMPANY } from '../data/content';
 import { CATEGORIES, type CategoryId } from '../data/products';
 import { useQuoteBag } from '../lib/bag';
 import { cn } from '../lib/format';
@@ -103,24 +103,6 @@ export function Header() {
 
   return (
     <>
-      {/* Slim dark announcement strip */}
-      <div className="bg-[#1d2836] text-white">
-        <div className="container-page flex h-8 items-center justify-center gap-2 text-[15px] font-medium tracking-[0.03em] text-white/85 sm:gap-3 sm:text-[14px]">
-          <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-            <span aria-hidden="true" className="h-1 w-1 rounded-full bg-sienna" />
-            {ANNOUNCEMENTS[0]}
-          </span>
-          <span aria-hidden="true" className="text-white/30">
-            •
-          </span>
-          <span className="hidden whitespace-nowrap md:inline">{ANNOUNCEMENTS[1]}</span>
-          <span aria-hidden="true" className="hidden text-white/30 md:inline">
-            •
-          </span>
-          <span className="whitespace-nowrap">{ANNOUNCEMENTS[2]}</span>
-        </div>
-      </div>
-
       {/* Main navigation */}
       <header ref={headerRef} className="sticky top-0 z-50 border-b border-line bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/90">
         {/* Row 1: logo + name (left), search (middle), actions (right) */}
@@ -146,10 +128,10 @@ export function Header() {
               className="hidden flex-col items-start leading-none sm:flex"
               aria-label={`${COMPANY.name} — home`}
             >
-              <span className="font-sans text-[16px] font-bold tracking-[0.14em] text-gunmetal transition-colors hover:text-sienna sm:text-[20px] sm:tracking-[0.18em] lg:text-[26px] lg:tracking-[0.2em]">
+              <span className="font-sans text-[14px] font-bold tracking-[0.12em] text-gunmetal transition-colors hover:text-sienna sm:text-[16px] sm:tracking-[0.14em] lg:text-[19px] lg:tracking-[0.16em]">
                 SYSTEMAGIC PRINTERS
               </span>
-              <span className="mt-1 text-[7.5px] font-medium tracking-[0.24em] text-gunmetal/55 sm:text-[15px] sm:tracking-[0.3em]">
+              <span className="mt-1 text-[7.5px] font-medium tracking-[0.22em] text-gunmetal/55 sm:text-[11px] sm:tracking-[0.26em] lg:text-[12px]">
                 {COMPANY.descriptor}
               </span>
             </Link>
