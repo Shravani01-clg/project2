@@ -620,7 +620,7 @@ export function ProductDetail() {
                     <button
                       type="button"
                       onClick={goToQuote}
-                      className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-sienna px-5 py-3.5 text-[14.5px] font-semibold uppercase tracking-[0.14em] text-white transition-colors duration-200 hover:bg-[#d95c3e]"
+                      className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-gunmetal px-5 py-3.5 text-[14.5px] font-semibold uppercase tracking-[0.14em] text-white transition-colors duration-200 hover:bg-yinmn"
                     >
                       Request Custom Quote
                     </button>
@@ -900,7 +900,7 @@ export function ProductDetail() {
             <button
               type="button"
               onClick={goToQuote}
-              className="inline-flex max-w-[220px] flex-1 items-center justify-center rounded-full bg-sienna px-4 py-3 text-[15px] font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#d95c3e]"
+              className="inline-flex max-w-[220px] flex-1 items-center justify-center rounded-full bg-gunmetal px-4 py-3 text-[15px] font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-yinmn"
             >
               Request Custom Quote
             </button>

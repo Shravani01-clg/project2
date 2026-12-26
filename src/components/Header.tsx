@@ -246,7 +246,7 @@ export function Header() {
               />
               <button
                 type="submit"
-                className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded-full bg-sienna px-4 py-1.5 text-[14.5px] font-semibold text-white transition-colors hover:bg-yinmn"
+                className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded-full bg-gunmetal px-4 py-1.5 text-[14.5px] font-semibold text-white transition-colors hover:bg-yinmn"
               >
                 Search
               </button>
@@ -359,13 +359,13 @@ export function Header() {
             <div className="mt-5 grid grid-cols-2 gap-3 pb-2">
               <Link
                 to="/quote"
-                className="rounded-full bg-sienna px-4 py-3 text-center text-[14.5px] font-semibold text-white transition-colors hover:bg-yinmn"
+                className="rounded-full bg-gunmetal px-4 py-3 text-center text-[14.5px] font-semibold text-white transition-colors hover:bg-yinmn"
               >
                 Request Final Quote
               </Link>
               <a
                 href={`tel:${COMPANY.phoneMandaiRaw}`}
-                className="rounded-full border border-line px-4 py-3 text-center text-[14.5px] font-semibold text-gunmetal transition-colors hover:border-sienna hover:text-sienna"
+                className="rounded-full border-[1.5px] border-gunmetal/60 px-4 py-3 text-center text-[14.5px] font-semibold text-gunmetal transition-colors hover:bg-gunmetal hover:text-white"
               >
                 Call {COMPANY.phoneMandai}
               </a>

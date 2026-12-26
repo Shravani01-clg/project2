@@ -110,6 +110,26 @@ const HERO_MERCH = [
   },
 ];
 
+/* Icons for the four hero stat boxes: experience, clients, items printed, reviews. */
+const STAT_ICONS = [
+  <>
+    <path d="M4.5 7.5 10 3.5l5.5 4L10 16.5l-5.5-9Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+    <path d="M4.5 7.5h11M8 7.5 10 3.5l2 4" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+  </>,
+  <>
+    <circle cx="7.5" cy="7" r="2.5" stroke="currentColor" strokeWidth="1.5" />
+    <path d="M3 15.5c.6-2.4 2.4-3.6 4.5-3.6s3.9 1.2 4.5 3.6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    <path d="M13.5 5.5a2.2 2.2 0 0 1 0 4.2M15.6 12.4c.8.5 1.3 1.5 1.6 2.7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+  </>,
+  <>
+    <path d="M10 3 16 6.3v7.4L10 17l-6-3.3V6.3L10 3Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+    <path d="m4 6.3 6 3.3 6-3.3M10 9.6V17" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+  </>,
+  <>
+    <path d="m10 3.5 2 4.1 4.5.7-3.3 3.2.8 4.5L10 13.8 6 16l.8-4.5-3.3-3.2 4.5-.7 2-4.1Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+  </>,
+];
+
 /* Offsets that fan the dealt cards out behind the top card, like a loose stack. */
 const DEAL_STACK = [
   { x: 0, y: 0, r: 0 },
@@ -448,6 +468,7 @@ export function Home() {
                 }
               >
                 Browse Featured Products
+                <span aria-hidden="true">→</span>
               </button>
               <Link to="/catalogue" className={btnSecondary}>
                 Explore 17-Item Catalogue
@@ -456,14 +477,24 @@ export function Home() {
             </div>
 
             <div className="hero-enter mt-8" style={{ animationDelay: '1000ms' }}>
-              <div className="grid grid-cols-2 gap-3">
-                {STATS.map((stat) => (
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                {STATS.map((stat, index) => (
                   <div
                     key={stat.label}
-                    className="rounded-xl border border-gunmetal/15 bg-white/55 px-4 py-3 backdrop-blur-[2px]"
+                    className="rounded-xl border border-white/80 bg-white/85 px-3 py-2.5 shadow-[0_8px_20px_-16px_rgba(41,50,65,0.35)] backdrop-blur-[2px]"
                   >
-                    <p className="font-serif text-[22px] leading-none text-yinmn sm:text-[24px]">{stat.value}</p>
-                    <p className="mt-1.5 text-[13.5px] leading-snug text-gunmetal/70 sm:text-[14px]">{stat.label}</p>
+                    <svg
+                      viewBox="0 0 20 20"
+                      fill="none"
+                      aria-hidden="true"
+                      className="h-4 w-4 text-[#e0a13a]"
+                    >
+                      {STAT_ICONS[index]}
+                    </svg>
+                    <p className="mt-2 text-[16px] font-extrabold leading-none tracking-[-0.01em] text-gunmetal sm:text-[17px]">
+                      {stat.value}
+                    </p>
+                    <p className="mt-1 text-[11px] leading-snug text-muted">{stat.label}</p>
                   </div>
                 ))}
               </div>

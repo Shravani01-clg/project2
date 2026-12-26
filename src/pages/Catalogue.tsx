@@ -374,7 +374,7 @@ export function Catalogue() {
                 </button>
                 <Link
                   to="/quote"
-                  className="rounded-md bg-sienna px-4 py-2 text-[14px] font-semibold text-white transition-colors hover:bg-[#d95c3e]"
+                  className="rounded-full bg-gunmetal px-5 py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-yinmn"
                 >
                   Request a custom item
                 </Link>

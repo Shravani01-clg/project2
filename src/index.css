@@ -3,8 +3,8 @@
 @source "./";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-serif: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --color-yinmn: #3d5a80;
   --color-yinmn-dark: #32496a;
@@ -29,6 +29,27 @@
   body {
     @apply bg-white font-sans text-gunmetal antialiased;
     text-rendering: optimizeLegibility;
+  }
+
+  /* Manrope weights: headings ExtraBold, body Regular, navigation Medium, buttons SemiBold. */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+
+  button {
+    font-weight: 600;
+  }
+
+  input,
+  select,
+  textarea {
+    font-weight: 400;
   }
 
   ::selection {
