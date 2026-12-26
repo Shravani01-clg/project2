@@ -5,6 +5,7 @@
 @theme {
   --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-serif: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-editorial: "Playfair Display", Georgia, "Times New Roman", serif;
 
   --color-yinmn: #3d5a80;
   --color-yinmn-dark: #32496a;
@@ -168,6 +169,33 @@ button {
   }
 }
 
+/* Gallery book: a page lifts off the spine and turns over to the next spread. */
+@keyframes book-leaf-next {
+  from {
+    transform: rotateY(0deg);
+  }
+  to {
+    transform: rotateY(-180deg);
+  }
+}
+.book-leaf-next {
+  animation: book-leaf-next 0.75s cubic-bezier(0.45, 0.05, 0.25, 1) both;
+  will-change: transform;
+}
+
+@keyframes book-leaf-prev {
+  from {
+    transform: rotateY(0deg);
+  }
+  to {
+    transform: rotateY(180deg);
+  }
+}
+.book-leaf-prev {
+  animation: book-leaf-prev 0.75s cubic-bezier(0.45, 0.05, 0.25, 1) both;
+  will-change: transform;
+}
+
 /* Hero intro: cards deal in one by one and stack on each other. */
 @keyframes hero-deal {
   0% {
@@ -235,6 +263,61 @@ button {
   will-change: transform, opacity;
 }
 
+/* Catalogue overlay: fades in, the top bar drops down and the cards rise one after another. */
+@keyframes catalogue-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes catalogue-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes catalogue-bar-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes catalogue-rise-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 34px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.catalogue-overlay {
+  animation: catalogue-fade-in 0.32s ease both;
+}
+.catalogue-overlay.is-closing {
+  animation: catalogue-fade-out 0.24s ease both;
+  pointer-events: none;
+}
+.catalogue-overlay .catalogue-bar {
+  animation: catalogue-bar-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.catalogue-overlay .catalogue-rise {
+  animation: catalogue-rise-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.catalogue-overlay.is-closing .catalogue-bar,
+.catalogue-overlay.is-closing .catalogue-rise {
+  animation: none;
+}
+
 /* Hide scrollbars on horizontal tab strips while keeping them scrollable. */
 .no-scrollbar {
   scrollbar-width: none;
@@ -259,7 +342,10 @@ button {
   .hero-deal,
   .hero-enter,
   .hero-scene,
-  .merch-item {
+  .merch-item,
+  .catalogue-overlay,
+  .catalogue-overlay .catalogue-bar,
+  .catalogue-overlay .catalogue-rise {
     animation: none;
   }
   .accent-line,

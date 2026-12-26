@@ -1,9 +1,18 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CATEGORIES, PRODUCTS, type CategoryId, type Product } from '../data/products';
+import {
+  CATEGORIES,
+  PRINTING_SERVICES,
+  PRODUCTS,
+  type CategoryId,
+  type Product,
+} from '../data/products';
 import { cn } from '../lib/format';
 
-type FilterId = 'all' | CategoryId;
+type FilterId = 'all' | CategoryId | 'services';
+
+/** Time in ms the close animation runs before the overlay unmounts. Must match the CSS. */
+const CLOSE_MS = 240;
 
 interface CatalogueOverlayProps {
   open: boolean;
@@ -52,6 +61,9 @@ const SECTION_THEMES: Record<CategoryId, SectionTheme> = {
   },
 };
 
+/** Soft panel colours behind each printing service photo, in the same rotation as the product sections. */
+const SERVICE_PANELS = ['#f8c9a2', '#f4c4bf', '#cbb9e6', '#f5b78e'];
+
 const FILTERS: { id: FilterId; label: string; count: number }[] = [
   { id: 'all', label: 'All', count: PRODUCTS.length },
   ...CATEGORIES.map((category) => ({
@@ -59,6 +71,7 @@ const FILTERS: { id: FilterId; label: string; count: number }[] = [
     label: category.short,
     count: PRODUCTS.filter((product) => product.category === category.id).length,
   })),
+  { id: 'services', label: 'Print Services', count: PRINTING_SERVICES.length },
 ];
 
 function matchesQuery(product: Product, query: string) {
@@ -76,11 +89,40 @@ function matchesQuery(product: Product, query: string) {
     .includes(query);
 }
 
+function serviceMatchesQuery(
+  service: (typeof PRINTING_SERVICES)[number],
+  query: string,
+) {
+  if (!query) return true;
+  return [service.name, service.description, service.category, ...service.methods]
+    .join(' ')
+    .toLowerCase()
+    .includes(query);
+}
+
 /** Full-screen catalogue. Opens from the "Catalogue" button in the header. */
 export function CatalogueOverlay({ open, initialFilter = 'all', initialQuery = '', onClose }: CatalogueOverlayProps) {
   const [filter, setFilter] = useState<FilterId>(initialFilter);
   const [query, setQuery] = useState(initialQuery);
+  /* Keep the overlay mounted for a moment after close so it can animate out. */
+  const [rendered, setRendered] = useState(open);
+  const [closing, setClosing] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (open) {
+      setRendered(true);
+      setClosing(false);
+      return;
+    }
+    if (!rendered) return;
+    setClosing(true);
+    const timer = window.setTimeout(() => {
+      setRendered(false);
+      setClosing(false);
+    }, CLOSE_MS);
+    return () => window.clearTimeout(timer);
+  }, [open, rendered]);
 
   useEffect(() => {
     if (!open) return;
@@ -89,22 +131,26 @@ export function CatalogueOverlay({ open, initialFilter = 'all', initialQuery = '
   }, [open, initialFilter, initialQuery]);
 
   useEffect(() => {
-    if (!open) return;
+    if (!rendered) return;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [rendered]);
+
+  useEffect(() => {
+    if (!open) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKeyDown);
     closeRef.current?.focus();
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener('keydown', onKeyDown);
-    };
+    return () => window.removeEventListener('keydown', onKeyDown);
   }, [open, onClose]);
 
   const sections = useMemo(() => {
-    if (!open) return [];
+    if (!rendered || filter === 'services') return [];
     const q = query.trim().toLowerCase();
     return CATEGORIES.filter((category) => filter === 'all' || category.id === filter)
       .map((category) => ({
@@ -112,13 +158,24 @@ export function CatalogueOverlay({ open, initialFilter = 'all', initialQuery = '
         items: PRODUCTS.filter((product) => product.category === category.id && matchesQuery(product, q)),
       }))
       .filter((section) => section.items.length > 0);
-  }, [open, filter, query]);
+  }, [rendered, filter, query]);
 
-  if (!open) return null;
+  const matchingServices = useMemo(() => {
+    if (!rendered) return [];
+    if (filter !== 'all' && filter !== 'services') return [];
+    const q = query.trim().toLowerCase();
+    return PRINTING_SERVICES.filter((service) => serviceMatchesQuery(service, q));
+  }, [rendered, filter, query]);
+
+  if (!rendered) return null;
 
   const shownCount = sections.reduce((total, section) => total + section.items.length, 0);
   const activeFilterLabel =
-    filter === 'all' ? null : CATEGORIES.find((category) => category.id === filter)?.short ?? null;
+    filter === 'all' || filter === 'services'
+      ? null
+      : CATEGORIES.find((category) => category.id === filter)?.short ?? null;
+  const showServices = matchingServices.length > 0 && (filter === 'all' || filter === 'services');
+  const hasResults = sections.length > 0 || showServices;
 
   const searchBox = (inputId: string, className?: string) => (
     <div className={cn('relative', className)}>
@@ -139,7 +196,7 @@ export function CatalogueOverlay({ open, initialFilter = 'all', initialQuery = '
         type="search"
         value={query}
         onChange={(event) => setQuery(event.target.value)}
-        placeholder="Search products or fabrics..."
+        placeholder="Search products or services..."
         className="w-full rounded-full border border-gunmetal/15 bg-white py-2 pl-10 pr-4 text-[14px] text-gunmetal placeholder:text-muted/60 transition-colors focus:border-sienna focus:outline-none"
       />
     </div>
@@ -151,10 +208,13 @@ export function CatalogueOverlay({ open, initialFilter = 'all', initialQuery = '
       role="dialog"
       aria-modal="true"
       aria-label="Systemagic Printers catalogue"
-      className="fixed inset-0 z-[70] flex flex-col bg-[#f6f1e7] text-gunmetal"
+      className={cn(
+        'catalogue-overlay fixed inset-0 z-[70] flex flex-col bg-[#f6f1e7] text-gunmetal',
+        closing && 'is-closing',
+      )}
     >
       {/* Sticky top bar with filters */}
-      <div className="shrink-0 border-b border-gunmetal/10 bg-[#f6f1e7]/95 backdrop-blur">
+      <div className="catalogue-bar shrink-0 border-b border-gunmetal/10 bg-[#f6f1e7]/95 backdrop-blur">
         <div className="mx-auto max-w-[1280px] px-4 py-3 sm:px-8 sm:py-4">
           <div className="flex items-center justify-between gap-4">
             <p className="flex items-baseline gap-2.5">
@@ -212,22 +272,40 @@ export function CatalogueOverlay({ open, initialFilter = 'all', initialQuery = '
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
         <div className="mx-auto max-w-[1280px] px-4 py-6 sm:px-8 sm:py-10">
           <p className="text-[15px] text-muted">
-            Showing <span className="font-semibold text-gunmetal tabular-nums">{shownCount}</span> of {PRODUCTS.length}{' '}
-            products
-            {activeFilterLabel ? ` in ${activeFilterLabel}` : ''}. Prices are indicative starting prices per piece and
-            exclude GST.
+            {filter === 'services' ? (
+              <>
+                Showing <span className="font-semibold text-gunmetal tabular-nums">{matchingServices.length}</span> of{' '}
+                {PRINTING_SERVICES.length} printing services. Service prices are quotes only.
+              </>
+            ) : filter === 'all' ? (
+              <>
+                Showing <span className="font-semibold text-gunmetal tabular-nums">{shownCount}</span> of{' '}
+                {PRODUCTS.length} products and{' '}
+                <span className="font-semibold text-gunmetal tabular-nums">{matchingServices.length}</span> of{' '}
+                {PRINTING_SERVICES.length} printing services. Prices are indicative starting prices per piece and
+                exclude GST. Service prices are quotes only.
+              </>
+            ) : (
+              <>
+                Showing <span className="font-semibold text-gunmetal tabular-nums">{shownCount}</span> of{' '}
+                {PRODUCTS.length} products
+                {activeFilterLabel ? ` in ${activeFilterLabel}` : ''}. Prices are indicative starting prices per piece
+                and exclude GST.
+              </>
+            )}
           </p>
 
-          {sections.length > 0 ? (
+          {hasResults ? (
             <div className="mt-5 space-y-5 sm:mt-6 sm:space-y-7">
-              {sections.map(({ category, items }) => {
+              {sections.map(({ category, items }, index) => {
                 const theme = SECTION_THEMES[category.id];
                 const sectionNumber = CATEGORIES.findIndex((item) => item.id === category.id) + 1;
                 const imageFirst = sectionNumber % 2 === 1;
                 return (
                   <section
                     key={category.id}
-                    className="grid items-center gap-6 rounded-[1.75rem] bg-white p-3.5 sm:gap-8 sm:rounded-[2.5rem] sm:p-6 lg:grid-cols-[1.02fr_0.98fr] lg:gap-12 lg:p-8"
+                    className="catalogue-rise grid items-center gap-6 rounded-[1.75rem] bg-white p-3.5 sm:gap-8 sm:rounded-[2.5rem] sm:p-6 lg:grid-cols-[1.02fr_0.98fr] lg:gap-12 lg:p-8"
+                    style={{ animationDelay: `${110 + index * 70}ms` }}
                   >
                     <div className={cn('relative', imageFirst ? 'lg:order-1' : 'lg:order-2')}>
                       <div
@@ -320,7 +398,108 @@ export function CatalogueOverlay({ open, initialFilter = 'all', initialQuery = '
                 );
               })}
 
-              <div className="flex flex-col items-start justify-between gap-4 rounded-[1.75rem] bg-[#1f2c3f] px-6 py-6 text-white sm:flex-row sm:items-center sm:rounded-[2rem] sm:px-9 sm:py-7">
+              {/* Printing Services: one full section per service, like the product category sections. */}
+              {showServices &&
+                matchingServices.map((service, index) => {
+                  const sectionNumber =
+                    CATEGORIES.length + PRINTING_SERVICES.findIndex((item) => item.slug === service.slug) + 1;
+                  const imageFirst = sectionNumber % 2 === 1;
+                  const words = service.name.split(' ');
+                  const tail = words.length > 1 ? words[words.length - 1] : '';
+                  const main = words.length > 1 ? words.slice(0, -1).join(' ') : service.name;
+                  const href =
+                    service.kind === 'product' && service.relatedProduct
+                      ? `/catalogue/${service.relatedProduct}`
+                      : `/quote?service=${encodeURIComponent(service.slug)}`;
+                  return (
+                    <section
+                      key={service.slug}
+                      className="catalogue-rise grid items-center gap-6 rounded-[1.75rem] bg-white p-3.5 sm:gap-8 sm:rounded-[2.5rem] sm:p-6 lg:grid-cols-[1.02fr_0.98fr] lg:gap-12 lg:p-8"
+                      style={{ animationDelay: `${110 + (sections.length + index) * 55}ms` }}
+                    >
+                      <div className={cn('relative', imageFirst ? 'lg:order-1' : 'lg:order-2')}>
+                        <div
+                          className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem] rounded-tr-[4.5rem] rounded-bl-[4.5rem] sm:aspect-[16/11] sm:rounded-[2rem] sm:rounded-tr-[6.5rem] sm:rounded-bl-[6.5rem]"
+                          style={{ backgroundColor: SERVICE_PANELS[index % SERVICE_PANELS.length] }}
+                        >
+                          <img
+                            src={service.icon}
+                            alt={service.name}
+                            loading="lazy"
+                            className="h-full w-full object-cover object-center transition-transform duration-700 ease-out hover:scale-[1.03] motion-reduce:transition-none"
+                          />
+                        </div>
+                        <div
+                          aria-hidden="true"
+                          className="absolute -bottom-2 right-3 flex h-16 w-16 -rotate-6 flex-col items-center justify-center rounded-full bg-sienna text-white shadow-[0_10px_24px_-10px_rgba(238,108,77,0.9)] sm:right-5 sm:h-[74px] sm:w-[74px]"
+                        >
+                          <span className="font-serif text-[22px] leading-none">
+                            {String(sectionNumber).padStart(2, '0')}
+                          </span>
+                          <span className="mt-0.5 text-[8px] font-semibold uppercase tracking-[0.16em]">service</span>
+                        </div>
+                      </div>
+
+                      <div className={cn('pb-1', imageFirst ? 'lg:order-2' : 'lg:order-1')}>
+                        <p className="flex items-center gap-2.5">
+                          <span className="font-serif text-[21px] italic leading-none text-sienna sm:text-[24px]">
+                            {service.category}
+                          </span>
+                          <span aria-hidden="true" className="h-px w-8 bg-sienna/50" />
+                          <span className="text-[14.5px] font-semibold uppercase tracking-[0.2em] text-gunmetal/40">
+                            {String(sectionNumber).padStart(2, '0')}
+                          </span>
+                        </p>
+                        <h2 className="mt-2.5 font-serif text-[30px] font-medium uppercase leading-[0.98] tracking-[-0.01em] text-gunmetal sm:text-[38px] lg:text-[42px]">
+                          {main}
+                          {tail && <span className="block text-gunmetal/30">{tail}</span>}
+                        </h2>
+                        <p className="mt-3.5 max-w-[46ch] text-[14.5px] leading-relaxed text-gunmetal/70 sm:text-[15px]">
+                          {service.description}
+                        </p>
+
+                        <p className="mt-5 text-[14px] font-semibold uppercase tracking-[0.16em] text-gunmetal/45">
+                          Printing methods
+                        </p>
+                        <div className="mt-2.5 flex flex-wrap gap-1.5">
+                          {service.methods.map((method) => (
+                            <span
+                              key={method}
+                              className="rounded-md border border-gunmetal/10 bg-[#faf7f1] px-2.5 py-1.5 text-[13.5px] font-medium leading-none text-gunmetal/75"
+                            >
+                              {method}
+                            </span>
+                          ))}
+                        </div>
+
+                        <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
+                          <Link
+                            to={href}
+                            onClick={onClose}
+                            className="inline-flex items-center gap-1.5 rounded-full bg-sienna px-4 py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-[#d95c3e]"
+                          >
+                            {service.kind === 'product' ? 'View product' : 'Request a quote for this service'}
+                            <span aria-hidden="true">→</span>
+                          </Link>
+                          <Link
+                            to="/catalogue?category=services"
+                            onClick={onClose}
+                            className="text-[14px] font-medium text-muted transition-colors hover:text-sienna"
+                          >
+                            All printing services →
+                          </Link>
+                        </div>
+                      </div>
+                    </section>
+                  );
+                })}
+
+              <div
+                className="catalogue-rise flex flex-col items-start justify-between gap-4 rounded-[1.75rem] bg-[#1f2c3f] px-6 py-6 text-white sm:flex-row sm:items-center sm:rounded-[2rem] sm:px-9 sm:py-7"
+                style={{
+                  animationDelay: `${110 + (sections.length + (showServices ? matchingServices.length : 0)) * 55}ms`,
+                }}
+              >
                 <div>
                   <p className="font-serif text-[22px] leading-tight sm:text-[26px]">
                     Need a custom item or a bulk quote?
@@ -349,9 +528,15 @@ export function CatalogueOverlay({ open, initialFilter = 'all', initialQuery = '
             </div>
           ) : (
             <div className="mt-6 rounded-[2rem] bg-white px-6 py-14 text-center">
-              <p className="font-serif text-[24px] text-gunmetal">No products match your search.</p>
+              <p className="font-serif text-[24px] text-gunmetal">
+                {filter === 'services'
+                  ? 'No printing services match your search.'
+                  : 'No products match your search.'}
+              </p>
               <p className="mt-2 text-[14.5px] text-muted">
-                Try a different word, or clear the filter to see all {PRODUCTS.length} products.
+                {filter === 'services'
+                  ? `Try a different word, or clear the filter to see all ${PRINTING_SERVICES.length} printing services.`
+                  : `Try a different word, or clear the filter to see all ${PRODUCTS.length} products.`}
               </p>
               <button
                 type="button"
