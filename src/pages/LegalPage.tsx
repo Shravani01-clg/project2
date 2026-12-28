@@ -100,7 +100,7 @@ export function LegalPage({ kind }: { kind: LegalKind }) {
               <p className="mt-3 text-[14.5px] text-muted">
                 {COMPANY.legalName}
                 <br />
-                2nd Floor, Ankita Chambers, 351, Chhatrapati Shivaji Maharaj Rd, Mandai, Shukrawar Peth, Pune 411002
+                2nd Floor, Ankita Chambers, 351, Chhatrapati Shivaji Maharaj Rd, above Hotel Avishkar, Mandai, Shukrawar Peth, Pune 411002
               </p>
             </div>
           </aside>

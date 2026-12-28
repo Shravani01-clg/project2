@@ -142,7 +142,7 @@ export function Header() {
               <span className="font-sans text-[14px] font-bold tracking-[0.12em] text-gunmetal transition-colors hover:text-sienna sm:text-[16px] sm:tracking-[0.14em] lg:text-[19px] lg:tracking-[0.16em]">
                 SYSTEMAGIC PRINTERS
               </span>
-              <span className="mt-1 text-[7.5px] font-medium tracking-[0.22em] text-gunmetal/55 sm:text-[11px] sm:tracking-[0.26em] lg:text-[12px]">
+              <span className="mt-1 text-[9px] font-medium tracking-[0.18em] text-gunmetal/55 sm:text-[12px] sm:tracking-[0.2em] lg:text-[13px]">
                 {COMPANY.descriptor}
               </span>
             </Link>

@@ -425,7 +425,7 @@ export function Home() {
         className="isolate overflow-hidden border-b border-line bg-[#f1e8da] xl:relative xl:aspect-[1600/693] xl:bg-[#d9c5a7]"
       >
         {/* Below xl the scene sits on top; from xl it fills the hero behind the copy. */}
-        <div className="relative aspect-[1600/693] w-full overflow-hidden xl:absolute xl:inset-0 xl:aspect-auto xl:h-full">
+        <div className="relative aspect-[4/3] w-full overflow-hidden sm:aspect-[1600/693] xl:absolute xl:inset-0 xl:aspect-auto xl:h-full">
           <div
             role="img"
             aria-label="Systemagic branded t-shirt, cap, hoodie and umbrella in a warm display scene"
@@ -465,15 +465,39 @@ export function Home() {
               />
             ))}
           </div>
+          {/* Mobile-only scrim so overlaid copy stays readable. */}
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/45 via-black/15 to-transparent xl:hidden" aria-hidden="true" />
+
+          {/* Mobile-only: heading + body overlaid on the image. */}
+          <div className="absolute inset-x-0 top-0 z-10 px-5 pt-16 xl:hidden">
+            <div className="max-w-[85%]">
+              <h1
+                className="hero-enter mt-3 font-serif text-[30px] leading-[1.06] tracking-[-0.01em] text-white drop-shadow-lg sm:text-[36px]"
+                style={{ animationDelay: '438ms' }}
+              >
+                Precision. Efficiency.
+                <br />
+                Your Branded Fleet.
+              </h1>
+              <p
+                className="hero-enter mt-3 max-w-[50ch] text-[14px] leading-relaxed text-white/85 drop-shadow"
+                style={{ animationDelay: '625ms' }}
+              >
+                Factory-direct corporate apparel, caps, umbrellas, and laptop backpacks with Pantone
+                true-colour matching, 24–48h digital mockups, and MOQ-ready bulk pricing.
+              </p>
+            </div>
+          </div>
         </div>
 
-        <div className="mx-auto max-w-[1440px] px-5 py-10 sm:px-8 sm:py-12 xl:absolute xl:inset-0 xl:flex xl:items-center xl:px-12">
-          <div className="w-full max-w-[560px] xl:max-w-[min(46%,540px)]">
+        {/* Desktop (xl): full copy overlaid on the image. */}
+        <div className="hidden xl:flex xl:absolute xl:inset-0 xl:items-center xl:px-12">
+          <div className="w-full max-w-[min(46%,540px)]">
             <p className="hero-enter eyebrow text-sienna" style={{ animationDelay: '250ms' }}>
               Custom B2B Printing &amp; Corporate Merchandise
             </p>
             <h1
-              className="hero-enter mt-4 font-serif text-[36px] leading-[1.06] tracking-[-0.01em] text-gunmetal sm:text-[42px] xl:text-[44px] 2xl:text-[46px]"
+              className="hero-enter mt-4 font-serif text-[44px] leading-[1.06] tracking-[-0.01em] text-gunmetal 2xl:text-[46px]"
               style={{ animationDelay: '438ms' }}
             >
               Precision. Efficiency.
@@ -481,7 +505,7 @@ export function Home() {
               Your Branded Fleet.
             </h1>
             <p
-              className="hero-enter mt-5 max-w-[50ch] text-[15px] leading-relaxed text-gunmetal/75 sm:text-[14.5px]"
+              className="hero-enter mt-5 max-w-[50ch] text-[14.5px] leading-relaxed text-gunmetal/75"
               style={{ animationDelay: '625ms' }}
             >
               Factory-direct corporate apparel, caps, umbrellas, and laptop backpacks with Pantone
@@ -506,7 +530,7 @@ export function Home() {
             </div>
 
             <div className="hero-enter mt-8" style={{ animationDelay: '1000ms' }}>
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+              <div className="grid grid-cols-4 gap-2">
                 {STATS.map((stat, index) => (
                   <div
                     key={stat.label}
@@ -520,13 +544,57 @@ export function Home() {
                     >
                       {STAT_ICONS[index]}
                     </svg>
-                    <p className="mt-2 text-[16px] font-extrabold leading-none tracking-[-0.01em] text-gunmetal sm:text-[17px]">
+                    <p className="mt-2 text-[17px] font-extrabold leading-none tracking-[-0.01em] text-gunmetal">
                       {stat.value}
                     </p>
-                    <p className="mt-1 text-[11px] leading-snug text-muted">{stat.label}</p>
+                    <p className="mt-1 text-[12.5px] leading-snug text-muted">{stat.label}</p>
                   </div>
                 ))}
               </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Mobile-only: buttons + stats below the image. */}
+        <div className="px-5 py-6 xl:hidden">
+          <div className="hero-enter flex flex-wrap items-center gap-3" style={{ animationDelay: '813ms' }}>
+            <button
+              type="button"
+              className={btnPrimary}
+              onClick={() =>
+                document.getElementById('featured')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+              }
+            >
+              Browse Featured Products
+              <span aria-hidden="true">→</span>
+            </button>
+            <button type="button" onClick={() => openCatalogueOverlay()} className={btnSecondary}>
+              Explore 17-Item Catalogue
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+
+          <div className="hero-enter mt-6" style={{ animationDelay: '1000ms' }}>
+            <div className="grid grid-cols-2 gap-2">
+              {STATS.map((stat, index) => (
+                <div
+                  key={stat.label}
+                  className="rounded-xl border border-white/80 bg-white/85 px-3 py-2.5 shadow-[0_8px_20px_-16px_rgba(41,50,65,0.35)] backdrop-blur-[2px]"
+                >
+                  <svg
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    aria-hidden="true"
+                    className="h-4 w-4 text-[#e0a13a]"
+                  >
+                    {STAT_ICONS[index]}
+                  </svg>
+                  <p className="mt-2 text-[16px] font-extrabold leading-none tracking-[-0.01em] text-gunmetal">
+                    {stat.value}
+                  </p>
+                  <p className="mt-1 text-[12.5px] leading-snug text-muted">{stat.label}</p>
+                </div>
+              ))}
             </div>
           </div>
         </div>

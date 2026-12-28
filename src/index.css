@@ -84,9 +84,9 @@
 }
 
 @utility eyebrow {
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 
@@ -154,9 +154,20 @@ button {
   animation: fade-up 0.55s cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
 
-/* Smooth page entry animation used on route changes. */
+/* Smooth page entry animation used on route changes. The page rises up from below while it fades in. */
 .page-enter {
-  animation: fade-up 0.4s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation: page-fade-in 0.5s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+@keyframes page-fade-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* Progress bar on the active hero slideshow thumbnail. */
@@ -218,7 +229,7 @@ button {
 @keyframes hero-enter {
   from {
     opacity: 0;
-    transform: translate3d(48px, 14px, 0);
+    transform: translate3d(0, 14px, 0);
   }
   to {
     opacity: 1;

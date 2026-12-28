@@ -196,10 +196,20 @@ export function ContactUs() {
     }
   };
 
-  const mapSrc =
-    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3528.8977024626765!2d73.85673967946053!3d18.35285197118574!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2c27a4eebf6e1%3A0x9e4f5bba4fc4f2ca!2sAnkita+Chambers%2C+351%2C+Chhatrapati+Shivaji+Maharaj+Rd%2C+Shukrawar+Peth%2C+Pune%2C+Maharashtra+411002%2C+India!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin';
-  const mapFallback =
-    'https://www.google.com/maps?q=18.35285197118574%2C73.85673967946053&z=16&output=embed';
+  const whatsappHref = (() => {
+    const lines = [
+      'Hello Systemagic Printers,',
+      values.name ? `Name: ${values.name}` : '',
+      values.company ? `Company: ${values.company}` : '',
+      values.subject ? `Subject: ${values.subject}` : '',
+      values.message ? `Message: ${values.message}` : '',
+    ].filter(Boolean);
+    return `${COMPANY.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`;
+  })();
+
+  const mapQuery = '2nd Floor, Ankita Chambers, 351, Chhatrapati Shivaji Maharaj Rd, above Hotel Avishkar, Mandai, Shukrawar Peth, Pune, Maharashtra 411002';
+  const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(mapQuery)}&output=embed`;
+  const mapFallback = `https://www.google.com/maps?q=${encodeURIComponent(mapQuery)}&z=16&output=embed`;
 
   return (
     <>
@@ -209,7 +219,7 @@ export function ContactUs() {
           src="/images/hero/page-title-banner.webp"
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-right-bottom sm:object-[center_bottom]"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[center_bottom]"
         />
         <div
           aria-hidden="true"
@@ -364,28 +374,50 @@ export function ContactUs() {
                       This form is for project enquiries, artwork reviews and bulk quote requests.
                     </span>
                   </p>
-                  <button
-                    type="submit"
-                    disabled={status === 'submitting'}
-                    className={cn(
-                      'inline-flex items-center justify-center rounded-full bg-gunmetal px-6 py-3.5 text-[15px] font-semibold uppercase tracking-[0.18em] text-white shadow-[0_8px_22px_rgba(41,50,65,0.25)] transition-all duration-200 hover:bg-yinmn focus:outline-none focus:ring-2 focus:ring-gunmetal/30 active:scale-[0.98]',
-                      status === 'submitting' && 'opacity-80 cursor-wait pointer-events-none',
-                    )}
-                  >
-                    {status === 'submitting' ? (
-                      <span className="flex items-center gap-2">
-                        <span className="h-5 w-5 animate-spin rounded-full border-2 border-white/40 border-t-white" />
-                        Sending…
-                      </span>
-                    ) : (
-                      <>
-                        Send Message
-                        <svg viewBox="0 0 20 20" className="ml-2 h-4.5 w-4.5" fill="none" aria-hidden="true">
-                          <path d="M4.5 10h11M12.7 6.3l3.1 3.1M15.9 11.3l-3.1 3.1" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
-                      </>
-                    )}
-                  </button>
+                  <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                    <button
+                      type="submit"
+                      disabled={status === 'submitting'}
+                      className={cn(
+                        'inline-flex items-center justify-center rounded-full bg-gunmetal px-6 py-3.5 text-[15px] font-semibold uppercase tracking-[0.18em] text-white shadow-[0_8px_22px_rgba(41,50,65,0.25)] transition-all duration-200 hover:bg-yinmn focus:outline-none focus:ring-2 focus:ring-gunmetal/30 active:scale-[0.98]',
+                        status === 'submitting' && 'opacity-80 cursor-wait pointer-events-none',
+                      )}
+                    >
+                      {status === 'submitting' ? (
+                        <span className="flex items-center gap-2">
+                          <span className="h-5 w-5 animate-spin rounded-full border-2 border-white/40 border-t-white" />
+                          Sending…
+                        </span>
+                      ) : (
+                        <>
+                          Send Message
+                          <svg viewBox="0 0 20 20" className="ml-2 h-4.5 w-4.5" fill="none" aria-hidden="true">
+                            <path d="M4.5 10h11M12.7 6.3l3.1 3.1M15.9 11.3l-3.1 3.1" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                          </svg>
+                        </>
+                      )}
+                    </button>
+                    <a
+                      href={whatsappHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 rounded-full border-[1.5px] border-[#25D366] bg-white px-6 py-3.5 text-[15px] font-semibold uppercase tracking-[0.18em] text-gunmetal transition-colors duration-200 hover:bg-[#25D366]/10 focus:outline-none focus:ring-2 focus:ring-[#25D366]/40"
+                    >
+                      <svg viewBox="0 0 24 24" className="h-5 w-5 text-[#25D366]" fill="none" aria-hidden="true">
+                        <path
+                          d="M12 3.2a8.8 8.8 0 0 0-7.5 13.4L3.3 20.7l4.2-1.1A8.8 8.8 0 1 0 12 3.2Z"
+                          stroke="currentColor"
+                          strokeWidth="1.7"
+                          strokeLinejoin="round"
+                        />
+                        <path
+                          d="M8.9 8.2c.2-.4.4-.4.7-.4h.4c.2 0 .4 0 .5.4l.7 1.5c.1.2 0 .4-.1.6l-.5.6c.7 1.4 1.8 2.5 3.2 3.1l.6-.6c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.3.4.5v.4c0 .4-.2.7-.5.9-.4.2-1 .3-1.6.2-2.9-.5-5.2-2.8-5.7-5.7-.1-.6 0-1.1.2-2.1Z"
+                          fill="currentColor"
+                        />
+                      </svg>
+                      Send on WhatsApp
+                    </a>
+                  </div>
                 </form>
 
                 {status === 'idle' && submitError ? (
@@ -439,9 +471,67 @@ export function ContactUs() {
                     label="Visit Us"
                     primary="Pune, Maharashtra"
                     subtext="Come to our Mandai & Shukrawar Peth office for fabric swatches and walk-in quotations."
-                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Ankita Chambers, 351, Chhatrapati Shivaji Maharaj Road, Mandai, Shukrawar Peth, Pune, Maharashtra 411002')}`}
+                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('2nd Floor, Ankita Chambers, 351, Chhatrapati Shivaji Maharaj Rd, above Hotel Avishkar, Mandai, Shukrawar Peth, Pune, Maharashtra 411002')}`}
                     tint="card-a"
                   />
+                </div>
+
+                {/* SOCIAL LINKS */}
+                <div className="rounded-2xl border border-line bg-white p-5 shadow-[0_10px_28px_-18px_rgba(41,50,65,0.14)]">
+                  <p className="text-center text-[13px] font-semibold uppercase tracking-[0.18em] text-gunmetal/65">
+                    Follow us
+                  </p>
+                  <div className="mt-4 grid grid-cols-3 gap-3">
+                    <a
+                      href="https://facebook.com/people/Systemagic-Printer/100068736681873/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Systemagic Printers on Facebook"
+                      className="group flex flex-col items-center gap-2 rounded-2xl border border-[#dbe4ec] bg-mist px-2 py-4 text-gunmetal transition-colors duration-200 hover:border-sienna/40 hover:text-sienna"
+                    >
+                      <span className="grid h-10 w-10 place-items-center rounded-full bg-white text-[#1877F2] ring-1 ring-[#dbe4ec]">
+                        <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" aria-hidden="true">
+                          <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.7" />
+                          <path
+                            d="M13.6 19v-5.6h1.9l.3-2.2h-2.2V9.8c0-.6.2-1.1 1.1-1.1h1.2V6.8c-.4-.1-1-.1-1.6-.1-1.7 0-2.8 1-2.8 2.9v1.6H9.6v2.2h1.9V19h2.1Z"
+                            fill="currentColor"
+                          />
+                        </svg>
+                      </span>
+                      <span className="text-[13.5px] font-semibold">Facebook</span>
+                    </a>
+                    <a
+                      href="https://instagram.com/systemagicprinters/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Systemagic Printers on Instagram"
+                      className="group flex flex-col items-center gap-2 rounded-2xl border border-[#dbe4ec] bg-mist px-2 py-4 text-gunmetal transition-colors duration-200 hover:border-sienna/40 hover:text-sienna"
+                    >
+                      <span className="grid h-10 w-10 place-items-center rounded-full bg-white text-[#E1306C] ring-1 ring-[#dbe4ec]">
+                        <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" aria-hidden="true">
+                          <rect x="3.5" y="3.5" width="17" height="17" rx="5" stroke="currentColor" strokeWidth="1.7" />
+                          <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.7" />
+                          <circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" />
+                        </svg>
+                      </span>
+                      <span className="text-[13.5px] font-semibold">Instagram</span>
+                    </a>
+                    <a
+                      href="https://youtube.com/@SystemagicPrintersPvt.Ltd."
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Systemagic Printers on YouTube"
+                      className="group flex flex-col items-center gap-2 rounded-2xl border border-[#dbe4ec] bg-mist px-2 py-4 text-gunmetal transition-colors duration-200 hover:border-sienna/40 hover:text-sienna"
+                    >
+                      <span className="grid h-10 w-10 place-items-center rounded-full bg-white text-[#FF0000] ring-1 ring-[#dbe4ec]">
+                        <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" aria-hidden="true">
+                          <rect x="2.8" y="5.5" width="18.4" height="13" rx="4" stroke="currentColor" strokeWidth="1.7" />
+                          <path d="M10.2 9.4v5.2l4.4-2.6-4.4-2.6Z" fill="currentColor" />
+                        </svg>
+                      </span>
+                      <span className="text-[13.5px] font-semibold">YouTube</span>
+                    </a>
+                  </div>
                 </div>
               </aside>
             </div>

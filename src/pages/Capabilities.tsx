@@ -54,10 +54,7 @@ function PaperScrap({ className = '' }: { className?: string }) {
       aria-hidden="true"
       className={`absolute rounded-[3px] bg-sand p-4 shadow-[0_12px_26px_-20px_rgba(41,50,65,0.55)] ${className}`}
     >
-      <p className="text-[9px] font-semibold uppercase tracking-[0.18em] text-gunmetal/35">
-        Systemagic · Pune
-      </p>
-      <div className="mt-3 space-y-1.5">
+      <div className="space-y-1.5">
         {lines.map((width, index) => (
           <span key={index} className={`block h-[3px] rounded-full bg-gunmetal/10 ${width}`} />
         ))}
@@ -99,20 +96,20 @@ export function Capabilities() {
             <a
               key={technique.slug}
               href={`#${technique.slug}`}
-              className="whitespace-nowrap text-[11.5px] font-semibold uppercase tracking-[0.1em] text-gunmetal/65 transition-colors hover:text-sienna"
+              className="whitespace-nowrap text-[13px] font-semibold uppercase tracking-[0.08em] text-gunmetal/65 transition-colors hover:text-sienna"
             >
               {technique.name}
             </a>
           ))}
           <a
             href="#production"
-            className="whitespace-nowrap text-[11.5px] font-semibold uppercase tracking-[0.1em] text-gunmetal/65 transition-colors hover:text-sienna"
+            className="whitespace-nowrap text-[13px] font-semibold uppercase tracking-[0.08em] text-gunmetal/65 transition-colors hover:text-sienna"
           >
             Production &amp; QC
           </a>
           <a
             href="#services"
-            className="whitespace-nowrap text-[11.5px] font-semibold uppercase tracking-[0.1em] text-gunmetal/65 transition-colors hover:text-sienna"
+            className="whitespace-nowrap text-[13px] font-semibold uppercase tracking-[0.08em] text-gunmetal/65 transition-colors hover:text-sienna"
           >
             Services
           </a>
@@ -177,7 +174,7 @@ export function Capabilities() {
                             className="h-full w-full object-cover"
                           />
                         </div>
-                        <p className="mt-2 px-0.5 text-[11px] leading-snug text-muted">
+                        <p className="mt-2 px-0.5 text-[12.5px] leading-snug text-muted">
                           {technique.imageNote}
                         </p>
                       </div>
@@ -204,7 +201,7 @@ export function Capabilities() {
 
                     <div className="mt-6 grid max-w-xl gap-6 sm:grid-cols-2">
                       <div>
-                        <h3 className="border-b border-gunmetal/10 pb-2 text-[12px] font-semibold uppercase tracking-[0.16em] text-yinmn">
+                        <h3 className="border-b border-gunmetal/10 pb-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-yinmn">
                           Suitable products
                         </h3>
                         <ul className="mt-3 space-y-1.5 text-[14px] leading-relaxed text-gunmetal/80">
@@ -219,7 +216,7 @@ export function Capabilities() {
                         </ul>
                       </div>
                       <div>
-                        <h3 className="border-b border-gunmetal/10 pb-2 text-[12px] font-semibold uppercase tracking-[0.16em] text-yinmn">
+                        <h3 className="border-b border-gunmetal/10 pb-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-yinmn">
                           Benefits
                         </h3>
                         <ul className="mt-3 space-y-1.5 text-[14px] leading-relaxed text-gunmetal/80">
@@ -236,14 +233,14 @@ export function Capabilities() {
                     </div>
 
                     <div className="mt-6 max-w-xl">
-                      <h3 className="text-[12px] font-semibold uppercase tracking-[0.16em] text-yinmn">
+                      <h3 className="text-[13px] font-semibold uppercase tracking-[0.14em] text-yinmn">
                         Application examples
                       </h3>
                       <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
                         {technique.applications.map((item) => (
                           <span
                             key={item}
-                            className="flex h-9 items-center justify-center rounded-full border border-[#e2d7c5] bg-white/80 px-2.5 text-center text-[12.5px] leading-tight text-gunmetal/75"
+                            className="flex h-9 items-center justify-center rounded-full border border-[#e2d7c5] bg-white/80 px-2.5 text-center text-[13.5px] leading-tight text-gunmetal/75"
                           >
                             {item}
                           </span>
@@ -334,7 +331,7 @@ export function Capabilities() {
               <Reveal key={block.title} delay={index * 60}>
                 <div className="h-full rounded-2xl border border-white/15 bg-white/[0.05] p-5 sm:p-6">
                   <div className="flex items-center gap-3 border-b border-white/15 pb-4">
-                    <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sienna text-[11px] font-extrabold text-white">
+                    <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sienna text-[12.5px] font-extrabold text-white">
                       {`0${index + 1}`}
                     </span>
                     <h3 className="font-serif text-[19px] leading-tight text-white sm:text-[21px]">
@@ -404,11 +401,11 @@ export function Capabilities() {
                     <span className="flex items-center gap-2.5">
                       <span
                         aria-hidden="true"
-                        className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sienna text-[10px] font-extrabold text-white"
+                        className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sienna text-[11.5px] font-extrabold text-white"
                       >
                         {String(index + 1).padStart(2, '0')}
                       </span>
-                      <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted/80">
+                      <span className="text-[12.5px] font-semibold uppercase tracking-[0.12em] text-muted/80">
                         {group.items.length} {group.items.length === 1 ? 'service' : 'services'}
                       </span>
                     </span>
@@ -490,7 +487,7 @@ export function Capabilities() {
                       className="h-full w-full object-cover"
                     />
                   </div>
-                  <p className="mt-2 text-center text-[11px] leading-snug text-muted">
+                  <p className="mt-2 text-center text-[12.5px] leading-snug text-muted">
                     Umbrella · Screen print
                   </p>
                 </div>

@@ -22,7 +22,7 @@ export function PageHero({ eyebrow, title, intro, crumbs, children }: PageHeroPr
         src="/images/hero/page-title-banner.webp"
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-right-bottom sm:object-[center_bottom]"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[center_bottom]"
       />
       <div
         aria-hidden="true"
@@ -32,7 +32,7 @@ export function PageHero({ eyebrow, title, intro, crumbs, children }: PageHeroPr
         {crumbs && crumbs.length > 0 && (
           <nav
             aria-label="Breadcrumb"
-            className="hero-enter mb-5 text-[11.5px] text-muted"
+            className="hero-enter mb-5 text-[13px] text-muted"
             style={{ animationDelay: '0ms' }}
           >
             <ol className="flex flex-wrap items-center gap-1.5">

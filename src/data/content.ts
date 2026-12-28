@@ -760,7 +760,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
   {
     heading: '5. Contact Our Data Desk',
     paragraphs: [
-      'For questions regarding this policy, to request data rectification, or to request deletion of non-accounting records, please contact: Systemagic Printers Pvt. Ltd., 2nd Floor, Ankita Chambers, 351, Chhatrapati Shivaji Maharaj Rd, Mandai, Shukrawar Peth, Pune 411002. Email: smpsales09@gmail.com | Phone: +91-9822121283.',
+      'For questions regarding this policy, to request data rectification, or to request deletion of non-accounting records, please contact: Systemagic Printers Pvt. Ltd., 2nd Floor, Ankita Chambers, 351, Chhatrapati Shivaji Maharaj Rd, above Hotel Avishkar, Mandai, Shukrawar Peth, Pune 411002. Email: smpsales09@gmail.com | Phone: +91-9822121283.',
     ],
   },
 ];
