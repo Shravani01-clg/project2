@@ -3,9 +3,9 @@
 @source "./";
 
 @theme {
-  --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-serif: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-editorial: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Archivo", "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-editorial: "Fraunces", Georgia, "Times New Roman", serif;
 
   --color-yinmn: #3d5a80;
   --color-yinmn-dark: #32496a;
@@ -13,7 +13,7 @@
   --color-cyan: #e0fbfc;
   --color-sienna: #ee6c4d;
   --color-gunmetal: #293241;
-  --color-muted: #5f6b7a;
+  --color-muted: #4c5868;
   --color-line: #e3e8ee;
   --color-cream: #f5f1ea;
   --color-sand: #ece5d8;
@@ -29,10 +29,11 @@
 
   body {
     @apply bg-white font-sans text-gunmetal antialiased;
+    font-weight: 500;
     text-rendering: optimizeLegibility;
   }
 
-  /* Manrope weights: headings ExtraBold, body Regular, navigation Medium, buttons SemiBold. */
+  /* Bold type scale: headings Black, body Medium, navigation SemiBold, buttons Bold. */
   h1,
   h2,
   h3,
@@ -40,16 +41,26 @@
   h5,
   h6 {
     font-weight: 800;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.025em;
+  }
+
+  strong,
+  b {
+    font-weight: 700;
   }
 
   button {
-    font-weight: 600;
+    font-weight: 700;
   }
 
   input,
   select,
   textarea {
+    font-weight: 500;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
     font-weight: 400;
   }
 
@@ -69,6 +80,15 @@
   }
 }
 
+/* Keep display headings heavy even where a lighter utility weight is present. */
+.font-serif {
+  font-weight: 800;
+}
+
+.font-editorial {
+  font-weight: 700;
+}
+
 @utility container-page {
   width: 100%;
   max-width: 1200px;
@@ -85,8 +105,8 @@
 
 @utility eyebrow {
   font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
+  font-weight: 800;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
