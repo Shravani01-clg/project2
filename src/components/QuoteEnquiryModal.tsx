@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
+import { COMPANY } from '../data/content';
 import type { Product } from '../data/products';
 import { cn, formatINR } from '../lib/format';
 import { showToast } from '../lib/toast';
@@ -101,6 +102,23 @@ export function QuoteEnquiryModal({ product, qty, colour, size, method, onClose 
     setSubmitError('');
 
     const quantity = Math.max(1, Math.floor(Number(form.quantity)));
+
+    // Open WhatsApp in a new tab right away, so the browser does not block the popup.
+    const whatsappLines = [
+      'Hello Systemagic Printers, I want a quotation.',
+      `Product: ${product.name}`,
+      `Quantity: ${quantity}`,
+      colour ? `Colour: ${colour}` : '',
+      size ? `Size: ${size}` : '',
+      method ? `Branding: ${method}` : '',
+      `Name: ${form.name.trim()}`,
+      `Email: ${form.email.trim()}`,
+      `Mobile: ${form.phone.trim()}`,
+      `Location: ${form.location.trim()}`,
+      `Message: ${form.message.trim()}`,
+    ].filter(Boolean);
+    const whatsappUrl = `${COMPANY.whatsapp}?text=${encodeURIComponent(whatsappLines.join('\n'))}`;
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
     const payload = {
       company: {
         name: form.name.trim(),
@@ -210,9 +228,41 @@ export function QuoteEnquiryModal({ product, qty, colour, size, method, onClose 
               <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-muted">Reference</p>
               <p className="mt-0.5 font-mono text-[17px] font-semibold text-yinmn">{success.reference}</p>
             </div>
-            <button type="button" onClick={onClose} className={cn(btnPrimary, 'mt-6')}>
-              Continue Browsing
-            </button>
+            <p className="mt-3 text-[14px] leading-relaxed text-muted">
+              WhatsApp should have opened in a new tab with your enquiry. If it did not, use the button below.
+            </p>
+            <div className="mt-5 flex flex-wrap justify-center gap-3">
+              <a
+                href={`${COMPANY.whatsapp}?text=${encodeURIComponent(
+                  [
+                    'Hello Systemagic Printers, I want a quotation.',
+                    `Product: ${product.name}`,
+                    `Quantity: ${form.quantity}`,
+                    `Reference: ${success.reference}`,
+                  ].join('\n'),
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-full border-[1.5px] border-[#25D366] bg-white px-5 py-3 text-[14.5px] font-semibold text-gunmetal transition-colors duration-200 hover:bg-[#25D366]/10"
+              >
+                <svg viewBox="0 0 24 24" className="h-5 w-5 text-[#25D366]" fill="none" aria-hidden="true">
+                  <path
+                    d="M12 3.2a8.8 8.8 0 0 0-7.5 13.4L3.3 20.7l4.2-1.1A8.8 8.8 0 1 0 12 3.2Z"
+                    stroke="currentColor"
+                    strokeWidth="1.7"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M8.9 8.2c.2-.4.4-.4.7-.4h.4c.2 0 .4 0 .5.4l.7 1.5c.1.2 0 .4-.1.6l-.5.6c.7 1.4 1.8 2.5 3.2 3.1l.6-.6c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.3.4.5v.4c0 .4-.2.7-.5.9-.4.2-1 .3-1.6.2-2.9-.5-5.2-2.8-5.7-5.7-.1-.6 0-1.1.2-2.1Z"
+                    fill="currentColor"
+                  />
+                </svg>
+                Open WhatsApp
+              </a>
+              <button type="button" onClick={onClose} className={btnPrimary}>
+                Continue Browsing
+              </button>
+            </div>
           </div>
         ) : (
           <div className="grid gap-6 p-5 sm:p-7 lg:grid-cols-[0.85fr_1.15fr] lg:gap-8">
@@ -239,7 +289,7 @@ export function QuoteEnquiryModal({ product, qty, colour, size, method, onClose 
                 ) : (
                   <p className="font-serif text-[20px] leading-none text-gunmetal">Price on request</p>
                 )}
-                <span className="rounded-full border border-sienna/35 bg-sienna/10 px-2.5 py-1 text-[12.5px] font-semibold uppercase tracking-[0.1em] text-sienna">
+                <span className="rounded-full border border-sienna/35 bg-sienna/10 px-2.5 py-1 text-[13.5px] font-semibold uppercase tracking-[0.08em] text-sienna">
                   {product.verifiedPricing && product.moq != null ? `MOQ ${product.moq} pcs` : 'MOQ on request'}
                 </span>
               </div>

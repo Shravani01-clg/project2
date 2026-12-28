@@ -130,7 +130,7 @@ export function About() {
                     <p className="font-editorial text-[26px] italic leading-none text-gunmetal sm:text-[32px]">
                       Systemagic Printers
                     </p>
-                    <p className="mt-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-gunmetal/55">
+                    <p className="mt-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-gunmetal/55">
                       Pvt. Ltd. · Est. 1999 · Pune
                     </p>
                   </div>
@@ -151,9 +151,6 @@ export function About() {
                   “Every shirt, cap and umbrella we make carries{' '}
                   <span className="italic">someone’s brand — we print it like it is our own.</span>”
                 </blockquote>
-                <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.2em] text-gunmetal/55">
-                  Systemagic Printers · Mandai Works, Pune
-                </p>
               </div>
             </Reveal>
             <Reveal delay={100}>
@@ -182,9 +179,6 @@ export function About() {
               A brand is more than a logo on a shirt. It is the hoodie your team reaches for on a Monday, the
               umbrella a client keeps for years, and the cap that introduces you before you say a word. We
               print those things every day — and we take that job seriously.
-            </p>
-            <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.2em] text-gunmetal/55">
-              Systemagic Printers Pvt. Ltd. · Est. 1999 · Pune, Maharashtra
             </p>
           </Reveal>
 
@@ -241,7 +235,7 @@ export function About() {
                   <h3 className="mt-4 font-editorial text-[20px] font-medium leading-snug text-gunmetal transition-colors duration-300 group-hover:text-sienna">
                     {cert.title}
                   </h3>
-                  <p className="mt-1 text-[12px] leading-[1.7] text-gunmetal/65">{cert.detail}</p>
+                  <p className="mt-1 text-[13px] leading-[1.7] text-gunmetal/65">{cert.detail}</p>
                 </a>
               </Reveal>
             ))}
@@ -258,7 +252,7 @@ export function About() {
                 <p className="font-editorial text-[28px] leading-none text-gunmetal sm:text-[34px]">
                   {stat.value}
                 </p>
-                <p className="mt-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-gunmetal/55">
+                <p className="mt-2 text-[13px] font-semibold uppercase tracking-[0.12em] text-gunmetal/55">
                   {stat.label}
                 </p>
               </div>

@@ -32,7 +32,7 @@ export function PageHero({ eyebrow, title, intro, crumbs, children }: PageHeroPr
         {crumbs && crumbs.length > 0 && (
           <nav
             aria-label="Breadcrumb"
-            className="hero-enter mb-5 text-[11.5px] text-muted"
+            className="hero-enter mb-5 text-[13px] text-muted"
             style={{ animationDelay: '0ms' }}
           >
             <ol className="flex flex-wrap items-center gap-1.5">

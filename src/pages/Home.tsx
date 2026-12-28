@@ -547,7 +547,7 @@ export function Home() {
                     <p className="mt-2 text-[17px] font-extrabold leading-none tracking-[-0.01em] text-gunmetal">
                       {stat.value}
                     </p>
-                    <p className="mt-1 text-[11px] leading-snug text-muted">{stat.label}</p>
+                    <p className="mt-1 text-[12.5px] leading-snug text-muted">{stat.label}</p>
                   </div>
                 ))}
               </div>
@@ -592,7 +592,7 @@ export function Home() {
                   <p className="mt-2 text-[16px] font-extrabold leading-none tracking-[-0.01em] text-gunmetal">
                     {stat.value}
                   </p>
-                  <p className="mt-1 text-[11px] leading-snug text-muted">{stat.label}</p>
+                  <p className="mt-1 text-[12.5px] leading-snug text-muted">{stat.label}</p>
                 </div>
               ))}
             </div>

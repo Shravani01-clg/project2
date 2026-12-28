@@ -17,7 +17,7 @@ function ContentPage({ item, number, className }: { item: GalleryItem; number: n
   return (
     <div className={cn('flex flex-col justify-between bg-cream p-6 sm:p-8 lg:p-10', className)}>
       <div className="flex items-center justify-between gap-3">
-        <span className="inline-flex items-center gap-2 text-[12px] font-semibold tracking-[0.18em] text-yinmn uppercase">
+        <span className="inline-flex items-center gap-2 text-[13px] font-semibold tracking-[0.16em] text-yinmn uppercase">
           <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-sienna" />
           {item.category}
         </span>
@@ -30,7 +30,6 @@ function ContentPage({ item, number, className }: { item: GalleryItem; number: n
         <p className="mt-3 text-[14.5px] leading-relaxed text-muted sm:text-[15px]">{item.description}</p>
       </div>
 
-      <p className="pt-6 text-[11px] font-semibold tracking-[0.2em] text-gunmetal/40 uppercase">Systemagic Printers · Pune</p>
     </div>
   );
 }
