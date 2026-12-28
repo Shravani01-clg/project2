@@ -442,6 +442,69 @@ export function ContactUs() {
                     tint="card-a"
                   />
                 </div>
+
+                {/* SOCIAL LINKS */}
+                <div className="rounded-2xl border border-line bg-white p-5 shadow-[0_10px_28px_-18px_rgba(41,50,65,0.14)]">
+                  <p className="text-center text-[13px] font-semibold uppercase tracking-[0.18em] text-gunmetal/65">
+                    Follow us
+                  </p>
+                  <div className="mt-4 grid grid-cols-3 gap-3">
+                    <a
+                      href={COMPANY.whatsapp}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Chat with Systemagic Printers on WhatsApp"
+                      className="group flex flex-col items-center gap-2 rounded-2xl border border-[#dbe4ec] bg-mist px-2 py-4 text-gunmetal transition-colors duration-200 hover:border-sienna/40 hover:text-sienna"
+                    >
+                      <span className="grid h-10 w-10 place-items-center rounded-full bg-white text-[#25D366] ring-1 ring-[#dbe4ec]">
+                        <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" aria-hidden="true">
+                          <path
+                            d="M12 3.2a8.8 8.8 0 0 0-7.5 13.4L3.3 20.7l4.2-1.1A8.8 8.8 0 1 0 12 3.2Z"
+                            stroke="currentColor"
+                            strokeWidth="1.7"
+                            strokeLinejoin="round"
+                          />
+                          <path
+                            d="M8.9 8.2c.2-.4.4-.4.7-.4h.4c.2 0 .4 0 .5.4l.7 1.5c.1.2 0 .4-.1.6l-.5.6c.7 1.4 1.8 2.5 3.2 3.1l.6-.6c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.3.4.5v.4c0 .4-.2.7-.5.9-.4.2-1 .3-1.6.2-2.9-.5-5.2-2.8-5.7-5.7-.1-.6 0-1.1.2-2.1Z"
+                            fill="currentColor"
+                          />
+                        </svg>
+                      </span>
+                      <span className="text-[13.5px] font-semibold">WhatsApp</span>
+                    </a>
+                    <a
+                      href="https://instagram.com/systemagicprinters/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Systemagic Printers on Instagram"
+                      className="group flex flex-col items-center gap-2 rounded-2xl border border-[#dbe4ec] bg-mist px-2 py-4 text-gunmetal transition-colors duration-200 hover:border-sienna/40 hover:text-sienna"
+                    >
+                      <span className="grid h-10 w-10 place-items-center rounded-full bg-white text-[#E1306C] ring-1 ring-[#dbe4ec]">
+                        <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" aria-hidden="true">
+                          <rect x="3.5" y="3.5" width="17" height="17" rx="5" stroke="currentColor" strokeWidth="1.7" />
+                          <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.7" />
+                          <circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" />
+                        </svg>
+                      </span>
+                      <span className="text-[13.5px] font-semibold">Instagram</span>
+                    </a>
+                    <a
+                      href="https://youtube.com/@SystemagicPrintersPvt.Ltd."
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Systemagic Printers on YouTube"
+                      className="group flex flex-col items-center gap-2 rounded-2xl border border-[#dbe4ec] bg-mist px-2 py-4 text-gunmetal transition-colors duration-200 hover:border-sienna/40 hover:text-sienna"
+                    >
+                      <span className="grid h-10 w-10 place-items-center rounded-full bg-white text-[#FF0000] ring-1 ring-[#dbe4ec]">
+                        <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" aria-hidden="true">
+                          <rect x="2.8" y="5.5" width="18.4" height="13" rx="4" stroke="currentColor" strokeWidth="1.7" />
+                          <path d="M10.2 9.4v5.2l4.4-2.6-4.4-2.6Z" fill="currentColor" />
+                        </svg>
+                      </span>
+                      <span className="text-[13.5px] font-semibold">YouTube</span>
+                    </a>
+                  </div>
+                </div>
               </aside>
             </div>
           </Reveal>
