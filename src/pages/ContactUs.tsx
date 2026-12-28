@@ -196,6 +196,17 @@ export function ContactUs() {
     }
   };
 
+  const whatsappHref = (() => {
+    const lines = [
+      'Hello Systemagic Printers,',
+      values.name ? `Name: ${values.name}` : '',
+      values.company ? `Company: ${values.company}` : '',
+      values.subject ? `Subject: ${values.subject}` : '',
+      values.message ? `Message: ${values.message}` : '',
+    ].filter(Boolean);
+    return `${COMPANY.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`;
+  })();
+
   const mapQuery = '2nd Floor, Ankita Chambers, 351, Chhatrapati Shivaji Maharaj Rd, above Hotel Avishkar, Mandai, Shukrawar Peth, Pune, Maharashtra 411002';
   const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(mapQuery)}&output=embed`;
   const mapFallback = `https://www.google.com/maps?q=${encodeURIComponent(mapQuery)}&z=16&output=embed`;
@@ -363,28 +374,50 @@ export function ContactUs() {
                       This form is for project enquiries, artwork reviews and bulk quote requests.
                     </span>
                   </p>
-                  <button
-                    type="submit"
-                    disabled={status === 'submitting'}
-                    className={cn(
-                      'inline-flex items-center justify-center rounded-full bg-gunmetal px-6 py-3.5 text-[15px] font-semibold uppercase tracking-[0.18em] text-white shadow-[0_8px_22px_rgba(41,50,65,0.25)] transition-all duration-200 hover:bg-yinmn focus:outline-none focus:ring-2 focus:ring-gunmetal/30 active:scale-[0.98]',
-                      status === 'submitting' && 'opacity-80 cursor-wait pointer-events-none',
-                    )}
-                  >
-                    {status === 'submitting' ? (
-                      <span className="flex items-center gap-2">
-                        <span className="h-5 w-5 animate-spin rounded-full border-2 border-white/40 border-t-white" />
-                        Sending…
-                      </span>
-                    ) : (
-                      <>
-                        Send Message
-                        <svg viewBox="0 0 20 20" className="ml-2 h-4.5 w-4.5" fill="none" aria-hidden="true">
-                          <path d="M4.5 10h11M12.7 6.3l3.1 3.1M15.9 11.3l-3.1 3.1" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
-                      </>
-                    )}
-                  </button>
+                  <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                    <button
+                      type="submit"
+                      disabled={status === 'submitting'}
+                      className={cn(
+                        'inline-flex items-center justify-center rounded-full bg-gunmetal px-6 py-3.5 text-[15px] font-semibold uppercase tracking-[0.18em] text-white shadow-[0_8px_22px_rgba(41,50,65,0.25)] transition-all duration-200 hover:bg-yinmn focus:outline-none focus:ring-2 focus:ring-gunmetal/30 active:scale-[0.98]',
+                        status === 'submitting' && 'opacity-80 cursor-wait pointer-events-none',
+                      )}
+                    >
+                      {status === 'submitting' ? (
+                        <span className="flex items-center gap-2">
+                          <span className="h-5 w-5 animate-spin rounded-full border-2 border-white/40 border-t-white" />
+                          Sending…
+                        </span>
+                      ) : (
+                        <>
+                          Send Message
+                          <svg viewBox="0 0 20 20" className="ml-2 h-4.5 w-4.5" fill="none" aria-hidden="true">
+                            <path d="M4.5 10h11M12.7 6.3l3.1 3.1M15.9 11.3l-3.1 3.1" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                          </svg>
+                        </>
+                      )}
+                    </button>
+                    <a
+                      href={whatsappHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 rounded-full border-[1.5px] border-[#25D366] bg-white px-6 py-3.5 text-[15px] font-semibold uppercase tracking-[0.18em] text-gunmetal transition-colors duration-200 hover:bg-[#25D366]/10 focus:outline-none focus:ring-2 focus:ring-[#25D366]/40"
+                    >
+                      <svg viewBox="0 0 24 24" className="h-5 w-5 text-[#25D366]" fill="none" aria-hidden="true">
+                        <path
+                          d="M12 3.2a8.8 8.8 0 0 0-7.5 13.4L3.3 20.7l4.2-1.1A8.8 8.8 0 1 0 12 3.2Z"
+                          stroke="currentColor"
+                          strokeWidth="1.7"
+                          strokeLinejoin="round"
+                        />
+                        <path
+                          d="M8.9 8.2c.2-.4.4-.4.7-.4h.4c.2 0 .4 0 .5.4l.7 1.5c.1.2 0 .4-.1.6l-.5.6c.7 1.4 1.8 2.5 3.2 3.1l.6-.6c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.3.4.5v.4c0 .4-.2.7-.5.9-.4.2-1 .3-1.6.2-2.9-.5-5.2-2.8-5.7-5.7-.1-.6 0-1.1.2-2.1Z"
+                          fill="currentColor"
+                        />
+                      </svg>
+                      Send on WhatsApp
+                    </a>
+                  </div>
                 </form>
 
                 {status === 'idle' && submitError ? (
@@ -450,27 +483,22 @@ export function ContactUs() {
                   </p>
                   <div className="mt-4 grid grid-cols-3 gap-3">
                     <a
-                      href={COMPANY.whatsapp}
+                      href="https://facebook.com/people/Systemagic-Printer/100068736681873/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label="Chat with Systemagic Printers on WhatsApp"
+                      aria-label="Systemagic Printers on Facebook"
                       className="group flex flex-col items-center gap-2 rounded-2xl border border-[#dbe4ec] bg-mist px-2 py-4 text-gunmetal transition-colors duration-200 hover:border-sienna/40 hover:text-sienna"
                     >
-                      <span className="grid h-10 w-10 place-items-center rounded-full bg-white text-[#25D366] ring-1 ring-[#dbe4ec]">
+                      <span className="grid h-10 w-10 place-items-center rounded-full bg-white text-[#1877F2] ring-1 ring-[#dbe4ec]">
                         <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" aria-hidden="true">
+                          <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.7" />
                           <path
-                            d="M12 3.2a8.8 8.8 0 0 0-7.5 13.4L3.3 20.7l4.2-1.1A8.8 8.8 0 1 0 12 3.2Z"
-                            stroke="currentColor"
-                            strokeWidth="1.7"
-                            strokeLinejoin="round"
-                          />
-                          <path
-                            d="M8.9 8.2c.2-.4.4-.4.7-.4h.4c.2 0 .4 0 .5.4l.7 1.5c.1.2 0 .4-.1.6l-.5.6c.7 1.4 1.8 2.5 3.2 3.1l.6-.6c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.3.4.5v.4c0 .4-.2.7-.5.9-.4.2-1 .3-1.6.2-2.9-.5-5.2-2.8-5.7-5.7-.1-.6 0-1.1.2-2.1Z"
+                            d="M13.6 19v-5.6h1.9l.3-2.2h-2.2V9.8c0-.6.2-1.1 1.1-1.1h1.2V6.8c-.4-.1-1-.1-1.6-.1-1.7 0-2.8 1-2.8 2.9v1.6H9.6v2.2h1.9V19h2.1Z"
                             fill="currentColor"
                           />
                         </svg>
                       </span>
-                      <span className="text-[13.5px] font-semibold">WhatsApp</span>
+                      <span className="text-[13.5px] font-semibold">Facebook</span>
                     </a>
                     <a
                       href="https://instagram.com/systemagicprinters/"

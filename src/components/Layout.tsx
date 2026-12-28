@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { Toaster } from '../lib/toast';
+import { ChatWidget } from './ChatWidget';
 import { Footer } from './Footer';
 import { Header } from './Header';
 
@@ -88,6 +89,7 @@ export function Layout() {
       <Footer />
       <Toaster />
       <BackButton />
+      <ChatWidget />
     </div>
   );
 }

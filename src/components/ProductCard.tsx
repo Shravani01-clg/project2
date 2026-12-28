@@ -1,11 +1,14 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { Product } from '../data/products';
 import { useQuoteBag } from '../lib/bag';
 import { formatINR } from '../lib/format';
 import { showToast } from '../lib/toast';
+import { QuoteEnquiryModal } from './QuoteEnquiryModal';
 
 export function ProductCard({ product }: { product: Product }) {
   const { addItem } = useQuoteBag();
+  const [enquiryOpen, setEnquiryOpen] = useState(false);
   const hasPublishedPrice = product.verifiedPricing && product.price != null && product.moq != null;
 
   const handleAddMoq = () => {
@@ -69,17 +72,26 @@ export function ProductCard({ product }: { product: Product }) {
                     Price on request
                   </span>
                 </div>
-                <Link
-                  to={`/quote?product=${product.slug}`}
+                <button
+                  type="button"
+                  onClick={() => setEnquiryOpen(true)}
                   className="inline-flex items-center gap-1 rounded-full border-[1.5px] border-gunmetal/60 px-3.5 py-2 text-[15px] font-semibold text-gunmetal transition-colors duration-200 hover:bg-gunmetal hover:text-white sm:px-4 sm:text-[15px]"
                 >
                   Request Quote
-                </Link>
+                </button>
               </div>
             )}
           </div>
         </div>
       </div>
+
+      {enquiryOpen && (
+        <QuoteEnquiryModal
+          product={product}
+          qty={product.moq ?? 50}
+          onClose={() => setEnquiryOpen(false)}
+        />
+      )}
     </article>
   );
 }

@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { Accordion } from '../components/Accordion';
 import { ProductCard } from '../components/ProductCard';
+import { QuoteEnquiryModal } from '../components/QuoteEnquiryModal';
 import { Reveal } from '../components/Reveal';
 import { FAQS } from '../data/content';
 import { PRODUCTS, getProduct, type CategoryId } from '../data/products';
@@ -39,7 +40,6 @@ const FIELD_LABEL = 'text-[14.5px] font-semibold uppercase tracking-[0.16em] tex
 
 export function ProductDetail() {
   const { slug } = useParams<{ slug: string }>();
-  const navigate = useNavigate();
   const product = getProduct(slug ?? '');
 
   usePageMeta(
@@ -58,6 +58,7 @@ export function ProductDetail() {
   const [tab, setTab] = useState<DetailTab>('description');
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [zoomed, setZoomed] = useState(false);
+  const [enquiryOpen, setEnquiryOpen] = useState(false);
 
   // Reset selections when the product changes (for example via a related product link).
   const productSlug = product?.slug;
@@ -71,6 +72,7 @@ export function ProductDetail() {
     setTab('description');
     setLightboxOpen(false);
     setZoomed(false);
+    setEnquiryOpen(false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [productSlug]);
 
@@ -122,9 +124,9 @@ export function ProductDetail() {
     showToast(`Added ${finalQty} × ${product.name} to your Quote Bag.`);
   };
 
-  const goToQuote = () => {
-    const finalQty = clampQty(qty);
-    navigate(`/quote?product=${encodeURIComponent(product.slug)}&qty=${finalQty}`);
+  const openEnquiry = () => {
+    setQty((value) => clampQty(Number(value)));
+    setEnquiryOpen(true);
   };
 
   const handleFiles = (files: FileList | null) => {
@@ -620,7 +622,7 @@ export function ProductDetail() {
                     </button>
                     <button
                       type="button"
-                      onClick={goToQuote}
+                      onClick={openEnquiry}
                       className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-gunmetal px-5 py-3.5 text-[14.5px] font-semibold uppercase tracking-[0.14em] text-white transition-colors duration-200 hover:bg-yinmn"
                     >
                       Request Custom Quote
@@ -629,7 +631,7 @@ export function ProductDetail() {
                 ) : (
                   <button
                     type="button"
-                    onClick={goToQuote}
+                    onClick={openEnquiry}
                     className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-gunmetal px-5 py-3.5 text-[14.5px] font-semibold uppercase tracking-[0.14em] text-white transition-colors duration-200 hover:bg-[#1d2836]"
                   >
                     Request Custom Quote
@@ -901,7 +903,7 @@ export function ProductDetail() {
           ) : (
             <button
               type="button"
-              onClick={goToQuote}
+              onClick={openEnquiry}
               className="inline-flex max-w-[220px] flex-1 items-center justify-center rounded-full bg-gunmetal px-4 py-3 text-[15px] font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-yinmn"
             >
               Request Custom Quote
@@ -909,6 +911,18 @@ export function ProductDetail() {
           )}
         </div>
       </div>
+
+      {/* ---------- QUICK ENQUIRY POPUP ---------- */}
+      {enquiryOpen && (
+        <QuoteEnquiryModal
+          product={product}
+          qty={clampQty(Number(qty))}
+          colour={product.colours.length > 0 ? colour : undefined}
+          size={product.sizes.length > 0 ? size : undefined}
+          method={method || undefined}
+          onClose={() => setEnquiryOpen(false)}
+        />
+      )}
 
       {/* ---------- LIGHTBOX ---------- */}
       {lightboxOpen && (
