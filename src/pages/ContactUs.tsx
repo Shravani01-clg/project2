@@ -16,7 +16,7 @@ const FORM_SPECS: Array<{ label: string; name: string; type: string; placeholder
 
 type FeedbackState = { type: 'success'; title: string } | { type: 'error'; title: string };
 
-const MESSAGE_SENT: FeedbackState = { type: 'success', title: 'Message sent' };
+const MESSAGE_SENT: FeedbackState = { type: 'success', title: 'Email ready to send' };
 const MESSAGE_ERROR: FeedbackState = { type: 'error', title: 'Could not send message' };
 
 function isFieldFocused(): boolean {
@@ -187,7 +187,8 @@ export function ContactUs() {
     setStatus('submitting');
     setSubmitError('');
     try {
-      await new Promise((resolve) => setTimeout(resolve, 600));
+      window.location.href = emailHref;
+      await new Promise((resolve) => setTimeout(resolve, 300));
       setStatus('success');
       setSubmittedAt(Date.now());
     } catch {
@@ -205,6 +206,19 @@ export function ContactUs() {
       values.message ? `Message: ${values.message}` : '',
     ].filter(Boolean);
     return `${COMPANY.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`;
+  })();
+
+  const emailHref = (() => {
+    const subject = values.subject.trim() || 'Website enquiry';
+    const lines = [
+      'Hello Systemagic Printers,',
+      values.name ? `Name: ${values.name}` : '',
+      values.company ? `Company: ${values.company}` : '',
+      values.email ? `Email: ${values.email}` : '',
+      values.phone ? `Phone: ${values.phone}` : '',
+      values.message ? `Message: ${values.message}` : '',
+    ].filter(Boolean);
+    return `mailto:${COMPANY.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
   })();
 
   const mapQuery = '2nd Floor, Ankita Chambers, 351, Chhatrapati Shivaji Maharaj Rd, above Hotel Avishkar, Mandai, Shukrawar Peth, Pune, Maharashtra 411002';
@@ -390,7 +404,7 @@ export function ContactUs() {
                         </span>
                       ) : (
                         <>
-                          Send Message
+                          Send Email
                           <svg viewBox="0 0 20 20" className="ml-2 h-4.5 w-4.5" fill="none" aria-hidden="true">
                             <path d="M4.5 10h11M12.7 6.3l3.1 3.1M15.9 11.3l-3.1 3.1" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                           </svg>
@@ -431,7 +445,7 @@ export function ContactUs() {
                       <div className="min-w-0">
                         <p className="text-[15px] font-semibold text-gunmetal">{MESSAGE_SENT.title}</p>
                         <p className="mt-1.5 text-[14px] leading-relaxed text-muted">
-                          Thanks for reaching out. Our Pune sales desk will review your request and reply within 2 to 4 business hours.
+                          Your email app should open with your message ready to send to {COMPANY.email}. If it did not open, email us directly at {COMPANY.email}.
                         </p>
                         <div className="mt-3 flex flex-wrap gap-2">
                           <span className="rounded-full border border-yinmn/20 bg-white/60 px-3.5 py-1.5 text-[13px] font-medium text-yinmn ring-1 ring-yinmn/15">
