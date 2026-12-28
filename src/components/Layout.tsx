@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { Toaster } from '../lib/toast';
 import { FloatingContact } from './FloatingContact';
@@ -47,6 +47,34 @@ function ScrollManager() {
   return null;
 }
 
+/** Thin reading-progress bar pinned to the very top of the viewport. */
+function ScrollProgress() {
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    const update = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0);
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, []);
+
+  return (
+    <div aria-hidden="true" className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[3px]">
+      <div
+        className="h-full origin-left bg-[linear-gradient(90deg,#293241,#3d5a80,#ee6c4d)] transition-transform duration-150 ease-out"
+        style={{ transform: `scaleX(${progress})` }}
+      />
+    </div>
+  );
+}
+
 /** Floating back button shown on every page except the home page. */
 function BackButton() {
   const navigate = useNavigate();
@@ -80,6 +108,7 @@ export function Layout() {
         Skip to content
       </a>
       <ScrollManager />
+      <ScrollProgress />
       <Header />
       <main id="main" className="flex flex-1 flex-col">
         <div key={location.pathname} className="page-enter">

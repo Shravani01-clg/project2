@@ -51,7 +51,7 @@ function PhotoPage({
         alt={item.title}
         loading={loading}
         decoding="async"
-        className="absolute inset-0 h-full w-full object-cover"
+        className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out hover:scale-[1.04]"
       />
     </div>
   );

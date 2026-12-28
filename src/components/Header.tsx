@@ -115,7 +115,8 @@ export function Header() {
   return (
     <>
       {/* Main navigation */}
-      <header ref={headerRef} className="sticky top-0 z-50 border-b border-line bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/90">
+      <header ref={headerRef} className="sticky top-0 z-50 border-b border-line bg-white/95 shadow-[0_6px_24px_-20px_rgba(41,50,65,0.5)] backdrop-blur supports-[backdrop-filter]:bg-white/90">
+        <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-[linear-gradient(90deg,#293241_0%,#3d5a80_35%,#ee6c4d_70%,#98c1d9_100%)]" />
         {/* Row 1: logo + name (left), search (middle), actions (right) */}
         <div className="relative flex h-[68px] items-center gap-3 px-4 sm:px-6 lg:h-[86px] lg:px-8">
           {/* Left: logo with the company name next to it */}
@@ -139,7 +140,7 @@ export function Header() {
               className="hidden flex-col items-start leading-none sm:flex"
               aria-label={`${COMPANY.name} — home`}
             >
-              <span className="font-sans text-[14px] font-bold tracking-[0.12em] text-gunmetal transition-colors hover:text-sienna sm:text-[16px] sm:tracking-[0.14em] lg:text-[19px] lg:tracking-[0.16em]">
+              <span className="font-serif text-[14px] font-extrabold tracking-[0.1em] text-gunmetal transition-colors hover:text-sienna sm:text-[16px] sm:tracking-[0.12em] lg:text-[19px] lg:tracking-[0.14em]">
                 SYSTEMAGIC PRINTERS
               </span>
               <span className="mt-1 text-[9px] font-medium tracking-[0.18em] text-gunmetal/55 sm:text-[12px] sm:tracking-[0.2em] lg:text-[13px]">
@@ -219,7 +220,7 @@ export function Header() {
             <Link
               to="/quote-bag"
               aria-label={`Quote Bag, ${count} unit${count === 1 ? '' : 's'}`}
-              className="group relative inline-flex items-center gap-2 rounded-full border border-line bg-white py-1.5 pl-2 pr-2 text-[14px] font-medium text-gunmetal transition-colors duration-200 hover:border-sienna hover:text-sienna sm:pl-3 sm:pr-3.5"
+              className="group relative inline-flex items-center gap-2 rounded-full border border-line bg-white py-1.5 pl-2 pr-2 text-[14px] font-semibold text-gunmetal shadow-[0_6px_16px_-12px_rgba(41,50,65,0.5)] transition-all duration-200 hover:-translate-y-0.5 hover:border-sienna hover:text-sienna sm:pl-3 sm:pr-3.5"
             >
               <span className="relative grid h-8 w-8 place-items-center">
                 <BagIcon className="h-[18px] w-[18px] text-gunmetal transition-colors group-hover:text-sienna" />
@@ -267,7 +268,7 @@ export function Header() {
 
         {/* Desktop nav row (centred links) */}
         <div className="hidden border-t border-line/80 lg:block">
-          <nav aria-label="Primary" className="container-page flex h-[46px] items-center justify-center gap-8 text-[15px] font-medium">
+          <nav aria-label="Primary" className="container-page flex h-[46px] items-center justify-center gap-8 text-[15px] font-semibold">
             <Link to={NAV_LINKS[0].to} className={navLinkClass(isActive(NAV_LINKS[0].to))}>
               {NAV_LINKS[0].label}
               <span
@@ -370,13 +371,13 @@ export function Header() {
             <div className="mt-5 grid grid-cols-2 gap-3 pb-2">
               <Link
                 to="/quote"
-                className="rounded-full bg-gunmetal px-4 py-3 text-center text-[14.5px] font-semibold text-white transition-colors hover:bg-yinmn"
+                className="rounded-full bg-[linear-gradient(135deg,#293241,#3d5a80)] px-4 py-3 text-center text-[14.5px] font-bold text-white shadow-[0_10px_22px_-12px_rgba(41,50,65,0.8)] transition-all hover:-translate-y-0.5"
               >
                 Request Final Quote
               </Link>
               <a
                 href={`tel:${COMPANY.phoneMandaiRaw}`}
-                className="rounded-full border-[1.5px] border-gunmetal/60 px-4 py-3 text-center text-[14.5px] font-semibold text-gunmetal transition-colors hover:bg-gunmetal hover:text-white"
+                className="rounded-full border-[1.5px] border-gunmetal/60 px-4 py-3 text-center text-[14.5px] font-bold text-gunmetal transition-all hover:-translate-y-0.5 hover:bg-gunmetal hover:text-white"
               >
                 Call {COMPANY.phoneMandai}
               </a>

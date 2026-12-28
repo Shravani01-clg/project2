@@ -49,7 +49,7 @@ export function Clients() {
             {CLIENTS.map((client) => (
               <div
                 key={client.name}
-                className="flex h-[84px] items-center justify-center rounded-md border border-line bg-white px-4 transition-colors hover:border-powder"
+                className="hover-lift flex h-[84px] items-center justify-center rounded-xl border border-line bg-white px-4 hover:border-powder"
               >
                 <img
                   src={client.logo}
@@ -80,7 +80,7 @@ export function Clients() {
           <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {TESTIMONIALS.map((testimonial, index) => (
               <Reveal key={`${testimonial.role}-${index}`} delay={(index % 3) * 60} className="h-full">
-                <figure className="flex h-full flex-col rounded-lg border border-line bg-white p-5 sm:p-6">
+                <figure className="hover-lift flex h-full flex-col rounded-xl border border-line bg-white p-5 shadow-[0_8px_24px_-18px_rgba(41,50,65,0.4)] hover:border-sienna/30 sm:p-6">
                   <div className="flex items-center justify-between gap-3">
                     <span className="text-[14px] tracking-[0.08em] text-sienna" aria-label="5 out of 5 stars">
                       ★★★★★
@@ -132,7 +132,7 @@ export function Clients() {
           <div className="mt-8 grid gap-5 md:grid-cols-3">
             {PROJECTS.map((project, index) => (
               <Reveal key={project.title} delay={index * 60} className="h-full">
-                <article className="flex h-full flex-col rounded-lg border border-line p-5 sm:p-6">
+                <article className="hover-lift flex h-full flex-col rounded-xl border border-line bg-white p-5 hover:border-sienna/35 sm:p-6">
                   <p className="text-[15px] font-semibold uppercase tracking-[0.14em] text-yinmn">{project.client}</p>
                   <h3 className="mt-2 font-serif text-[20px] leading-snug text-gunmetal">{project.title}</h3>
                   <p className="mt-2 text-[14px] leading-relaxed text-muted">{project.summary}</p>

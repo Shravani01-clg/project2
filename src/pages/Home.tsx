@@ -426,6 +426,7 @@ export function Home() {
       >
         {/* Below xl the scene sits on top; from xl it fills the hero behind the copy. */}
         <div className="relative aspect-[4/3] w-full overflow-hidden sm:aspect-[1600/693] xl:absolute xl:inset-0 xl:aspect-auto xl:h-full">
+          <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] hidden h-1.5 bg-[linear-gradient(90deg,#ee6c4d,#98c1d9,#3d5a80)] xl:block" />
           <div
             role="img"
             aria-label="Systemagic branded t-shirt, cap, hoodie and umbrella in a warm display scene"
@@ -493,7 +494,11 @@ export function Home() {
         {/* Desktop (xl): full copy overlaid on the image. */}
         <div className="hidden xl:flex xl:absolute xl:inset-0 xl:items-center xl:px-12">
           <div className="w-full max-w-[min(46%,540px)]">
-            <p className="hero-enter eyebrow text-sienna" style={{ animationDelay: '250ms' }}>
+            <p
+              className="hero-enter eyebrow inline-flex items-center gap-2 rounded-full border border-sienna/30 bg-white/70 px-3.5 py-1.5 text-sienna shadow-[0_8px_20px_-14px_rgba(41,50,65,0.5)] backdrop-blur"
+              style={{ animationDelay: '250ms' }}
+            >
+              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-sienna" />
               Custom B2B Printing &amp; Corporate Merchandise
             </p>
             <h1
@@ -534,7 +539,7 @@ export function Home() {
                 {STATS.map((stat, index) => (
                   <div
                     key={stat.label}
-                    className="rounded-xl border border-white/80 bg-white/85 px-3 py-2.5 shadow-[0_8px_20px_-16px_rgba(41,50,65,0.35)] backdrop-blur-[2px]"
+                    className="hover-lift rounded-xl border border-white/80 bg-white/85 px-3 py-2.5 shadow-[0_8px_20px_-16px_rgba(41,50,65,0.35)] backdrop-blur-[2px] hover:border-sienna/40 hover:bg-white"
                   >
                     <svg
                       viewBox="0 0 20 20"
@@ -603,7 +608,7 @@ export function Home() {
       {/* ---------- OUR WORK (moved below the hero for now) ---------- */}
       <section className="border-b border-line bg-white">
         <div className="container-page py-10 sm:py-12 lg:py-14">
-          <div className="overflow-hidden rounded-2xl border border-line">
+          <div className="overflow-hidden rounded-2xl border border-line shadow-[0_20px_50px_-28px_rgba(41,50,65,0.5)] ring-1 ring-gunmetal/5">
             <HeroSlideshow />
           </div>
         </div>
@@ -613,7 +618,14 @@ export function Home() {
       <section id="featured" className="scroll-mt-24 bg-white">
         <div className="container-page py-14 sm:py-16 lg:py-20">
           <Reveal className="text-center">
-            <h2 className="font-serif text-[26px] tracking-[0.05em] text-gunmetal sm:text-[32px]">FEATURED PRODUCTS</h2>
+            <p className="eyebrow inline-flex items-center gap-2 rounded-full border border-sienna/25 bg-sienna/10 px-3.5 py-1.5 text-sienna">
+              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-sienna" />
+              Best sellers
+            </p>
+            <h2 className="mt-3 font-serif text-[28px] tracking-[0.04em] text-gunmetal sm:text-[34px]">
+              FEATURED PRODUCTS
+            </h2>
+            <span aria-hidden="true" className="mx-auto mt-3 block h-1 w-16 rounded-full bg-[linear-gradient(90deg,#ee6c4d,#98c1d9)]" />
             <p className="mx-auto mt-3 max-w-2xl text-[14px] leading-relaxed text-muted sm:text-[15px]">
               Indicative starting INR prices and MOQs. Click a card to add MOQ units to your Quote Bag.
             </p>
@@ -636,7 +648,7 @@ export function Home() {
                       aria-selected={selected}
                       onClick={() => setActiveTab(tab.id)}
                       className={cn(
-                        'relative whitespace-nowrap pb-3 text-[14px] font-medium transition-colors duration-200',
+                        'relative whitespace-nowrap pb-3 text-[14px] font-bold transition-colors duration-200',
                         selected ? 'text-sienna' : 'text-gunmetal/65 hover:text-gunmetal',
                       )}
                     >
@@ -720,10 +732,14 @@ export function Home() {
       </section>
 
       {/* ---------- CAPABILITIES TEASER ---------- */}
-      <section className="border-y border-[#dbe8f1] bg-[linear-gradient(180deg,#f5fafc_0%,#eaf4fa_100%)]">
-        <div className="container-page grid gap-8 py-14 sm:py-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
+      <section className="relative overflow-hidden border-y border-[#dbe8f1] bg-[linear-gradient(180deg,#f5fafc_0%,#eaf4fa_100%)]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-24 top-1/2 h-72 w-72 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(152,193,217,0.35),transparent_65%)]"
+        />
+        <div className="container-page relative grid gap-8 py-14 sm:py-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
           <Reveal>
-            <p className="eyebrow text-yinmn">Capabilities</p>
+            <p className="eyebrow title-accent text-yinmn">Capabilities</p>
             <h2 className="mt-3 font-serif text-[28px] leading-[1.15] text-gunmetal sm:text-[34px]">
               Six printing methods.
               <br />
@@ -746,9 +762,9 @@ export function Home() {
               <Reveal key={technique.slug} delay={(index % 2) * 60}>
                 <Link
                   to={`/capabilities#${technique.slug}`}
-                  className="group flex items-start gap-4 border-b border-[#cbdce8] py-4 transition-colors"
+                  className="group flex items-start gap-4 rounded-xl border-b border-[#cbdce8] px-2 py-4 transition-all duration-200 hover:border-transparent hover:bg-white hover:shadow-[0_12px_28px_-18px_rgba(41,50,65,0.5)]"
                 >
-                  <span className="mt-0.5 font-serif text-[15px] text-yinmn/60">0{index + 1}</span>
+                  <span className="mt-0.5 font-serif text-[15px] text-sienna transition-transform duration-200 group-hover:translate-x-0.5">0{index + 1}</span>
                   <span>
                     <span className="block font-serif text-[19px] text-gunmetal transition-colors group-hover:text-yinmn">
                       {technique.name}
@@ -763,10 +779,10 @@ export function Home() {
       </section>
 
       {/* ---------- CLIENT STRIP ---------- */}
-      <section className="bg-white">
+      <section className="relative overflow-hidden bg-white">
         <div className="container-page py-12 sm:py-14">
           <Reveal className="text-center">
-            <p className="eyebrow text-yinmn">Trusted by corporate teams</p>
+            <p className="eyebrow title-accent justify-center text-yinmn">Trusted by corporate teams</p>
             <h2 className="mt-3 font-serif text-[24px] text-gunmetal sm:text-[28px]">
               Trusted by 240+ IT firms, corporates &amp; institutions
             </h2>
@@ -775,7 +791,7 @@ export function Home() {
             {CLIENTS.slice(0, 10).map((client) => (
               <div
                 key={client.name}
-                className="flex h-[72px] items-center justify-center rounded-md border border-line bg-white px-4"
+                className="flex h-[72px] items-center justify-center rounded-xl border border-line bg-white px-4 shadow-[0_6px_18px_-14px_rgba(41,50,65,0.4)] transition-all duration-300 hover:-translate-y-0.5 hover:border-yinmn/25 hover:shadow-[0_12px_26px_-14px_rgba(41,50,65,0.45)]"
               >
                 <img
                   src={client.logo}
@@ -795,8 +811,12 @@ export function Home() {
       </section>
 
       {/* ---------- CTA ---------- */}
-      <section className="bg-[#2f4869] text-white">
-        <div className="container-page flex flex-col items-start justify-between gap-6 py-12 sm:py-14 lg:flex-row lg:items-center">
+      <section className="bg-dark-dots relative overflow-hidden text-white">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -left-20 -top-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(238,108,77,0.35),transparent_65%)]"
+        />
+        <div className="container-page relative flex flex-col items-start justify-between gap-6 py-12 sm:py-14 lg:flex-row lg:items-center">
           <div>
             <p className="eyebrow text-powder">Request a quotation</p>
             <h2 className="mt-2 max-w-xl font-serif text-[26px] leading-[1.2] sm:text-[32px]">
@@ -810,13 +830,14 @@ export function Home() {
           <div className="flex flex-wrap gap-3">
             <Link
               to="/quote"
-              className="inline-flex items-center justify-center rounded-md bg-white px-5 py-3 text-[14.5px] font-semibold text-gunmetal transition-colors hover:bg-cyan"
+              className="btn-shine inline-flex items-center justify-center rounded-full bg-sienna px-6 py-3 text-[14.5px] font-bold text-white shadow-[0_12px_26px_-10px_rgba(0,0,0,0.6)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#d85a3b]"
             >
               Request Final Quote
+              <span aria-hidden="true">→</span>
             </Link>
             <a
               href={`tel:${COMPANY.phoneMandaiRaw}`}
-              className="inline-flex items-center justify-center rounded-md border border-white/35 px-5 py-3 text-[14.5px] font-semibold text-white transition-colors hover:bg-white/10"
+              className="inline-flex items-center justify-center rounded-full border-[1.5px] border-white/50 bg-white/5 px-6 py-3 text-[14.5px] font-bold text-white backdrop-blur transition-all duration-200 hover:-translate-y-0.5 hover:bg-white hover:text-gunmetal"
             >
               Call {COMPANY.phoneMandai}
             </a>

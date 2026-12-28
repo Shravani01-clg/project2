@@ -25,7 +25,7 @@ const HELPFUL_LINKS = [
 const headingClass =
   'font-serif text-[19px] font-semibold leading-tight text-sienna';
 const linkClass =
-  'text-[15px] leading-relaxed text-white/70 transition-colors duration-200 hover:text-sienna';
+  'link-underline inline-block text-[15px] leading-relaxed text-white/70 transition-colors duration-200 hover:text-sienna';
 
 const SOCIALS = [
   {
@@ -206,7 +206,7 @@ export function Footer() {
               </div>
               <button
                 type="submit"
-                className="mt-3 rounded-md bg-sienna px-6 py-2.5 text-[14.5px] font-semibold text-white transition-colors duration-200 hover:bg-[#d85a3b]"
+                className="btn-shine mt-3 rounded-md bg-sienna px-6 py-2.5 text-[14.5px] font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#d85a3b]"
               >
                 Subscribe
               </button>
@@ -222,7 +222,7 @@ export function Footer() {
                 type="button"
                 onClick={scrollToTop}
                 aria-label="Back to top"
-                className="grid h-10 w-10 place-items-center rounded-md bg-sienna text-white transition-colors duration-200 hover:bg-[#d85a3b]"
+                className="grid h-10 w-10 place-items-center rounded-md bg-sienna text-white transition-all duration-200 hover:-translate-y-1 hover:bg-[#d85a3b] hover:shadow-[0_10px_20px_-8px_rgba(238,108,77,0.8)]"
               >
                 <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" aria-hidden="true">
                   <path d="M10 15.5v-11M5 9.5l5-5 5 5" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
@@ -244,7 +244,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`Systemagic Printers on ${social.label}`}
-                className="grid h-9 w-9 place-items-center rounded-full bg-sienna text-white transition-colors duration-200 hover:bg-white hover:text-sienna"
+                className="grid h-9 w-9 place-items-center rounded-full bg-sienna text-white transition-all duration-300 hover:-translate-y-1 hover:rotate-6 hover:bg-white hover:text-sienna hover:shadow-[0_10px_20px_-8px_rgba(238,108,77,0.8)]"
               >
                 {social.icon}
               </a>

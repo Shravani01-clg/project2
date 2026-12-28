@@ -1,4 +1,4 @@
-import { Outlet, Route, Routes } from 'react-router-dom';
+import { Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { About } from './pages/About';
 import { Blog } from './pages/Blog';
@@ -20,7 +20,7 @@ import { RequestQuote } from './pages/RequestQuote';
 export default function App() {
   return (
     <Routes>
-      <Route element={<Layout><Outlet /></Layout>}>
+      <Route element={<Layout />}>
         <Route path="/" element={<Home />} />
         <Route path="/catalogue" element={<Catalogue />} />
         <Route path="/catalogue/:slug" element={<ProductDetail />} />

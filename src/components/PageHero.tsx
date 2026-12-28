@@ -55,19 +55,23 @@ export function PageHero({ eyebrow, title, intro, crumbs, children }: PageHeroPr
             </ol>
           </nav>
         )}
-        <p className="hero-enter eyebrow text-yinmn" style={{ animationDelay: '110ms' }}>
+        <p
+          className="hero-enter eyebrow inline-flex items-center gap-2 rounded-full border border-yinmn/20 bg-white/70 px-3.5 py-1.5 text-yinmn backdrop-blur"
+          style={{ animationDelay: '110ms' }}
+        >
+          <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-sienna" />
           {eyebrow}
         </p>
         <h1
-          className="hero-enter mt-3 max-w-3xl font-serif text-[34px] leading-[1.08] text-gunmetal sm:text-[46px]"
+          className="hero-enter mt-3 max-w-3xl font-serif text-[36px] leading-[1.04] tracking-[-0.02em] text-gunmetal sm:text-[50px]"
           style={{ animationDelay: '220ms' }}
         >
           {title}
         </h1>
-        <span aria-hidden="true" className="accent-line mt-3 block h-[3px] w-16 rounded-full bg-sienna" />
+        <span aria-hidden="true" className="accent-line mt-3 block h-[4px] w-24 rounded-full bg-[linear-gradient(90deg,#ee6c4d,#98c1d9)]" />
         {intro && (
-          <div className="hero-enter mt-4 max-w-2xl rounded-xl border border-yinmn/15 bg-white/70 px-4 py-3 shadow-[0_8px_24px_rgba(41,50,65,0.05)] backdrop-blur sm:px-5 sm:py-4" style={{ animationDelay: '340ms' }}>
-            <p className="text-[15px] leading-relaxed text-gunmetal/80 sm:text-[16px]">{intro}</p>
+          <div className="hero-enter mt-4 max-w-2xl rounded-xl border border-yinmn/15 border-l-[3px] border-l-sienna bg-white/75 px-4 py-3 shadow-[0_10px_28px_-14px_rgba(41,50,65,0.4)] backdrop-blur sm:px-5 sm:py-4" style={{ animationDelay: '340ms' }}>
+            <p className="text-[15px] font-medium leading-relaxed text-gunmetal/85 sm:text-[16px]">{intro}</p>
           </div>
         )}
         {children && (
