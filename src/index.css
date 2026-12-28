@@ -358,6 +358,19 @@ button {
   display: none;
 }
 
+/* Floating WhatsApp + Send Enquiry bar, bottom-right, hidden below 991px like the live site. */
+.fab-stack {
+  transform: translate3d(0, 0, 0);
+}
+
+.fab-stack .fab-btn.fab-whatsapp {
+  border: 2px solid #ffffff;
+}
+
+.business-enq .icon {
+  display: inline-flex;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

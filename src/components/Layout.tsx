@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { Toaster } from '../lib/toast';
-import { FloatingEnquiry } from './FloatingEnquiry';
+import { FloatingContact } from './FloatingContact';
 import { Footer } from './Footer';
 import { Header } from './Header';
 
@@ -81,7 +81,7 @@ export function Layout() {
       </a>
       <ScrollManager />
       <Header />
-      <main id="main" className="flex-1">
+      <main id="main" className="flex flex-1 flex-col">
         <div key={location.pathname} className="page-enter">
           <Outlet />
         </div>
@@ -89,7 +89,8 @@ export function Layout() {
       <Footer />
       <Toaster />
       <BackButton />
-      <FloatingEnquiry />
+      <FloatingContact />
     </div>
   );
 }
+
