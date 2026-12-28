@@ -20,7 +20,7 @@ import { RequestQuote } from './pages/RequestQuote';
 export default function App() {
   return (
     <Routes>
-      <Route element={<Layout><Outlet /></Layout>}>
+      <Route element={<Layout />}>
         <Route path="/" element={<Home />} />
         <Route path="/catalogue" element={<Catalogue />} />
         <Route path="/catalogue/:slug" element={<ProductDetail />} />
