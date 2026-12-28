@@ -164,8 +164,8 @@ function ServiceCard({ service, index }: { service: PrintingService; index: numb
 
 export function Catalogue() {
   usePageMeta(
-    'Catalogue — 17 Corporate Merchandise Products + 13 Printing Services | Systemagic Printers Pune',
-    'Browse the 17 corporate merchandise products and the 13 printing services at Systemagic Printers, Pune: bottles, mugs, badges, diaries, pens, mouse pads, ID cards, lanyards, corporate gifting, laptop bags, backpacks, custom T-shirts and custom merchandise.',
+    'Catalogue — 15 Corporate Merchandise Products + 13 Printing Services | Systemagic Printers Pune',
+    'Browse the 15 corporate merchandise products and the 13 printing services at Systemagic Printers, Pune: bottles, mugs, badges, diaries, pens, mouse pads, ID cards, lanyards, corporate gifting, laptop bags, backpacks, custom T-shirts and custom merchandise.',
   );
 
   const [searchParams, setSearchParams] = useSearchParams();
@@ -206,7 +206,7 @@ export function Catalogue() {
       <PageHero
         eyebrow="Direct factory catalogue and services"
         title="Corporate Printing & Promotional Merchandise"
-        intro="The Systemagic catalogue has 17 products in apparel, caps, umbrellas and bags. We also print and brand 13 services — bottles, mugs, badges, diaries, pens, mouse pads, ID cards, lanyards, corporate gifting, laptop bags, backpacks, custom T-shirts and custom merchandise. Products with a published price can go into your Quote Bag at MOQ; services are quoted after specification review."
+        intro="The Systemagic catalogue has 15 products in apparel, caps, umbrellas and bags. We also print and brand 13 services — bottles, mugs, badges, diaries, pens, mouse pads, ID cards, lanyards, corporate gifting, laptop bags, backpacks, custom T-shirts and custom merchandise. Products with a published price can go into your Quote Bag at MOQ; services are quoted after specification review."
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Catalogue' }]}
       />
 
@@ -359,7 +359,7 @@ export function Catalogue() {
               <p className="mt-2 text-[14.5px] text-muted">
                 {isServices
                   ? 'Try a different keyword, or clear the filter to see all 13 printing services.'
-                  : 'Try a different keyword, or clear the filters to see all 17 products.'}
+                  : 'Try a different keyword, or clear the filters to see all 15 products.'}
               </p>
               <div className="mt-5 flex flex-wrap justify-center gap-3">
                 <button

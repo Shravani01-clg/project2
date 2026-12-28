@@ -579,3 +579,93 @@ button {
     transition-duration: 0.01ms !important;
   }
 }
+/* ---------- Card FX: tilt, glare and scroll rise for all cards on all pages ---------- */
+.fx-card.fx-rel {
+  position: relative;
+}
+
+.fx-card {
+  --fx-rx: 0deg;
+  --fx-ry: 0deg;
+  --fx-mx: 50%;
+  --fx-my: 50%;
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+  will-change: transform;
+}
+
+.fx-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(340px circle at var(--fx-mx) var(--fx-my), rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0) 62%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.fx-card.is-tilting {
+  transition:
+    transform 0.14s ease-out,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+  transform: perspective(900px) rotateX(var(--fx-rx)) rotateY(var(--fx-ry)) translateY(-5px) scale(1.012);
+  box-shadow: 0 26px 52px -24px rgba(41, 50, 65, 0.52);
+  z-index: 2;
+}
+
+.fx-card.is-tilting::after {
+  opacity: 1;
+}
+
+.fx-card img {
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fx-card.is-tilting img {
+  transform: scale(1.06);
+}
+
+/* Scroll-in rise driven by the view() timeline; browsers without it simply show the card. */
+@keyframes fx-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 34px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) {
+    .fx-card {
+      animation: fx-rise linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+
+/* Slight press feedback on buttons and linked cards. */
+@media (prefers-reduced-motion: no-preference) {
+  main button:not(:disabled):active {
+    transform: scale(0.97);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-card,
+  .fx-card.is-tilting {
+    transform: none !important;
+    animation: none !important;
+  }
+  .fx-card::after {
+    display: none;
+  }
+}

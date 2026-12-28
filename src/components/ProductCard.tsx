@@ -44,11 +44,11 @@ export function ProductCard({ product }: { product: Product }) {
         )}
       </Link>
 
-      <div className="flex flex-1 flex-col p-3.5 sm:p-5">
+      <div className="flex flex-1 flex-col p-3.5 sm:p-4">
         <h3>
           <Link
             to={`/catalogue/${product.slug}`}
-            className="font-serif text-[18px] leading-snug text-gunmetal transition-colors group-hover:text-sienna sm:text-[22px]"
+            className="text-[15px] font-semibold leading-snug tracking-tight text-gunmetal transition-colors group-hover:text-sienna sm:text-[16px]"
           >
             {product.name}
           </Link>

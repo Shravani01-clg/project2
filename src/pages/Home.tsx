@@ -691,7 +691,7 @@ export function Home() {
           </div>
 
           {filtered.length > 0 ? (
-            <div className="mt-7 grid grid-cols-2 gap-3.5 sm:gap-5 lg:grid-cols-3 lg:gap-6">
+            <div className="mx-auto mt-7 grid max-w-[1080px] grid-cols-2 gap-3.5 sm:gap-5 lg:grid-cols-4 lg:gap-5">
               {filtered.map((product, index) => (
                 <Reveal key={product.slug} delay={(index % 3) * 60} className="h-full">
                   <ProductCard product={product} />
@@ -702,7 +702,7 @@ export function Home() {
             <div className="mt-10 rounded-lg border border-dashed border-[#cbd8e3] bg-mist px-6 py-12 text-center">
               <p className="font-serif text-[20px] text-gunmetal">No products match your search.</p>
               <p className="mt-2 text-[14.5px] text-muted">
-                Try a different keyword, or clear the search to see all 17 products.
+                Try a different keyword, or clear the search to see all 15 products.
               </p>
               <button
                 type="button"

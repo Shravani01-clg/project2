@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { Toaster } from '../lib/toast';
+import { CardFx } from './CardFx';
 import { FloatingContact } from './FloatingContact';
 import { Footer } from './Footer';
 import { Header } from './Header';
@@ -109,6 +110,7 @@ export function Layout() {
       </a>
       <ScrollManager />
       <ScrollProgress />
+      <CardFx />
       <Header />
       <main id="main" className="flex flex-1 flex-col">
         <div key={location.pathname} className="page-enter">

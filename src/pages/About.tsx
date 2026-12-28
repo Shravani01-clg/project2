@@ -9,7 +9,7 @@ const PILLARS = [
     title: 'What We Print',
     image: '/images/work/corporate-polos.jpg',
     alt: 'Stack of branded corporate polo t-shirts printed by Systemagic Printers',
-    text: 'Corporate apparel, caps, umbrellas and backpacks, plus bottles, mugs, badges, diaries, pens, mouse pads, ID cards, lanyards and corporate gifting. 17 catalogue products and 13 printing services, all ready for bulk branding.',
+    text: 'Corporate apparel, caps, umbrellas and backpacks, plus bottles, mugs, badges, diaries, pens, mouse pads, ID cards, lanyards and corporate gifting. 15 catalogue products and 13 printing services, all ready for bulk branding.',
   },
   {
     title: 'How We Print',
