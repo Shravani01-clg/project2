@@ -55,7 +55,7 @@ function SearchIcon({ className }: { className?: string }) {
 }
 
 export function Header() {
-  const { count } = useQuoteBag();
+  const { items } = useQuoteBag(); const count = items.length;
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchValue, setSearchValue] = useState('');
@@ -219,7 +219,7 @@ export function Header() {
             </Link>
             <Link
               to="/quote-bag"
-              aria-label={`Quote Bag, ${count} unit${count === 1 ? '' : 's'}`}
+              aria-label={`Quote Bag, ${count} product${count === 1 ? '' : 's'}`}
               className="group relative inline-flex items-center gap-2 rounded-full border border-line bg-white py-1.5 pl-2 pr-2 text-[14px] font-semibold text-gunmetal shadow-[0_6px_16px_-12px_rgba(41,50,65,0.5)] transition-all duration-200 hover:-translate-y-0.5 hover:border-sienna hover:text-sienna sm:pl-3 sm:pr-3.5"
             >
               <span className="relative grid h-8 w-8 place-items-center">
