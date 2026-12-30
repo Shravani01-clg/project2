@@ -234,6 +234,7 @@ app.post('/api/contact', (req, res) => {
       receivedAt,
       name: String(body.name).trim().slice(0, 160),
       company: typeof body.company === 'string' && body.company.trim() ? body.company.trim().slice(0, 200) : null,
+      subject: typeof body.subject === 'string' && body.subject.trim() ? body.subject.trim().slice(0, 200) : null,
       email: String(body.email).trim().slice(0, 200),
       phone: typeof body.phone === 'string' && body.phone.trim() ? body.phone.trim().slice(0, 40) : null,
       message: String(body.message).trim().slice(0, 5000),

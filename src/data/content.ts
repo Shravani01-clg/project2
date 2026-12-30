@@ -37,7 +37,7 @@ export const COMPANY = {
 export const ANNOUNCEMENTS = [
   'Factory-Direct B2B Custom Printing',
   'Pune, PCMC & Maharashtra',
-  'Urgent Orders in 46–72 hrs',
+  'Urgent Orders in 48–72 hrs',
 ];
 
 export const STATS = [
@@ -291,45 +291,6 @@ export const TESTIMONIALS: Testimonial[] = [
     location: 'Pune',
     verifiedName: true,
   },
-  {
-    quote:
-      'We placed a bulk order of 350 polo t-shirts for our annual tech conference in Hinjewadi Phase 1. The fabric hand-feel was exceptionally soft, and the chest embroidery was crisp. They even delivered a day earlier than scheduled.',
-    role: 'Tech Solutions Firm',
-    location: 'Hinjewadi, Pune',
-    verifiedName: false,
-  },
-  {
-    quote:
-      "Systemagic's Wakad branch office made the sample approval super convenient for our procurement team. We visited, inspected fabric swatches, and finalized our corporate hoodie batch in under 30 minutes.",
-    role: 'Automotive Engineering Client',
-    location: 'Bhosari MIDC / Wakad',
-    verifiedName: false,
-  },
-  {
-    quote:
-      'Our monsoon promotional campaign required 1,200 large golf umbrellas printed across 4 panels. Systemagic delivered vibrant color reproduction and sturdy ribs that handled heavy winds without issue.',
-    role: 'Financial Services Group',
-    location: 'Kothrud & Deccan, Pune',
-    verifiedName: false,
-  },
-];
-
-export const PROJECTS = [
-  {
-    title: '350 embroidered polo t-shirts for a tech conference',
-    client: 'Tech Solutions Firm, Hinjewadi',
-    summary: 'Soft hand-feel pique polos with crisp chest embroidery, delivered ahead of schedule for an annual conference.',
-  },
-  {
-    title: 'Corporate hoodie batch approved at the Wakad branch',
-    client: 'Automotive Engineering Client, Bhosari MIDC / Wakad',
-    summary: 'Fabric swatches inspected and finalised in person at the Wakad branch before bulk production.',
-  },
-  {
-    title: '1,200 four-panel golf umbrellas for a monsoon campaign',
-    client: 'Financial Services Group, Kothrud & Deccan',
-    summary: 'Vibrant multi-panel printing on sturdy, wind-resistant golf umbrellas for a seasonal promotional campaign.',
-  },
 ];
 
 export interface FaqItem {
@@ -360,7 +321,7 @@ export const FAQS: FaqItem[] = [
   },
   {
     q: 'How long does production take?',
-    a: 'Standard production takes 5–7 business days after artwork proof confirmation. Urgent orders can be handled in 46–72 hours, subject to production capacity verification and rush scheduling charges.',
+    a: 'Standard production takes 5–7 business days after artwork proof confirmation. Urgent orders can be handled in 48–72 hours, subject to production capacity verification and rush scheduling charges.',
   },
   {
     q: 'Do you offer bulk orders?',
@@ -415,7 +376,7 @@ export const BLOG_POSTS: BlogPost[] = [
     title: 'The Strategic Importance of Corporate T-Shirts in Brand Building',
     category: 'Corporate Apparel',
     date: 'October 31, 2026',
-    readTime: '3 min read',
+    readTime: '1 min read',
     excerpt:
       'How unified employee attire builds cohesive internal culture and presents a polished, professional image to clients.',
     image: '/images/work/blog-corporate-apparel.webp',
@@ -451,7 +412,7 @@ export const BLOG_POSTS: BlogPost[] = [
     title: 'Benefits of Promotional Umbrellas in Outdoor Events & Brand Activations',
     category: 'Monsoon Merchandise',
     date: 'October 30, 2026',
-    readTime: '3 min read',
+    readTime: '1 min read',
     excerpt:
       'Maximizing outdoor brand visibility during monsoon trade fairs, real estate site visits and community events.',
     image: '/images/work/blog-monsoon-merchandise.webp',
@@ -485,7 +446,7 @@ export const BLOG_POSTS: BlogPost[] = [
     title: 'How Promotional Sports Caps is a Smart Marketing Strategy for Enterprises',
     category: 'Headwear & Caps',
     date: 'October 29, 2026',
-    readTime: '3 min read',
+    readTime: '1 min read',
     excerpt:
       'Harnessing the popularity of corporate cricket tournaments and sports days to boost organizational team spirit.',
     image: '/images/work/blog-headwear-caps.webp',
@@ -519,7 +480,7 @@ export const BLOG_POSTS: BlogPost[] = [
     title: 'How to Choose the Best T-Shirt Printing Method for Your Brand or Business',
     category: 'Technical Printing',
     date: 'October 28, 2026',
-    readTime: '3 min read',
+    readTime: '1 min read',
     excerpt:
       'A direct comparison of plastisol screen printing, direct-to-garment (DTG), vinyl heat transfers and sublimation.',
     image: '/images/factory/dtf-heatpress.jpg',
@@ -554,7 +515,7 @@ export const BLOG_POSTS: BlogPost[] = [
     title: 'A Complete Guide to Hoodie Printing: Best Techniques, Fabrics & Durability',
     category: 'Winter Wear',
     date: 'October 27, 2026',
-    readTime: '3 min read',
+    readTime: '1 min read',
     excerpt:
       'Technical deep dive into 320 GSM brushed fleece, silicone washes and high-density screen printing inks.',
     image: '/images/work/branded-hoodies.jpg',
@@ -593,7 +554,7 @@ export const BLOG_POSTS: BlogPost[] = [
     title: 'Why Custom Cap Printing is Perfect for Promotions, Gifting & Brand Awareness',
     category: 'Headwear & Caps',
     date: 'October 26, 2026',
-    readTime: '3 min read',
+    readTime: '1 min read',
     excerpt:
       'Budget-friendly, one-size-fits-all versatility makes embroidered caps an essential addition to any corporate kit.',
     image: '/images/products/corporate-promotional-caps.jpg',
@@ -657,28 +618,18 @@ export const GALLERY_ITEMS = [
     image: '/images/factory/qc-inspection.jpg',
   },
   {
-    title: 'Corporate Polo T-Shirts',
-    category: 'Custom Creations',
-    description: 'Embroidered corporate polo t-shirts prepared for a team merchandise order.',
-    image: '/images/work/corporate-polos.jpg',
-  },
-  {
-    title: 'Branded Hoodies for Corporate Teams',
-    category: 'Custom Creations',
-    description: 'Fleece hoodies with chest logos for corporate uniforms and winter gifting.',
-    image: '/images/work/branded-hoodies.jpg',
-  },
-  {
-    title: 'Cap Branding Workshop',
-    category: 'Custom Creations',
-    description: 'Structured caps with embroidered crests for events and campaigns.',
-    image: '/images/work/cap-workshop.jpg',
-  },
-  {
-    title: 'Umbrella Printing & Branding',
-    category: 'Custom Creations',
-    description: 'Multi-panel printed promotional umbrellas for monsoon campaigns.',
+    title: 'Promotional Umbrella Printing Rig',
+    category: 'Umbrella Printing Rig',
+    description:
+      'Specialised silk-screen curved panel frames and waterproof pigment inks for 21-inch, 24-inch and 30-inch golf umbrellas with double-fold and 3-fold mechanisms.',
     image: '/images/work/umbrella-workshop.jpg',
+  },
+  {
+    title: 'Headwear & Custom Merchandise Works',
+    category: 'Merchandise Branding',
+    description:
+      'Multi-angle curved cap heat transfers, 3D puff embroidery, laser-engraved patches and promotional branding on premium accessories.',
+    image: '/images/work/cap-workshop.jpg',
   },
 ];
 
@@ -770,7 +721,7 @@ export const SHIPPING_SECTIONS: LegalSection[] = [
     heading: 'Production turnaround',
     paragraphs: [
       'Standard production turnaround is 5 to 7 business days after you confirm the digital artwork proof.',
-      'Rush batches (48-hour or 24-hour turnaround) are subject to production capacity verification and rush scheduling surcharges. Urgent corporate orders are handled in 46–72 hours where capacity allows.',
+      'Rush batches (48-hour or 24-hour turnaround) are subject to production capacity verification and rush scheduling surcharges. Urgent corporate orders are handled in 48–72 hours where capacity allows.',
     ],
   },
   {

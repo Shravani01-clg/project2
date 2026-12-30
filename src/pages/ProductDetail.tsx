@@ -176,7 +176,7 @@ export function ProductDetail() {
     {
       label: 'Production time',
       value:
-        'Standard turnaround is 5–7 business days after proof confirmation. Rush batches in 46–72 hours are subject to production capacity verification and rush charges.',
+        'Standard turnaround is 5–7 business days after proof confirmation. Rush batches in 48–72 hours are subject to production capacity verification and rush charges.',
     },
     {
       label: 'Delivery',

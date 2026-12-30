@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { PageHero } from '../components/PageHero';
 import { Reveal } from '../components/Reveal';
-import { CLIENTS, PROJECTS, SECTORS, TESTIMONIALS } from '../data/content';
+import { CLIENTS, SECTORS, TESTIMONIALS } from '../data/content';
 import { openCatalogueOverlay } from '../lib/catalogue';
 import { usePageMeta } from '../lib/meta';
 import { btnPrimary, btnSecondary } from '../lib/ui';
@@ -125,23 +125,7 @@ export function Clients() {
       {/* Projects */}
       <section className="bg-white">
         <div className="container-page py-14 sm:py-16">
-          <Reveal>
-            <p className="eyebrow text-yinmn">Merchandise projects</p>
-            <h2 className="mt-2 font-serif text-[26px] text-gunmetal sm:text-[32px]">Recent corporate projects</h2>
-          </Reveal>
-          <div className="mt-8 grid gap-5 md:grid-cols-3">
-            {PROJECTS.map((project, index) => (
-              <Reveal key={project.title} delay={index * 60} className="h-full">
-                <article className="hover-lift flex h-full flex-col rounded-xl border border-line bg-white p-5 hover:border-sienna/35 sm:p-6">
-                  <p className="text-[15px] font-semibold uppercase tracking-[0.14em] text-yinmn">{project.client}</p>
-                  <h3 className="mt-2 font-serif text-[20px] leading-snug text-gunmetal">{project.title}</h3>
-                  <p className="mt-2 text-[14px] leading-relaxed text-muted">{project.summary}</p>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-
-          <div className="mt-12 flex flex-wrap items-center gap-4 rounded-lg border border-line bg-mist px-5 py-6 sm:px-7">
+          <div className="flex flex-wrap items-center gap-4 rounded-lg border border-line bg-mist px-5 py-6 sm:px-7">
             <div className="min-w-0 flex-1">
               <h2 className="font-serif text-[22px] text-gunmetal sm:text-[26px]">
                 Want your logo on a sample before you commit?

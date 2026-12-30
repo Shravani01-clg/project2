@@ -14,7 +14,7 @@ export function FloatingContact() {
 
   return (
     <div
-      className="fab-stack fixed bottom-6 right-6 z-40 hidden items-center gap-3 rounded-full border border-line bg-white/95 px-4 py-2 shadow-[0_10px_28px_rgba(41,50,65,0.18)] backdrop-blur transition-transform hover:scale-[1.04] sm:flex"
+      className="fab-stack fixed bottom-5 right-4 z-40 flex items-center gap-2.5 rounded-full border border-line bg-white/95 px-3 py-2 shadow-[0_10px_28px_rgba(41,50,65,0.18)] backdrop-blur transition-transform hover:scale-[1.04] sm:bottom-6 sm:right-6 sm:gap-3 sm:px-4"
       role="group"
       aria-label="Contact options"
     >
