@@ -131,21 +131,8 @@ export function Header() {
                 alt=""
                 width={119}
                 height={97}
-                className="h-11 w-auto sm:h-12 lg:h-[56px]"
+                className="h-12 w-auto sm:h-14 lg:h-[72px]"
               />
-            </Link>
-
-            <Link
-              to="/"
-              className="hidden flex-col items-start leading-none sm:flex"
-              aria-label={`${COMPANY.name} — home`}
-            >
-              <span className="font-serif text-[14px] font-extrabold tracking-[0.1em] text-gunmetal transition-colors hover:text-sienna sm:text-[16px] sm:tracking-[0.12em] lg:text-[19px] lg:tracking-[0.14em]">
-                SYSTEMAGIC PRINTERS
-              </span>
-              <span className="mt-1 text-[9px] font-medium tracking-[0.18em] text-gunmetal/55 sm:text-[12px] sm:tracking-[0.2em] lg:text-[13px]">
-                {COMPANY.descriptor}
-              </span>
             </Link>
 
             <button
