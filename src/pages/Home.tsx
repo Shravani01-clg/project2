@@ -179,22 +179,20 @@ function dealStyle(index: number): CSSProperties {
   } as CSSProperties;
 }
 
-/** Hero slideshow: a "print output" panel. One product sits like a printed sheet on cream paper and changes every few seconds. Hover pauses it and lifts the sheet a little. On first load the cards deal onto each other, then the slideshow starts. */
+/** Hero slideshow: a wide "print output" panel. Each slide shows a product photo on one side and its text on the other side. The sides swap on every slide. Images glide in from their own side and the text from the other. */
 function HeroSlideshow() {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [started, setStarted] = useState(false);
-  const [intro, setIntro] = useState(true);
   const rootRef = useRef<HTMLDivElement>(null);
   const total = String(HERO_SLIDES.length).padStart(2, '0');
 
-  /* Start the card deal only when the panel scrolls into view. */
+  /* Start the slideshow only when the panel scrolls into view. */
   useEffect(() => {
     const el = rootRef.current;
     if (!el) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setStarted(true);
-      setIntro(false);
       return;
     }
     let done = false;
@@ -224,24 +222,18 @@ function HeroSlideshow() {
   }, []);
 
   useEffect(() => {
-    if (!started || !intro) return;
-    const timer = window.setTimeout(() => setIntro(false), INTRO_TOTAL_MS);
-    return () => window.clearTimeout(timer);
-  }, [started, intro]);
-
-  useEffect(() => {
-    if (intro || paused) return;
+    if (paused) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const timer = window.setInterval(() => {
       setActive((index) => (index + 1) % HERO_SLIDES.length);
     }, SLIDE_INTERVAL_MS);
     return () => window.clearInterval(timer);
-  }, [intro, paused]);
+  }, [paused]);
 
   return (
     <div
       ref={rootRef}
-      className="bg-warm-dots group/hero relative flex h-full min-h-[500px] flex-col overflow-hidden px-5 py-6 sm:min-h-[560px] sm:px-7 sm:py-7 lg:min-h-[520px] lg:px-8"
+      className="bg-warm-dots relative flex h-full min-h-[500px] flex-col overflow-hidden px-5 py-6 sm:min-h-[560px] sm:px-7 sm:py-7 lg:min-h-[520px] lg:px-8"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -257,63 +249,87 @@ function HeroSlideshow() {
         </p>
       </div>
 
-      <div className="relative flex min-h-[380px] flex-1 items-center justify-center py-3 sm:min-h-[440px] lg:min-h-[485px]">
+      <div className="relative flex min-h-[380px] flex-1 items-center py-3 sm:min-h-[430px] lg:min-h-[430px]">
         <span aria-hidden="true" className="pointer-events-none absolute top-2 left-0 h-3 w-3 border-t border-l border-gunmetal/20" />
         <span aria-hidden="true" className="pointer-events-none absolute right-0 bottom-2 h-3 w-3 border-r border-b border-gunmetal/20" />
 
         {HERO_SLIDES.map((slide, index) => {
           const isActive = index === active;
-          const shown = started && (intro || isActive);
+          const shown = started && isActive;
+          const flipped = index % 2 === 1;
+          const number = String(index + 1).padStart(2, '0');
           return (
             <div
               key={slide.image}
               className={cn(
-                'absolute inset-0 flex items-center justify-center transition-all duration-700',
-                shown ? 'translate-y-0 scale-100 opacity-100' : 'pointer-events-none translate-y-8 scale-95 opacity-0',
-                'motion-reduce:transition-none',
+                'absolute inset-0 flex items-center transition-opacity duration-500 motion-reduce:transition-none',
+                shown ? 'opacity-100' : 'pointer-events-none opacity-0',
               )}
-              style={{ transitionTimingFunction: SLIDE_EASE }}
               aria-hidden={!isActive}
               aria-roledescription="slide"
               aria-label={`${index + 1} of ${HERO_SLIDES.length}`}
             >
-              <div
-                className={cn('relative w-[262px] sm:w-[320px] lg:w-[356px]', started && intro && 'hero-deal')}
-                style={started && intro ? dealStyle(index) : undefined}
-              >
+              <div className="grid w-full items-center gap-5 md:grid-cols-2 md:gap-7 lg:gap-9">
+                {/* Image side: glides in from the side it sits on. */}
                 <div
-                  aria-hidden="true"
                   className={cn(
-                    'absolute inset-0 rounded-xl bg-white/70 shadow-[0_10px_30px_-12px_rgba(41,50,65,0.35)] transition-transform duration-700 motion-reduce:transition-none',
-                    shown ? 'translate-x-2.5 translate-y-3 rotate-[2.5deg]' : 'translate-x-0 translate-y-0 rotate-0',
+                    'flex justify-center transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none md:justify-center',
+                    flipped ? 'md:order-2' : 'md:order-1',
+                    shown
+                      ? 'translate-x-0 rotate-0 scale-100 opacity-100'
+                      : flipped
+                        ? 'translate-x-14 rotate-3 scale-95 opacity-0'
+                        : '-translate-x-14 -rotate-3 scale-95 opacity-0',
                   )}
-                  style={{ transitionTimingFunction: SLIDE_EASE }}
-                />
-                <div
-                  className="relative rounded-xl bg-white p-3 pb-3.5 shadow-[0_24px_50px_-24px_rgba(41,50,65,0.55)] ring-1 ring-gunmetal/5 transition-transform duration-700 group-hover/hero:-translate-y-2 group-hover/hero:scale-[1.025] motion-reduce:transition-none motion-reduce:group-hover/hero:translate-y-0 motion-reduce:group-hover/hero:scale-100"
-                  style={{ transitionTimingFunction: SLIDE_EASE }}
                 >
-                  <div className="overflow-hidden rounded-lg">
-                    <img
-                      src={slide.image}
-                      alt={slide.alt}
-                      width={1024}
-                      height={1024}
-                      loading="eager"
-                      decoding="async"
-                      className="aspect-square w-full object-cover object-center"
+                  <div className="group/img relative w-full max-w-[300px] sm:max-w-[340px] lg:max-w-[380px]">
+                    <div
+                      aria-hidden="true"
+                      className={cn(
+                        'absolute inset-0 rounded-2xl bg-white/70 shadow-[0_10px_30px_-12px_rgba(41,50,65,0.35)] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none',
+                        flipped ? '-translate-x-2.5 translate-y-3 -rotate-[2.5deg]' : 'translate-x-2.5 translate-y-3 rotate-[2.5deg]',
+                      )}
                     />
-                  </div>
-                  <div className="px-1.5 pt-3 pb-1">
-                    <div className="flex items-center gap-2">
-                      <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-sienna" />
-                      <span className="text-[14px] font-semibold tracking-[0.2em] text-yinmn uppercase">
-                        Printed on
-                      </span>
+                    <div className="relative rounded-2xl bg-white p-2.5 shadow-[0_24px_50px_-24px_rgba(41,50,65,0.55)] ring-1 ring-gunmetal/5">
+                      <div className="overflow-hidden rounded-xl">
+                        <img
+                          src={slide.image}
+                          alt={slide.alt}
+                          width={1024}
+                          height={1024}
+                          loading="eager"
+                          decoding="async"
+                          className="aspect-square w-full object-cover object-center transition-transform duration-700 ease-out group-hover/img:scale-[1.05]"
+                        />
+                      </div>
                     </div>
-                    <p className="mt-1 font-serif text-[19px] leading-tight text-gunmetal sm:text-[20px]">{slide.name}</p>
-                    <p className="mt-0.5 text-[14px] leading-snug text-muted">{slide.methods}</p>
                   </div>
+                </div>
+
+                {/* Text side: glides in from the opposite side. */}
+                <div
+                  className={cn(
+                    'flex flex-col items-center text-center transition-all delay-100 duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none md:items-start md:text-left',
+                    flipped ? 'md:order-1' : 'md:order-2',
+                    shown
+                      ? 'translate-x-0 opacity-100'
+                      : flipped
+                        ? '-translate-x-10 opacity-0'
+                        : 'translate-x-10 opacity-0',
+                  )}
+                >
+                  <span aria-hidden="true" className="font-serif text-[44px] leading-none text-gunmetal/15 sm:text-[56px] lg:text-[64px]">
+                    {number}
+                  </span>
+                  <div className="mt-2 flex items-center gap-2">
+                    <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-sienna" />
+                    <span className="text-[13px] font-extrabold tracking-[0.2em] text-yinmn uppercase">Printed on</span>
+                  </div>
+                  <h3 className="mt-2 max-w-[16ch] font-serif text-[27px] leading-[1.08] tracking-tight text-gunmetal sm:text-[32px] lg:text-[38px]">
+                    {slide.name}
+                  </h3>
+                  <p className="mt-2.5 text-[15px] leading-relaxed font-medium text-muted sm:text-[16px]">{slide.methods}</p>
+                  <span aria-hidden="true" className="mt-4 block h-0.5 w-12 rounded-full bg-sienna" />
                 </div>
               </div>
             </div>
@@ -326,7 +342,7 @@ function HeroSlideshow() {
           'relative z-10 mt-4 flex flex-wrap items-center justify-center gap-2 sm:mt-5 sm:gap-2.5',
           started ? 'hero-enter' : 'opacity-0',
         )}
-        style={{ animationDelay: '1250ms' }}
+        style={{ animationDelay: '300ms' }}
       >
         {HERO_SLIDES.map((slide, index) => {
           const isActive = index === active;
@@ -340,7 +356,7 @@ function HeroSlideshow() {
               className={cn(
                 'relative h-11 w-11 overflow-hidden rounded-lg transition-all duration-300 motion-reduce:transition-none sm:h-12 sm:w-12',
                 isActive
-                  ? 'ring-2 ring-yinmn ring-offset-2 ring-offset-[#f0e7d8]'
+                  ? 'scale-105 ring-2 ring-yinmn ring-offset-2 ring-offset-[#f0e7d8]'
                   : 'opacity-65 hover:-translate-y-0.5 hover:opacity-100',
               )}
             >
@@ -353,7 +369,7 @@ function HeroSlideshow() {
                 decoding="async"
                 className="h-full w-full object-cover object-center"
               />
-              {!intro && isActive && (
+              {isActive && (
                 <span
                   key={active}
                   aria-hidden="true"
