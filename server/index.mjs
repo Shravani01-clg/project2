@@ -18,9 +18,16 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import nodemailer from 'nodemailer';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
+
+try {
+  process.loadEnvFile(path.join(ROOT, '.env'));
+} catch {
+  /* .env is optional */
+}
 const isProd = process.argv.includes('--prod') || process.env.NODE_ENV === 'production';
 const PORT = Number(process.env.PORT) || (isProd ? 4173 : 5173);
 
@@ -105,13 +112,88 @@ function cleanupFiles(files) {
   }
 }
 
+/* ---------- email delivery (Gmail SMTP or any SMTP provider) ---------- */
+const SMTP_HOST = process.env.SMTP_HOST || 'smtp.gmail.com';
+const SMTP_PORT = Number(process.env.SMTP_PORT) || 465;
+const SMTP_USER = process.env.SMTP_USER || '';
+const SMTP_PASS = process.env.SMTP_PASS || '';
+const MAIL_TO = process.env.MAIL_TO || 'smpsales09@gmail.com';
+const MAIL_FROM = process.env.MAIL_FROM || SMTP_USER;
+const mailer =
+  SMTP_USER && SMTP_PASS
+    ? nodemailer.createTransport({
+        host: SMTP_HOST,
+        port: SMTP_PORT,
+        secure: SMTP_PORT === 465,
+        auth: { user: SMTP_USER, pass: SMTP_PASS },
+      })
+    : null;
+
+if (!mailer) {
+  console.warn('Email is not configured (set SMTP_USER and SMTP_PASS in .env). Leads will only be saved as files.');
+}
+
+const escapeHtml = (value) =>
+  String(value ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+
+async function sendLeadMail(mail) {
+  if (!mailer) return false;
+  try {
+    await mailer.sendMail({ from: `"Systemagic Printers Website" <${MAIL_FROM}>`, to: MAIL_TO, ...mail });
+    return true;
+  } catch (caught) {
+    console.error('Email send failed:', caught?.message || caught);
+    return false;
+  }
+}
+
+function quoteEmail(record) {
+  const rows = [
+    ['Reference', record.reference],
+    ['Received', record.receivedAt],
+    ['Company', record.company.name],
+    ['Contact person', record.company.contactPerson],
+    ['Email', record.company.email],
+    ['Phone', record.company.phone],
+    ['GSTIN', record.company.gstin || '—'],
+    ['Delivery location', record.deliveryLocation],
+    ['Required delivery date', record.requiredDeliveryDate || '—'],
+    ['Printing method', record.printingMethod || '—'],
+    ['Branding requirements', record.brandingRequirements],
+    ['Additional instructions', record.additionalInstructions || '—'],
+    ['Indicative subtotal', record.indicativeSubtotalINR != null ? `INR ${record.indicativeSubtotalINR}` : '—'],
+  ];
+  const items = record.items
+    .map(
+      (item) =>
+        `<li><strong>${escapeHtml(item.name)}</strong> — qty ${escapeHtml(item.quantity)}${item.colour ? ` · colour: ${escapeHtml(item.colour)}` : ''}${item.size ? ` · size: ${escapeHtml(item.size)}` : ''}${item.method ? ` · method: ${escapeHtml(item.method)}` : ''}${item.indicativeUnitPriceINR != null ? ` · ₹${escapeHtml(item.indicativeUnitPriceINR)}/pc (indicative)` : ''}</li>`,
+    )
+    .join('');
+  const html = `<h2>New quote request ${escapeHtml(record.reference)}</h2>
+<table cellpadding="6" border="1" style="border-collapse:collapse;font-family:Arial,sans-serif;font-size:14px">${rows
+    .map(([k, v]) => `<tr><th align="left">${escapeHtml(k)}</th><td>${escapeHtml(v).replace(/\n/g, '<br>')}</td></tr>`)
+    .join('')}</table>
+<h3>Items</h3><ul>${items || '<li>No catalogue items listed</li>'}</ul>
+<p>Artwork files attached: ${record.artwork.length}</p>`;
+  return {
+    subject: `Quote request ${record.reference} — ${record.company.name}`,
+    replyTo: record.company.email,
+    text: rows.map(([k, v]) => `${k}: ${v}`).join('\n') + '\n\nItems:\n' + record.items.map((i) => `- ${i.name} x ${i.quantity}`).join('\n'),
+    html,
+    attachments: record.artwork.map((a, index) => ({
+      filename: a.originalName,
+      path: record._artworkPaths[index],
+    })),
+  };
+}
+
 /* ---------- routes ---------- */
 app.get('/api/health', (_req, res) => {
   res.json({ ok: true, service: 'systemagic-quote-desk', time: new Date().toISOString() });
 });
 
 app.post('/api/quotes', (req, res, next) => {
-  upload.array('artwork', MAX_FILES)(req, res, (error) => {
+  upload.array('artwork', MAX_FILES)(req, res, async (error) => {
     if (error) return next(error);
     try {
       const files = req.files || [];
@@ -206,7 +288,9 @@ app.post('/api/quotes', (req, res, next) => {
       };
 
       fs.writeFileSync(path.join(quotesDir, `${reference}.json`), JSON.stringify(record, null, 2), 'utf8');
-      return res.status(201).json({ ok: true, reference, receivedAt });
+      const mail = quoteEmail({ ...record, _artworkPaths: files.map((file) => file.path) });
+      const emailSent = await sendLeadMail(mail);
+      return res.status(201).json({ ok: true, reference, receivedAt, emailSent });
     } catch (caught) {
       cleanupFiles(req.files);
       console.error('Quote submission failed:', caught);
@@ -215,7 +299,7 @@ app.post('/api/quotes', (req, res, next) => {
   });
 });
 
-app.post('/api/contact', (req, res) => {
+app.post('/api/contact', async (req, res) => {
   try {
     const body = req.body ?? {};
     const errors = [];
@@ -240,7 +324,31 @@ app.post('/api/contact', (req, res) => {
       message: String(body.message).trim().slice(0, 5000),
     };
     fs.writeFileSync(path.join(messagesDir, `${reference}.json`), JSON.stringify(record, null, 2), 'utf8');
-    return res.status(201).json({ ok: true, reference, receivedAt });
+    const emailSent = await sendLeadMail({
+      subject: `Website message ${reference}${record.subject ? ` — ${record.subject}` : ''}`,
+      replyTo: record.email,
+      text: [
+        `Reference: ${record.reference}`,
+        `Received: ${record.receivedAt}`,
+        `Name: ${record.name}`,
+        `Company: ${record.company || '—'}`,
+        `Email: ${record.email}`,
+        `Phone: ${record.phone || '—'}`,
+        `Subject: ${record.subject || '—'}`,
+        '',
+        record.message,
+      ].join('\n'),
+      html: `<h2>New website message ${escapeHtml(record.reference)}</h2>
+<table cellpadding="6" border="1" style="border-collapse:collapse;font-family:Arial,sans-serif;font-size:14px">
+<tr><th align="left">Name</th><td>${escapeHtml(record.name)}</td></tr>
+<tr><th align="left">Company</th><td>${escapeHtml(record.company || '—')}</td></tr>
+<tr><th align="left">Email</th><td>${escapeHtml(record.email)}</td></tr>
+<tr><th align="left">Phone</th><td>${escapeHtml(record.phone || '—')}</td></tr>
+<tr><th align="left">Subject</th><td>${escapeHtml(record.subject || '—')}</td></tr>
+</table>
+<p style="white-space:pre-wrap;font-family:Arial,sans-serif;font-size:14px">${escapeHtml(record.message)}</p>`,
+    });
+    return res.status(201).json({ ok: true, reference, receivedAt, emailSent });
   } catch (caught) {
     console.error('Contact submission failed:', caught);
     return res.status(500).json({ ok: false, error: 'The message could not be stored. Please try again.' });
