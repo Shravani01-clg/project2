@@ -64,6 +64,10 @@ export function Header() {
   const [catalogueQuery, setCatalogueQuery] = useState('');
   const mobileSearchRef = useRef<HTMLInputElement>(null);
   const headerRef = useRef<HTMLElement>(null);
+  const searchAreaRef = useRef<HTMLDivElement>(null);
+  const catalogueNavRef = useRef<HTMLButtonElement>(null);
+  const blogNavRef = useRef<HTMLAnchorElement>(null);
+  const [searchBox, setSearchBox] = useState<{ left: number; width: number } | null>(null);
   const location = useLocation();
 
   const openCatalogue = useCallback((filter: 'all' | CategoryId = 'all', query = '') => {
@@ -90,6 +94,36 @@ export function Header() {
   useEffect(() => {
     if (searchOpen) mobileSearchRef.current?.focus();
   }, [searchOpen]);
+
+  // Align the desktop search bar with the nav row: start at Catalogue, end at Blog.
+  useEffect(() => {
+    const measure = () => {
+      const area = searchAreaRef.current;
+      const cat = catalogueNavRef.current;
+      const blog = blogNavRef.current;
+      if (!area || !cat || !blog) return;
+      const catRect = cat.getBoundingClientRect();
+      const blogRect = blog.getBoundingClientRect();
+      if (catRect.width === 0 || blogRect.width === 0) {
+        setSearchBox(null);
+        return;
+      }
+      const areaRect = area.getBoundingClientRect();
+      setSearchBox({ left: catRect.left - areaRect.left, width: blogRect.right - catRect.left });
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    document.fonts?.ready.then(measure).catch(() => {});
+    const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measure) : null;
+    if (observer) {
+      if (catalogueNavRef.current) observer.observe(catalogueNavRef.current);
+      if (blogNavRef.current) observer.observe(blogNavRef.current);
+    }
+    return () => {
+      window.removeEventListener('resize', measure);
+      observer?.disconnect();
+    };
+  }, []);
 
   // Other pages can open the same overlay with openCatalogueOverlay().
   useEffect(() => {
@@ -171,19 +205,35 @@ export function Header() {
           </div>
 
           {/* Middle: search bar */}
-          <div className="hidden flex-1 items-center justify-center lg:flex">
-            <form onSubmit={submitSearch} role="search">
+          <div ref={searchAreaRef} className="relative hidden flex-1 items-center justify-center lg:flex">
+            <form
+              onSubmit={submitSearch}
+              role="search"
+              className="w-full max-w-[760px]"
+              style={
+                searchBox
+                  ? {
+                      position: 'absolute',
+                      left: searchBox.left,
+                      width: searchBox.width,
+                      maxWidth: 'none',
+                      top: '50%',
+                      transform: 'translateY(-50%)',
+                    }
+                  : undefined
+              }
+            >
               <label htmlFor="site-search" className="sr-only">
                 Search products or fabrics
               </label>
-              <div className="relative w-[360px]">
+              <div className="relative w-full">
                 <input
                   id="site-search"
                   type="search"
                   value={searchValue}
                   onChange={(event) => setSearchValue(event.target.value)}
                   placeholder="Search products or fabrics..."
-                  className="w-full border-b border-gunmetal/20 bg-transparent pb-2 pl-1 pr-9 text-[15px] text-gunmetal placeholder:text-muted/60 transition-colors duration-200 focus:border-sienna focus:outline-none"
+                  className="w-full border-b border-gunmetal/20 bg-transparent pb-2.5 pl-1 pr-10 text-[16px] text-gunmetal placeholder:text-muted/60 transition-colors duration-200 focus:border-sienna focus:outline-none"
                 />
                 <button
                   type="submit"
@@ -269,6 +319,7 @@ export function Header() {
 
             {/* Catalogue opens the full-screen catalogue */}
             <button
+              ref={catalogueNavRef}
               type="button"
               onClick={() => openCatalogue('all')}
               className={cn(
@@ -288,7 +339,12 @@ export function Header() {
             {NAV_LINKS.slice(1).map((link) => {
               const active = isActive(link.to);
               return (
-                <Link key={link.to} to={link.to} className={navLinkClass(active)}>
+                <Link
+                  key={link.to}
+                  to={link.to}
+                  ref={link.to === '/blog' ? blogNavRef : undefined}
+                  className={navLinkClass(active)}
+                >
                   {link.label}
                   <span
                     aria-hidden="true"
