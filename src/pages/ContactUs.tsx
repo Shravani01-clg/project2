@@ -1,4 +1,4 @@
-import { useState, useRef, type FormEvent } from 'react';
+import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { Reveal } from '../components/Reveal';
 import { COMPANY } from '../data/content';
@@ -13,15 +13,6 @@ const FORM_SPECS: Array<{ label: string; name: string; type: string; placeholder
   { label: 'Subject', name: 'subject', type: 'text', placeholder: 'Project enquiry, bulk order, artwork review…' },
   { label: 'Message', name: 'message', type: 'textarea', placeholder: 'Tell us about quantities, fabrics, artwork, timelines…' },
 ];
-
-type FeedbackState = { type: 'success'; title: string } | { type: 'error'; title: string };
-
-const MESSAGE_SENT: FeedbackState = { type: 'success', title: 'Email ready to send' };
-const MESSAGE_ERROR: FeedbackState = { type: 'error', title: 'Could not send message' };
-
-function isFieldFocused(): boolean {
-  return false;
-}
 
 function fieldError(name: string, values: Record<string, string>) {
   const v = (values[name] ?? '').trim();
@@ -58,8 +49,6 @@ function MessageInput({
   autoFocus?: boolean;
   maxLength?: number;
 }) {
-  const ref = useRef<HTMLLabelElement>(null);
-  const focused = isFieldFocused();
   const comp = type === 'textarea' ? (
     <textarea
       id={id}
@@ -74,10 +63,7 @@ function MessageInput({
       autoFocus={autoFocus}
       rows={4}
       className={cn(
-        'block w-full resize-none rounded-xl border border-yinmn/20 bg-cream/55 px-4 py-3.5 text-[15px] text-gunmetal placeholder:text-muted/65 transition-colors duration-200',
-        focused
-          ? 'border-sienna/40 bg-white ring-2 ring-sienna/20'
-          : 'focus:border-sienna/40 focus:outline-none focus:ring-2 focus:ring-sienna/20',
+        'block w-full resize-none rounded-xl border border-yinmn/20 bg-cream/55 px-4 py-3.5 text-[15px] text-gunmetal placeholder:text-muted/65 transition-colors duration-200 focus:border-sienna/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sienna/20',
         error && 'border-red-400/70 focus:ring-red-200',
       )}
     />
@@ -95,10 +81,7 @@ function MessageInput({
       aria-describedby={error ? `${id}-error` : undefined}
       autoFocus={autoFocus}
       className={cn(
-        'block w-full rounded-xl border border-yinmn/20 bg-cream/55 px-4 py-3.5 text-[15px] text-gunmetal placeholder:text-muted/65 transition-colors duration-200',
-        focused
-          ? 'border-sienna/40 bg-white ring-2 ring-sienna/20'
-          : 'focus:border-sienna/40 focus:outline-none focus:ring-2 focus:ring-sienna/20',
+        'block w-full rounded-xl border border-yinmn/20 bg-cream/55 px-4 py-3.5 text-[15px] text-gunmetal placeholder:text-muted/65 transition-colors duration-200 focus:border-sienna/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sienna/20',
         error && 'border-red-400/70 focus:ring-red-200',
         type === 'tel' && 'text-right',
       )}
@@ -142,31 +125,13 @@ export function ContactUs() {
     subject: '',
     message: '',
   });
-  const [focusedFields, setFocusedFields] = useState<Set<string>>(new Set());
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [submitError, setSubmitError] = useState('');
-  const [submittedAt, setSubmittedAt] = useState(0);
-
-  const update = (name: string, value: string) => {
-    setValues((prev) => ({ ...prev, [name]: value }));
-  };
+  const [reference, setReference] = useState('');
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    update(e.target.name, e.target.value);
+    setValues((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
-
-  const markFocused = (name: string) => {
-    setFocusedFields((prev) => new Set(prev).add(name));
-  };
-  const markBlurred = (name: string) => {
-    setFocusedFields((prev) => {
-      const next = new Set(prev);
-      next.delete(name);
-      return next;
-    });
-  };
-
-  const isFieldFocused2 = (name: string) => focusedFields.has(name);
 
   const firstErrorField = (() => {
     const order = ['name', 'email', 'phone', 'subject', 'message'];
@@ -191,13 +156,34 @@ export function ContactUs() {
     setStatus('submitting');
     setSubmitError('');
     try {
-      window.location.href = emailHref;
-      await new Promise((resolve) => setTimeout(resolve, 300));
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: values.name.trim(),
+          email: values.email.trim(),
+          phone: values.phone.trim(),
+          company: values.company.trim(),
+          subject: values.subject.trim(),
+          message: values.message.trim(),
+        }),
+      });
+      const data = (await response.json().catch(() => null)) as
+        | { ok?: boolean; reference?: string; error?: string }
+        | null;
+      if (!response.ok || !data?.ok) {
+        throw new Error(data?.error || 'Your message could not be sent right now.');
+      }
+      setReference(data.reference ?? '');
       setStatus('success');
-      setSubmittedAt(Date.now());
-    } catch {
+    } catch (error) {
+      const message = error instanceof Error ? error.message : '';
       setStatus('error');
-      setSubmitError('Something went wrong. Please try again or call our sales desk.');
+      setSubmitError(
+        message && !/fetch|network|load failed/i.test(message)
+          ? message
+          : `We could not send your message. Check your connection and try again, or call our sales desk at ${COMPANY.phoneMandai}.`,
+      );
     }
   };
 
@@ -414,7 +400,7 @@ maxLength={2000}
                         </span>
                       ) : (
                         <>
-                          Send Email
+                          Send Message
                           <svg viewBox="0 0 20 20" className="ml-2 h-4.5 w-4.5" fill="none" aria-hidden="true">
                             <path d="M4.5 10h11M12.7 6.3l3.1 3.1M15.9 11.3l-3.1 3.1" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                           </svg>
@@ -444,18 +430,29 @@ maxLength={2000}
                   </div>
                 </form>
 
-                {status === 'idle' && submitError ? (
+                {status === 'error' && submitError ? (
                   <p className="mt-4 rounded-xl border border-red-200/70 bg-red-50/70 p-4 text-[14px] text-red-700">{submitError}</p>
                 ) : null}
 
                 {status === 'success' && (
                   <div className="mt-5 overflow-hidden rounded-xl border border-sienna/25 bg-[linear-gradient(135deg,rgba(238,108,77,0.08),rgba(255,255,255,0.95))] p-5 shadow-[0_8px_24px_rgba(238,108,77,0.08)]">
                     <div className="flex items-start gap-3.5">
-                      <span className="mt-0.5 h-8 w-8 shrink-0 rounded-full bg-sienna/15 ring-1 ring-sienna/20" />
+                      <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-sienna/15 text-[15px] text-sienna ring-1 ring-sienna/20">✓</span>
                       <div className="min-w-0">
-                        <p className="text-[15px] font-semibold text-gunmetal">{MESSAGE_SENT.title}</p>
+                        <p className="text-[15px] font-semibold text-gunmetal">Message sent</p>
                         <p className="mt-1.5 text-[14px] leading-relaxed text-muted">
-                          Your email app should open with your message ready to send to {COMPANY.email}. If it did not open, email us directly at {COMPANY.email}.
+                          Thank you. Our Pune sales desk will reply within 2 to 4 business hours.
+                          {reference ? (
+                            <>
+                              {' '}
+                              Your reference is <span className="font-semibold text-gunmetal">{reference}</span>.
+                            </>
+                          ) : null}{' '}
+                          You can also email us at{' '}
+                          <a href={emailHref} className="font-medium text-yinmn underline">
+                            {COMPANY.email}
+                          </a>
+                          .
                         </p>
                         <div className="mt-3 flex flex-wrap gap-2">
                           <span className="rounded-full border border-yinmn/20 bg-white/60 px-3.5 py-1.5 text-[13px] font-medium text-yinmn ring-1 ring-yinmn/15">

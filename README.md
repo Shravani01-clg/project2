@@ -36,11 +36,21 @@ npm start        # http://127.0.0.1:4173  (serves dist/ + quote API)
 
 `server/index.mjs` (Express + Multer):
 
-* `POST /api/quotes` — accepts `payload` JSON plus up to 5 artwork files (AI, CDR, EPS, PDF, SVG, PNG, JPG, WEBP, ZIP · 15 MB each). Validates fields, stores artwork privately in `server/artwork/` (never in `public/`) and saves the request in `server/data/quotes/<reference>.json`. Returns a real reference such as `SMP-2026-7346`.
-* `POST /api/contact` — stores general messages in `server/data/messages/`.
+* `POST /api/quotes` — accepts `payload` JSON plus up to 5 artwork files (AI, CDR, EPS, PDF, SVG, PNG, JPG, WEBP, ZIP · 15 MB each). Validates fields, stores artwork privately in `server/artwork/` (never in `public/`), saves the request in `server/data/quotes/<reference>.json` and emails it (with artwork attached) to `MAIL_TO`. Returns a real reference such as `SMP-2026-7346`.
+* `POST /api/contact` — stores general messages in `server/data/messages/` and emails them to `MAIL_TO`.
 * `GET /api/health` — health check.
 
-Environment variables (see `.env.example`): `PORT`, `ARTWORK_DIR`, `QUOTE_DATA_DIR`.
+Environment variables (see `.env.example`): `PORT`, `ARTWORK_DIR`, `QUOTE_DATA_DIR`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_TO`, `MAIL_FROM`. Put them in a `.env` file in the project root. The server loads `.env` automatically.
+
+### Email setup (Gmail)
+
+1. Sign in to the Gmail account that owns `smpsales09@gmail.com`.
+2. Turn on 2-Step Verification.
+3. Create an App Password (Google Account → Security → App passwords).
+4. Put the 16-character password in `.env` as `SMTP_PASS` (no spaces). Set `SMTP_USER` and `MAIL_FROM` to the Gmail address.
+5. Restart the server. New quotes and messages are emailed with the sender as reply-to.
+
+If `SMTP_USER`/`SMTP_PASS` are empty, leads are still saved as files but no email is sent.
 
 ## Notes
 

@@ -142,8 +142,8 @@ export function Header() {
 
   const navLinkClass = (active: boolean) =>
     cn(
-      'relative py-1.5 transition-colors duration-200 hover:text-gunmetal',
-      active ? 'text-gunmetal' : 'text-gunmetal/70',
+      'relative py-1.5 transition-colors duration-200',
+      active ? 'text-white' : 'text-white/75 hover:text-white',
     );
 
   return (
@@ -304,8 +304,8 @@ export function Header() {
         </div>
 
         {/* Desktop nav row (centred links) */}
-        <div className="hidden border-t border-line/80 lg:block">
-          <nav aria-label="Primary" className="container-page flex h-[46px] items-center justify-center gap-8 text-[15px] font-semibold">
+        <div className="hidden border-t border-white/10 bg-[linear-gradient(135deg,#293241,#3d5a80)] lg:block">
+          <nav aria-label="Primary" className="container-page flex h-[46px] items-center justify-center gap-8 text-[15px] font-semibold text-white">
             <Link to={NAV_LINKS[0].to} className={navLinkClass(isActive(NAV_LINKS[0].to))}>
               {NAV_LINKS[0].label}
               <span
@@ -323,8 +323,8 @@ export function Header() {
               type="button"
               onClick={() => openCatalogue('all')}
               className={cn(
-                'inline-flex items-center gap-1 py-1 transition-colors hover:text-yinmn',
-                catalogueOpen && 'text-yinmn',
+                'inline-flex items-center gap-1 py-1 transition-colors hover:text-white',
+                catalogueOpen ? 'text-white' : 'text-white/75',
               )}
               aria-haspopup="dialog"
               aria-expanded={catalogueOpen}
@@ -363,7 +363,7 @@ export function Header() {
         <div
           id="mobile-menu"
           className={cn(
-            'overflow-hidden border-t border-line bg-white transition-[max-height,opacity] duration-300 ease-out lg:hidden',
+            'overflow-hidden border-t border-white/10 bg-[linear-gradient(135deg,#293241,#3d5a80)] transition-[max-height,opacity] duration-300 ease-out lg:hidden',
             menuOpen ? 'max-h-[80vh] opacity-100' : 'max-h-0 opacity-0',
           )}
         >
@@ -378,14 +378,14 @@ export function Header() {
                         setMenuOpen(false);
                         openCatalogue('all', '');
                       }}
-                      className="block w-full border-b border-line/70 py-3 text-left text-[14px] font-medium text-gunmetal transition-colors hover:text-sienna"
+                      className="block w-full border-b border-white/15 py-3 text-left text-[14px] font-medium text-white/85 transition-colors hover:text-white"
                     >
                       {link.label}
                     </button>
                   ) : (
                     <Link
                       to={link.to}
-                      className="block border-b border-line/70 py-3 text-[14px] font-medium text-gunmetal transition-colors hover:text-sienna"
+                      className="block border-b border-white/15 py-3 text-[14px] font-medium text-white/85 transition-colors hover:text-white"
                     >
                       {link.label}
                     </Link>
@@ -394,7 +394,7 @@ export function Header() {
               ))}
             </ul>
 
-            <p className="mt-5 text-[14.5px] font-semibold uppercase tracking-[0.16em] text-muted">Shop by category</p>
+            <p className="mt-5 text-[14.5px] font-semibold uppercase tracking-[0.16em] text-white/60">Shop by category</p>
             <div className="mt-2 flex flex-wrap gap-2">
               {CATEGORIES.map((category) => (
                 <button
@@ -404,7 +404,7 @@ export function Header() {
                     setMenuOpen(false);
                     openCatalogue(category.id, '');
                   }}
-                  className="rounded-full border border-line bg-mist px-3.5 py-2 text-[15px] font-medium text-gunmetal transition-colors hover:border-sienna hover:text-sienna"
+                  className="rounded-full border border-white/20 bg-white/10 px-3.5 py-2 text-[15px] font-medium text-white transition-colors hover:border-sienna hover:bg-sienna/20"
                 >
                   {category.short}
                 </button>
@@ -420,7 +420,7 @@ export function Header() {
               </Link>
               <a
                 href={`tel:${COMPANY.phoneMandaiRaw}`}
-                className="rounded-full border-[1.5px] border-gunmetal/60 px-4 py-3 text-center text-[14.5px] font-bold text-gunmetal transition-all hover:-translate-y-0.5 hover:bg-gunmetal hover:text-white"
+                className="rounded-full border-[1.5px] border-white/60 px-4 py-3 text-center text-[14.5px] font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-white hover:text-gunmetal"
               >
                 Call {COMPANY.phoneMandai}
               </a>
