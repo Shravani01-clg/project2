@@ -191,6 +191,7 @@ export function Contact() {
                     </label>
                     <input
                       id="contact-name"
+maxLength={80}
                       type="text"
                       autoComplete="name"
                       value={form.name}
@@ -212,6 +213,7 @@ export function Contact() {
                     </label>
                     <input
                       id="contact-company"
+maxLength={120}
                       type="text"
                       autoComplete="organization"
                       value={form.company}
@@ -226,6 +228,7 @@ export function Contact() {
                     </label>
                     <input
                       id="contact-email"
+maxLength={120}
                       type="email"
                       autoComplete="email"
                       value={form.email}
@@ -247,6 +250,7 @@ export function Contact() {
                     </label>
                     <input
                       id="contact-phone"
+maxLength={20}
                       type="tel"
                       autoComplete="tel"
                       value={form.phone}
@@ -269,6 +273,7 @@ export function Contact() {
                   </label>
                   <textarea
                     id="contact-message"
+maxLength={2000}
                     rows={5}
                     value={form.message}
                     onChange={(event) => setField('message', event.target.value)}

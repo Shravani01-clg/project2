@@ -44,6 +44,7 @@ function MessageInput({
   onChange,
   error,
   autoFocus,
+  maxLength,
 }: {
   id: string;
   name: string;
@@ -55,6 +56,7 @@ function MessageInput({
   onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
   error: string;
   autoFocus?: boolean;
+  maxLength?: number;
 }) {
   const ref = useRef<HTMLLabelElement>(null);
   const focused = isFieldFocused();
@@ -66,6 +68,7 @@ function MessageInput({
       onChange={onChange}
       placeholder={placeholder}
       required={!optional}
+      maxLength={maxLength}
       aria-invalid={!!error}
       aria-describedby={error ? `${id}-error` : undefined}
       autoFocus={autoFocus}
@@ -87,6 +90,7 @@ function MessageInput({
       onChange={onChange}
       placeholder={placeholder}
       required={!optional}
+      maxLength={maxLength}
       aria-invalid={!!error}
       aria-describedby={error ? `${id}-error` : undefined}
       autoFocus={autoFocus}
@@ -314,6 +318,7 @@ export function ContactUs() {
                 <form onSubmit={handleSubmit} noValidate className="space-y-5">
                   <MessageInput
                     id="field-name"
+maxLength={80}
                     name="name"
                     label="Name"
                     type="text"
@@ -326,6 +331,7 @@ export function ContactUs() {
                   <div className="grid gap-5 sm:grid-cols-2">
                     <MessageInput
                       id="field-email"
+maxLength={120}
                       name="email"
                       label="Email address"
                       type="email"
@@ -336,6 +342,7 @@ export function ContactUs() {
                     />
                     <MessageInput
                       id="field-phone"
+maxLength={20}
                       name="phone"
                       label="Phone number"
                       type="tel"
@@ -347,6 +354,7 @@ export function ContactUs() {
                   </div>
                   <MessageInput
                     id="field-company"
+maxLength={120}
                     name="company"
                     label="Company name"
                     type="text"
@@ -358,6 +366,7 @@ export function ContactUs() {
                   />
                   <MessageInput
                     id="field-subject"
+maxLength={120}
                     name="subject"
                     label="Subject"
                     type="text"
@@ -369,6 +378,7 @@ export function ContactUs() {
                   />
                   <MessageInput
                     id="field-message"
+maxLength={2000}
                     name="message"
                     label="Message"
                     type="textarea"

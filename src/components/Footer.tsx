@@ -194,6 +194,7 @@ export function Footer() {
                 <input
                   id="footer-email"
                   type="email"
+                  maxLength={120}
                   autoComplete="email"
                   placeholder="Enter your Email"
                   value={email}
