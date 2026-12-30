@@ -422,6 +422,7 @@ export function RequestQuote() {
                       <Field id="companyName" label="Company / organisation name" required error={errors.companyName} className="sm:col-span-2">
                         <input
                           id="companyName"
+maxLength={120}
                           name="companyName"
                           type="text"
                           autoComplete="organization"
@@ -436,6 +437,7 @@ export function RequestQuote() {
                       <Field id="contactName" label="Contact person" required error={errors.contactName}>
                         <input
                           id="contactName"
+maxLength={80}
                           name="contactName"
                           type="text"
                           autoComplete="name"
@@ -450,6 +452,7 @@ export function RequestQuote() {
                       <Field id="phone" label="Phone / WhatsApp" required error={errors.phone} hint="10-digit mobile number, with or without +91.">
                         <input
                           id="phone"
+maxLength={20}
                           name="phone"
                           type="tel"
                           autoComplete="tel"
@@ -464,6 +467,7 @@ export function RequestQuote() {
                       <Field id="email" label="Business email" required error={errors.email}>
                         <input
                           id="email"
+maxLength={120}
                           name="email"
                           type="email"
                           autoComplete="email"
@@ -478,6 +482,7 @@ export function RequestQuote() {
                       <Field id="gstin" label="GSTIN (optional)" hint="Add your GSTIN for a GST-compliant quotation.">
                         <input
                           id="gstin"
+maxLength={15}
                           name="gstin"
                           type="text"
                           value={form.gstin}
@@ -604,6 +609,7 @@ export function RequestQuote() {
                       <Field id="brandingRequirements" label="Custom branding requirements" required error={errors.brandingRequirements} className="sm:col-span-2" hint="Logo placement, number of print positions, Pantone references or brand guidelines.">
                         <textarea
                           id="brandingRequirements"
+maxLength={2000}
                           name="brandingRequirements"
                           rows={3}
                           value={form.brandingRequirements}
@@ -634,6 +640,7 @@ export function RequestQuote() {
                       <Field id="deliveryLocation" label="Delivery location" required error={errors.deliveryLocation} hint="City, locality or full delivery address — e.g. Hinjewadi, Pune 411057.">
                         <input
                           id="deliveryLocation"
+maxLength={200}
                           name="deliveryLocation"
                           type="text"
                           autoComplete="address-level2"
@@ -662,6 +669,7 @@ export function RequestQuote() {
                       <Field id="additionalInstructions" label="Additional instructions (optional)" error={errors.additionalInstructions} className="sm:col-span-2">
                         <textarea
                           id="additionalInstructions"
+maxLength={2000}
                           name="additionalInstructions"
                           rows={3}
                           value={form.additionalInstructions}

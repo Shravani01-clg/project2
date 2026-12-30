@@ -10,6 +10,8 @@ import {
 import { PRODUCT_BY_SLUG, type Product } from '../data/products';
 import { MAX_ARTWORK_FILES, MAX_ARTWORK_MB } from './format';
 
+const MAX_QTY = 100000;
+
 export interface BagLine {
   /** Unique key for product + variant combination. */
   key: string;
@@ -90,13 +92,13 @@ export function QuoteBagProvider({ children }: { children: ReactNode }) {
       if (!product) return;
       const minimum = product.moq ?? 1;
       const requested = input.qty && input.qty > 0 ? Math.floor(input.qty) : minimum;
-      const qty = Math.max(minimum, requested);
+      const qty = Math.min(MAX_QTY, Math.max(minimum, requested));
       setLines((prev) => {
         const key = lineKey(input.slug, input.colour, input.size, input.method);
         const existing = prev.find((line) => line.key === key);
         if (existing) {
           return prev.map((line) =>
-            line.key === key ? { ...line, qty: line.qty + qty } : line,
+            line.key === key ? { ...line, qty: Math.min(MAX_QTY, line.qty + qty) } : line,
           );
         }
         return [
@@ -122,7 +124,7 @@ export function QuoteBagProvider({ children }: { children: ReactNode }) {
         const product = PRODUCT_BY_SLUG[line.slug];
         const minimum = product?.moq ?? 1;
         const next = Number.isFinite(qty) ? Math.floor(qty) : minimum;
-        return { ...line, qty: Math.max(minimum, next) };
+        return { ...line, qty: Math.min(MAX_QTY, Math.max(minimum, next)) };
       }),
     );
   }, []);

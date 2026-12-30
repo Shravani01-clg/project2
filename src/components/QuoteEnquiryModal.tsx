@@ -324,6 +324,7 @@ export function QuoteEnquiryModal({ product, qty, colour, size, method, onClose 
                   <input
                     ref={nameRef}
                     id="qe-name"
+maxLength={80}
                     type="text"
                     autoComplete="name"
                     value={form.name}
@@ -345,6 +346,7 @@ export function QuoteEnquiryModal({ product, qty, colour, size, method, onClose 
                   </label>
                   <input
                     id="qe-email"
+maxLength={120}
                     type="email"
                     autoComplete="email"
                     value={form.email}
@@ -366,6 +368,7 @@ export function QuoteEnquiryModal({ product, qty, colour, size, method, onClose 
                   </label>
                   <input
                     id="qe-phone"
+maxLength={20}
                     type="tel"
                     inputMode="numeric"
                     autoComplete="tel"
@@ -410,6 +413,7 @@ export function QuoteEnquiryModal({ product, qty, colour, size, method, onClose 
                   </label>
                   <input
                     id="qe-location"
+maxLength={100}
                     type="text"
                     autoComplete="address-level2"
                     value={form.location}
@@ -431,6 +435,7 @@ export function QuoteEnquiryModal({ product, qty, colour, size, method, onClose 
                   </label>
                   <textarea
                     id="qe-message"
+maxLength={2000}
                     rows={3}
                     value={form.message}
                     onChange={(event) => setField('message', event.target.value)}
